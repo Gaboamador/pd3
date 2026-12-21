@@ -1,0 +1,61 @@
+{
+  "traitsByWeaponKey": {
+    "CAR4": "Versatile",
+    "KU59": "Brutal",
+    "NWB9": "Wild",
+    "VF7S": "Precision",
+    "RG5": "Precision",
+    "CHS3": "Tactical",
+    "Skogskrigare_AG9": "Versatile",
+    "skills3:pilum-mpar": "Tactical",
+    "Commando": "Wild",
+    "Compact7": "Tactical",
+    "PC9": "Close Quarters",
+    "WAR45": "Brutal",
+    "ATK7": "Versatile",
+    "Russell_JB9": "Close Quarters",
+    "A114": "Tactical",
+    "R900S": "Precision",
+    "skills3:gila-lrr": "Lethal",
+    "FIK22": "Wild",
+    "Spearfish": "Precision",
+    "Mosconi12C": "Brutal",
+    "R880": "Precision",
+    "FSA12": "Wild",
+    "M7P": "Tactical",
+    "TAS12": "Brutal",
+    "Loco_12G": "Close Quarters",
+    "Justicar": "Wild",
+    "DualGrimshot": "Versatile",
+    "MX63": "Wild",
+    "Zokas17": "Brutal",
+    "S40": "Tactical",
+    "S403": "Versatile",
+    "SPM11": "Brutal",
+    "Stryk7": "Precision",
+    "PD5": "Versatile",
+    "T32": "Wild",
+    "GarstiniViper": "Lethal",
+    "SE5": "Close Quarters",
+    "Bison": "Precision",
+    "Castigo44": "Lethal",
+    "Bullkick500": "Lethal",
+    "DualOutlaw": "Wild"
+  },
+  "catalogOnlyWeapons": [
+    {
+      "key": "skills3:pilum-mpar",
+      "name": "Pilum MPAR",
+      "type": "assaultrifle",
+      "slot": "primary",
+      "classificationStatus": "inferred"
+    },
+    {
+      "key": "skills3:gila-lrr",
+      "name": "Gila LRR",
+      "type": "marksman",
+      "slot": "primary",
+      "classificationStatus": "supplied"
+    }
+  ]
+}

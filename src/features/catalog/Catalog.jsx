@@ -1,6 +1,6 @@
 import { useMemo, useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
-import { useParams, useNavigate, useLocation } from "react-router-dom";
+import { useParams, useNavigate, useLocation, Link } from "react-router-dom";
 import styles from "./Catalog.module.scss";
 import { IoChevronBackCircleSharp } from "react-icons/io5";
 
@@ -250,6 +250,7 @@ useEffect(() => {
 
         {!fromCompare && !fromExplorer &&
         <Section title={t('section.title.catalog')}>
+          <Link to="/catalog/skills-3" className={styles.skills3Link}>Open Skills 3.0 Catalog ›</Link>
           <input
             className={styles.input}
             value={query}

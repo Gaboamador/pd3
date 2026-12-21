@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { FaCircleChevronUp } from "react-icons/fa6";
 import styles from "./ScrollArrow.module.scss";
 
-export default function ScrollArrow({ editorToolbar = false }) {
+export default function ScrollArrow({ editorToolbar = false, onlyNearBottom = true }) {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
@@ -15,7 +15,7 @@ export default function ScrollArrow({ editorToolbar = false }) {
       const offset = window.scrollY || doc.scrollTop;
       const scrollable = scrollHeight > viewport + 32;
       const nearBottom = offset + viewport >= scrollHeight - 140;
-      setVisible(scrollable && offset > 100 && nearBottom);
+      setVisible(scrollable && offset > 100 && (!onlyNearBottom || nearBottom));
     }
     function scheduleUpdate() {
       if (frame === null) frame = window.requestAnimationFrame(update);
@@ -32,7 +32,7 @@ export default function ScrollArrow({ editorToolbar = false }) {
       resizeObserver?.disconnect();
       if (frame !== null) cancelAnimationFrame(frame);
     };
-  }, []);
+  }, [onlyNearBottom]);
 
   if (!visible) return null;
   return (

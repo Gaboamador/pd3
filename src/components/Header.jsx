@@ -45,6 +45,7 @@ export default function Header() {
     { match: "/challenge-mode", label: t('home.challenge-mode.title') },
     { match: "/library-explorer", label: t('home.library-explorer.title') },
     { match: "/library-roulette", label: t('home.library-roulette.desc.short') },
+    { match: "/catalog/skills-3", label: "Skills 3.0 Catalog" },
     { match: "/catalog", label: t('home.catalog.title') },
     { match: "/compare-builds", label: t('home.compare.title') },
   ];
@@ -88,7 +89,7 @@ export default function Header() {
       service: "roulette"
     },
     {
-      to: "/catalog",
+      to: "/catalog/skills-3",
       label: t('home.catalog.title'),
       icon: <LuSearch />,
       service: "catalog"

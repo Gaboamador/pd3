@@ -47,7 +47,7 @@ export default function MobileNavigation() {
     { to: '/', icon: <LuHouse />, label: t('nav.home'), end: true },
     { to: '/build-editor', icon: <LuWrench />, label: t('home.build-editor.title'), extraActive: isBuildEditorRoute(pathname) },
     { to: '/library-explorer', icon: <LuFolderOpen />, label: t('mobile.nav.library'), disabled: !isAuthenticated, extraActive: pathname.startsWith('/compare-builds') },
-    { to: '/catalog', icon: <LuSearch />, label: t('home.catalog.title') },
+    { to: '/catalog/skills-3', icon: <LuSearch />, label: t('home.catalog.title'), extraActive: pathname === '/catalog' || pathname.startsWith('/catalog/') },
   ];
   const toolLinks = [
     { to: '/library-roulette', icon: <LuTarget />, label: t('mobile.nav.roulette'), color: 'roulette' },

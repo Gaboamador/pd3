@@ -65,13 +65,13 @@ const recentBuildName = recentBuild?.name?.trim();
           </div>
         </Link>
 
-        <Link to="/catalog" className={styles.card}>
+        <Link to="/catalog/skills-3" className={styles.card}>
           <div className={styles.cardTitle}>
             <span className={styles.homeIcon} data-service="catalog"><LuSearch /></span>
             <span>{t('home.catalog.title')}</span>
             </div>
           <div className={styles.cardDesc}>
-            {t('home.catalog.desc')}
+            Skills 3.0, weapon Traits, Roles and Perks. Legacy catalog available.
           </div>
         </Link>
 

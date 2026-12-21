@@ -1,3 +1,4 @@
+import { lazy, Suspense } from "react";
 import { Routes, Route, Navigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { useAuth } from "./auth/useAuth.js";
@@ -17,6 +18,8 @@ import { ToastProvider } from "./context/ToastContext.jsx";
 import LibraryRoulette from "./library/pages/LibraryRoulette.jsx";
 import Catalog from "./features/catalog/Catalog.jsx";
 import CompareBuilds from "./features/compareBuilds/CompareBuilds.jsx";
+
+const Skills3Catalog = lazy(() => import("./features/catalog/skills3/Skills3Catalog.jsx"));
 
 function App() {
   const { t } = useTranslation();
@@ -45,6 +48,7 @@ function App() {
         <Route path="/library-explorer" element={<LibraryExplorer />} />
         <Route path="/library-roulette" element={<LibraryRoulette />} />
         <Route path="/catalog" element={<Catalog />} />
+        <Route path="/catalog/skills-3" element={<Suspense fallback={<Spinner label="Loading catalog..." />}><Skills3Catalog /></Suspense>} />
         <Route path="/catalog/skill-text/:textQuery" element={<Catalog />} />
         <Route path="/catalog/perks" element={<Catalog />} />
         <Route path="/catalog/weapons/:weaponSlot" element={<Catalog />} />
