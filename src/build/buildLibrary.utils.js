@@ -1,4 +1,5 @@
-import { BUILDS_LIBRARY_KEY } from "./build.constants";
+import { slotAssignments } from "./skillSystem.js";
+import { BUILDS_LIBRARY_KEY } from "./build.constants.js";
 
 export function loadBuildLibrary() {
   try {
@@ -58,17 +59,8 @@ export function deleteBuildFromLibrary(id) {
 export function assignBuildSlot(id, slot) {
   const builds = loadBuildLibrary();
 
-  // liberamos el slot si ya estaba ocupado
-  for (const b of builds) {
-    if (b.slot === slot) {
-      b.slot = null;
-    }
-  }
-
-  const target = builds.find(b => b.id === id);
-  if (!target) return builds;
-
-  target.slot = slot;
+  const updates = new Map(slotAssignments(builds, id, slot).map(build => [build.id, build]));
+  for (let i = 0; i < builds.length; i++) builds[i] = updates.get(builds[i].id) ?? builds[i];
 
   saveBuildLibrary(builds);
   return builds;

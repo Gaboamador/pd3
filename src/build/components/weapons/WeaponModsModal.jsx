@@ -67,7 +67,7 @@ export default function WeaponModsModal({
   const sourceWeaponKey = weaponDef?.preset === 1
     ? weaponDef.baseWeaponKey
     : (weaponDef?.sourceKey ?? weaponDef?.key);
-  const compatiblePerks = getWeaponPerks(perksData, weaponDef?.type);
+  const compatiblePerks = getWeaponPerks(perksData, weaponDef?.type, weaponDef);
   const activePerkKey = getEffectiveWeaponPerkKey(
     { perk: perkState },
     weaponDef
@@ -78,7 +78,7 @@ export default function WeaponModsModal({
     ? activePerk
       ? [activePerk]
       : []
-    : compatiblePerks;
+    : activePerk && !compatiblePerks.some(p => p.key === activePerk.key) ? [activePerk, ...compatiblePerks] : compatiblePerks;
 
   useEffect(() => {
     if (!open || !weaponDef || !uid || isIconic) return;

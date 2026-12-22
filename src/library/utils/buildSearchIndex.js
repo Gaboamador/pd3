@@ -1,10 +1,12 @@
-import { normalize } from "./normalize";
+import { isSkills3 } from "../../build/skillSystem.js";
+import { effectiveSkillIds, getRole } from "../../build/skills3Model.js";
+import { normalize } from "./normalize.js";
 import {
   findWeaponDefinition,
   getEffectiveOverkillConfig,
   getEffectiveWeaponPerkKey,
   getSelectedOverkillOptionKeys,
-} from "../../build/utils/perks.utils";
+} from "../../build/utils/perks.utils.js";
 
 /**
  * Construye un índice estructurado para un build.
@@ -38,7 +40,10 @@ export function buildSearchIndex(build, ctx = {}) {
   };
 
   // Skills
-  Object.entries(build.skills ?? {}).forEach(([key, state]) => {
+  if (isSkills3(build)) {
+    for (const id of effectiveSkillIds(build)) index.skills.base.add(id);
+    index.role = getRole(build) ? String(getRole(build).id) : null;
+  } else Object.entries(build.skills ?? {}).forEach(([key, state]) => {
     if (state?.base) index.skills.base.add(key);
     if (state?.aced) index.skills.aced.add(key);
   });

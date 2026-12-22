@@ -82,7 +82,7 @@ const presets={
 let grid={w:1024,h:2688,cols:4,rows:21};
 let prefix='SPRITE',sourceJS='',sourceJSName='spriteSprites.js';
 let sourceSprite=null,sourceSpriteName='sprite.png',sourcePixels=new Set();
-let occupied=new Set(),entries=[],selectedIndex=-1,selectedEntryId=null,importedPositions={};
+let occupied=new Set(),entries=[],selectedIndex=-1,selectedEntryId=null,importedPositions={},importedItems=[];
 let idSerial=1, zoom=1;
 const working=document.createElement('canvas'), wc=working.getContext('2d',{willReadFrequently:true});
 const preview=$('preview'),pc=preview.getContext('2d');
@@ -107,6 +107,8 @@ function validateGrid(candidate){const {w,h,cols,rows}=candidate;const values=[w
 function applyGrid(candidate,quiet=false){try{
  validateGrid(candidate);
  if(sourceSprite){if(candidate.cols!==grid.cols)throw Error('No cambies columnas con un sprite cargado: desplazaría las posiciones. Creá un lienzo nuevo para otra estructura.');if(candidate.w/candidate.cols!==tileW()||candidate.h/candidate.rows!==tileH())throw Error(`Para preservar el sprite cargado mantené celdas de ${tileW()} × ${tileH()} px. Podés aumentar filas y alto juntos usando «+ Agregar una fila».`);if(candidate.w<sourceSprite.width||candidate.h<sourceSprite.height)throw Error('No se puede achicar por debajo de las dimensiones del sprite original.');}
+ if(importedItems.length && candidate.cols!==grid.cols)throw Error("No cambies columnas con un manifest importado.");
+ if(importedItems.some(e=>!inBoundsWith(e,candidate)))throw Error("La nueva grilla dejaría fuera imágenes importadas.");
  if(entries.some(e=>!inBoundsWith(e,candidate)))throw Error('La nueva grilla dejaría fuera algunas imágenes agregadas.');
  if(sourcePixels.size && candidate.cols===grid.cols){ // conservar análisis de las celdas originales al expandir filas
  }
@@ -114,14 +116,14 @@ function applyGrid(candidate,quiet=false){try{
  grid=candidate;changeConfigFields();autoPlaceUnassigned();rebuild();if(!quiet)message('Cuadrícula aplicada. Las posiciones existentes se mantienen.','success');return true;
  }catch(e){message(e.message,'error');return false;}}
 function inBoundsWith(e,g){return (!e.r&&!e.c)||(e.r>=1&&e.c>=1&&e.r<=g.rows&&e.c<=g.cols)}
-function clearContent(){if(sourceSprite?.close)sourceSprite.close();sourceSprite=null;sourcePixels=new Set();occupied=new Set();entries=[];importedPositions={};selectedIndex=-1;selectedEntryId=null;idSerial=1;}
+function clearContent(){if(sourceSprite?.close)sourceSprite.close();sourceSprite=null;sourcePixels=new Set();occupied=new Set();entries=[];importedPositions={};importedItems=[];selectedIndex=-1;selectedEntryId=null;idSerial=1;}
 async function bitmapOf(file){return createImageBitmap(file)}
-async function loadSprite(file){if(!file)return;try{if((sourceSprite||entries.length)&&!confirm('Cargar otro sprite reiniciará las imágenes nuevas y la selección actual. ¿Continuar?'))return;const preservedMap=(!sourceSprite&&!entries.length)?{...importedPositions}:{};if(!/\.(png|webp)$/i.test(file.name)&&!/^image\/(png|webp)$/.test(file.type))throw Error("El sprite base debe ser PNG o WebP.");const img=await bitmapOf(file);
+async function loadSprite(file){if(!file)return;try{if((sourceSprite||entries.length)&&!confirm('Cargar otro sprite reiniciará las imágenes nuevas y la selección actual. ¿Continuar?'))return;const preserve=!sourceSprite&&!entries.length;const preservedMap=preserve?{...importedPositions}:{};const preservedItems=preserve?[...importedItems]:[];const preservedOccupied=preserve?[...occupied]:[];if(!/\.(png|webp)$/i.test(file.name)&&!/^image\/(png|webp)$/.test(file.type))throw Error("El sprite base debe ser PNG o WebP.");const img=await bitmapOf(file);
  // adaptar ancho/alto del sprite a la cuadrícula, conservando las columnas y tamaños cuando sea posible
  const w=img.width,h=img.height;let cols=grid.cols,rows=grid.rows;
  if(w%cols || h%rows){if(img.close)img.close();throw Error(`El sprite mide ${w} × ${h}; no es divisible por la cuadrícula actual (${cols} columnas, ${rows} filas). Cargá su .js primero o ajustá columnas/filas.`)}
- clearContent();importedPositions=preservedMap;sourceSprite=img;sourceSpriteName=pngPath(file.name);
- grid={w,h,cols,rows};changeConfigFields();detectOccupancy();for(const pos of Object.values(importedPositions))if(inRange(pos.r,pos.c))occupied.add(indexOf(pos.r,pos.c));$('lastUsed').value=occupied.size?Math.max(...occupied)+1:0;rebuild();
+ clearContent();importedPositions=preservedMap;importedItems=preservedItems;sourceSprite=img;sourceSpriteName=pngPath(file.name);
+ grid={w,h,cols,rows};changeConfigFields();detectOccupancy();for(const i of preservedOccupied)if(i<total())occupied.add(i);for(const pos of Object.values(importedPositions))if(inRange(pos.r,pos.c))occupied.add(indexOf(pos.r,pos.c));$('lastUsed').value=occupied.size?Math.max(...occupied)+1:0;rebuild();
  message(`Sprite «${file.name}» cargado (${w} × ${h}). Detectadas ${occupied.size} celdas con píxeles. Revisá el resultado antes de insertar íconos.`,'success');
  }catch(e){message('No se pudo cargar el sprite: '+e.message,'error')}}
 function detectOccupancy(){sourcePixels=new Set();occupied=new Set();if(!sourceSprite)return;
@@ -133,7 +135,7 @@ function detectOccupancy(){sourcePixels=new Set();occupied=new Set();if(!sourceS
  if(present>=8){const i=indexOf(r,c);sourcePixels.add(i);occupied.add(i)}
  } analyzer.width=0;analyzer.height=0;}
 function usedByNew(i){return entries.find(e=>e.r&&e.c&&indexOf(e.r,e.c)===i)}
-function autoFree(){for(let i=0;i<total();i++)if(!occupied.has(i)&&!usedByNew(i))return i;return -1}
+function autoFree(){for(let i=0;i<total();i++)if(!occupied.has(i)&&!usedByNew(i)&&!importedItems.some(e=>indexOf(e.r,e.c)===i))return i;return -1}
 function autoPlaceUnassigned(){for(const e of entries){if(inRange(e.r,e.c))continue;const i=autoFree();if(i<0){e.r=0;e.c=0;continue}const {r,c}=coords(i);e.r=r;e.c=c;}}
 function refreshStats(){const active=new Set(occupied);for(const e of entries)if(inRange(e.r,e.c))active.add(indexOf(e.r,e.c));
  const free=total()-active.size;$('usedCount').textContent=active.size;$('freeCount').textContent=free;const first=autoFree();$('firstFree').textContent=first<0?'—':positionFromIndex(first);
@@ -176,9 +178,11 @@ function placeEntry(e,r,c,force=false){if(!inRange(r,c)){message('La posición n
  if(sourcePixels.has(i)&&!force&&!occupied.has(i)&&!confirm(`La posición ${r},${c} contiene píxeles en el sprite original aunque la marcaste libre. ¿Querés reemplazar ese contenido?`)){renderQueue();return false}
  e.r=r;e.c=c;selectedIndex=i;selectedEntryId=e.id;rebuild();message(`«${e.file.name}» ubicada en ${r},${c}.`,'success');return true;
 }
-async function addIcons(files){const images=Array.from(files??[]).filter(f=>/^image\//.test(f.type)||/\.(png|webp|jpe?g)$/i.test(f.name));images.sort((a,b)=>a.name.localeCompare(b.name));let count=0,errors=[];
- for(const f of images){try{const img=await bitmapOf(f);const i=autoFree();let r=0,c=0;if(i>=0)({r,c}=coords(i));const e={id:idSerial++,file:f,image:img,r,c,key:''};entries.push(e);selectedEntryId=e.id;count++}catch(err){errors.push(f.name)}}
- rebuild();message(`Agregadas ${count} imágenes.${entries.filter(x=>!inRange(x.r,x.c)).length?' Algunas quedaron sin celda disponible; agregá filas.':''}${errors.length?' Fallaron: '+errors.join(', '):''}`,errors.length?'warn':'success')}
+const filenameKey=name=>String(name).toLowerCase();
+async function addIcons(files){const images=Array.from(files??[]).filter(f=>/^image\//.test(f.type)||/\.(png|webp|jpe?g)$/i.test(f.name));images.sort((a,b)=>a.name.localeCompare(b.name));let count=0,errors=[],skipped=0;
+ const known=new Set([...importedItems.map(e=>filenameKey(e.filename)),...entries.map(e=>filenameKey(e.file.name))]);
+ for(const f of images){if(known.has(filenameKey(f.name))){skipped++;continue}try{const img=await bitmapOf(f);const i=autoFree();let r=0,c=0;if(i>=0)({r,c}=coords(i));const e={id:idSerial++,file:f,image:img,r,c,key:''};entries.push(e);known.add(filenameKey(f.name));selectedEntryId=e.id;count++}catch(err){errors.push(f.name)}}
+ rebuild();message(`Agregadas ${count} imágenes. Omitidas ${skipped} ya existentes.${entries.filter(x=>!inRange(x.r,x.c)).length?' Algunas quedaron sin celda disponible; agregá filas.':''}${errors.length?' Fallaron: '+errors.join(', '):''}`,errors.length?'warn':'success')}
 function parseJS(js){const entries=[...js.matchAll(/export\s+const\s+([A-Z][A-Z0-9_]*)_SPRITE_(IMAGE_W|IMAGE_H|COLS|ROWS|URL)\s*=\s*([^;\r\n]+)/g)];const byPrefix={};for(const [,p,k,v]of entries)(byPrefix[p]??={})[k]=v.trim();const group=Object.entries(byPrefix).find(([,x])=>x.IMAGE_W&&x.IMAGE_H&&x.COLS&&x.ROWS);
  if(!group)throw Error('No encontré export const PREFIJO_SPRITE_IMAGE_W / _IMAGE_H / _COLS / _ROWS en el archivo.');
  const [p,v]=group;const parseNum=k=>{const n=Number(v[k]);if(!Number.isFinite(n))throw Error(`No pude interpretar ${p}_SPRITE_${k}.`);return n};const path=(v.URL??'').match(/["']([^"']+)["']/)?.[1]||null;
@@ -212,7 +216,15 @@ function readPositions(json){if(json&&typeof json==='object'){
  }
  return imported}return {};
 }
-async function loadMap(file){try{const data=JSON.parse(await file.text());const positions=readPositions(data);importedPositions={...importedPositions,...positions};
+async function loadMap(file){try{const data=JSON.parse(await file.text());const positions=readPositions(data);
+ if(Array.isArray(data.items)){
+  if(data.projectConfig?.cols && data.projectConfig.cols!==grid.cols)throw Error('Las columnas del manifest no coinciden con la grilla.');
+  const merged=new Map(importedItems.map(e=>[filenameKey(e.filename),e]));
+  for(const item of data.items){if(!item.filename||!inRange(item.r,item.c))throw Error('Manifest con nombre o coordenadas inválidas. Revisá la grilla.');const old=merged.get(filenameKey(item.filename));if(old&&(old.r!==item.r||old.c!==item.c))throw Error('Posiciones contradictorias para '+item.filename);merged.set(filenameKey(item.filename),{...item});}
+  if(entries.length)throw Error('Importá el manifest antes de agregar imágenes nuevas.');
+  importedItems=[...merged.values()];for(const item of importedItems)occupied.add(indexOf(item.r,item.c));
+ }
+ importedPositions={...importedPositions,...positions};
  for(const pos of Object.values(positions))occupied.add(indexOf(pos.r,pos.c));
  if(Array.isArray(data.occupiedIndices))for(const i of data.occupiedIndices)if(Number.isInteger(i)&&i>=0&&i<total())occupied.add(i);
  if(data.projectConfig?.prefix)prefix=data.projectConfig.prefix;
@@ -227,7 +239,7 @@ function patchedJS(){const path=pngPath($('spritePath').value.trim()||`/sprites/
  return output;
 }
 function exportPNG(){working.toBlob(blob=>{if(blob)blobDownload(blob,basename(pngPath($('spritePath').value||sourceSpriteName)));else message('No se pudo generar el PNG.','error')},'image/png')}
-function exportProject(){const used=new Set(occupied);for(const e of entries)if(inRange(e.r,e.c))used.add(indexOf(e.r,e.c));jsonDownload({version:1,projectConfig:{...grid,prefix,path:pngPath($('spritePath').value)},occupiedIndices:[...used].sort((a,b)=>a-b),lastUsed:used.size?Math.max(...used)+1:0,positions:allPositions(),items:entries.map(e=>({filename:e.file.name,key:e.key||null,r:e.r,c:e.c}))},'pd3_sprite_project.json')}
+function exportProject(){if(entries.some(e=>!inRange(e.r,e.c))){message('Hay imágenes sin celda asignada. Agregá filas antes de exportar el proyecto.','error');return}const replaced=new Set(entries.map(e=>indexOf(e.r,e.c)));const items=[...importedItems.filter(e=>!replaced.has(indexOf(e.r,e.c))),...entries.map(e=>({filename:e.file.name,key:e.key||null,r:e.r,c:e.c}))];const used=new Set(occupied);for(const e of entries)if(inRange(e.r,e.c))used.add(indexOf(e.r,e.c));jsonDownload({version:1,projectConfig:{...grid,prefix,path:pngPath($('spritePath').value)},occupiedIndices:[...used].sort((a,b)=>a-b),lastUsed:used.size?Math.max(...used)+1:0,positions:allPositions(),items},'pd3_sprite_project.json')}
 function clickedCanvas(ev){const rect=preview.getBoundingClientRect();const x=(ev.clientX-rect.left)/rect.width*grid.w,y=(ev.clientY-rect.top)/rect.height*grid.h;
  const c=Math.floor(x/tileW())+1,r=Math.floor(y/tileH())+1;if(!inRange(r,c))return;selectedIndex=indexOf(r,c);
  if(selectedEntryId!==null){const e=entries.find(e=>e.id===selectedEntryId);if(e&&!usedByNew(selectedIndex)){placeEntry(e,r,c);return}}

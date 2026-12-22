@@ -1,6 +1,6 @@
 import skillinfo from "../../../data/skills3/skillinfo.json";
 import weaponTraits from "../../../data/skills3/weaponTraits.json";
-import loadoutData from "../../../data/payday3_loadout_items.json";
+import loadoutData from "../../../data/loadoutData.js";
 import { normalize } from "../../../library/utils/normalize.js";
 import { formatWeaponSlotLabel, formatWeaponTypeLabel } from "../../../utils/searchPresentation.utils.js";
 
@@ -31,31 +31,23 @@ export const groups = skillinfo.skillGroups.map(group => group.name);
 export const tags = [...new Set(skills.flatMap(skill => skill.tags))].sort((a, b) => a.localeCompare(b));
 export const costs = [...new Set(skills.map(skill => skill.cost))].sort((a, b) => a - b);
 
-const { traitsByWeaponKey, catalogOnlyWeapons } = weaponTraits;
+const { traitsByWeaponKey } = weaponTraits;
 
-const originalWeapons = ["primary", "secondary"].flatMap(slot =>
+export const weapons = ["primary", "secondary"].flatMap(slot =>
   Object.values(loadoutData[slot] ?? {})
-    .filter(weapon => weapon.preset !== 1 && Object.hasOwn(traitsByWeaponKey, weapon.key))
+    .filter(weapon => weapon.preset !== 1 && (weapon.trait || traitsByWeaponKey[weapon.key]))
     .map(weapon => ({
-      key: weapon.key,
-      name: weapon.name,
-      type: weapon.type,
-      slot,
-      sprite_pos: weapon.sprite_pos,
-      legacyKey: weapon.key,
+      key: weapon.key, name: weapon.name, type: weapon.type, slot,
+      sprite_pos: weapon.sprite_pos, legacyKey: weapon.key,
+      trait: weapon.trait ?? traitsByWeaponKey[weapon.key],
+      typeLabel: formatWeaponTypeLabel(weapon.type),
+      slotLabel: formatWeaponSlotLabel(slot),
     }))
-);
-
-export const weapons = [...originalWeapons, ...catalogOnlyWeapons]
-  .map(weapon => ({
-    ...weapon,
-    trait: traitsByWeaponKey[weapon.key],
-    typeLabel: formatWeaponTypeLabel(weapon.type),
-    slotLabel: formatWeaponSlotLabel(weapon.slot),
-  }))
-  .sort((a, b) => a.name.localeCompare(b.name));
+).sort((a, b) => a.name.localeCompare(b.name));
 
 export const weaponByKey = new Map(weapons.map(weapon => [weapon.key, weapon]));
+// Existing bookmarked catalog links remain valid.
+export const resolveCatalogWeapon = key => weaponByKey.get(({ "skills3:pilum-mpar": "Pilum", "skills3:gila-lrr": "Osiris" })[key] ?? key);
 export const traits = [...new Set(weapons.map(weapon => weapon.trait))].sort();
 export const weaponTypes = [...new Set(weapons.map(weapon => weapon.type))]
   .map(value => ({ value, label: formatWeaponTypeLabel(value) }))
@@ -159,7 +151,7 @@ export function filterSkills(filters = {}) {
     (!tag || item.tags.includes(tag)) &&
     (!cost || String(item.cost) === String(cost)) &&
     (!role || item.roleIds.includes(String(role))) &&
-    (!weapon || matchingEffectTags(item, weaponByKey.get(weapon)).length > 0) &&
+    (!weapon || matchingEffectTags(item, resolveCatalogWeapon(weapon)).length > 0) &&
     matchesText(q, [
       item.name, item.desc, item.group, ...item.tags,
       ...item.roleIds.map(id => roleById.get(id)?.name),
@@ -174,7 +166,7 @@ export function filterWeapons(filters = {}) {
     (!slot || item.slot === slot) &&
     (!type || item.type === type) &&
     (!trait || item.trait === trait) &&
-    (!weapon || item.key === weapon) &&
+    (!weapon || item.key === resolveCatalogWeapon(weapon)?.key) &&
     (!skill || matchingEffectTags(effectSkill, item).length > 0) &&
     matchesText(q, [item.name, item.typeLabel, typeTags[item.type], item.trait, item.slotLabel])
   );

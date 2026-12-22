@@ -7,7 +7,9 @@ import {
 } from "../../utils/sprites/weaponSprites";
 
 export default function WeaponSprite({ spritePos, height = 48 }) {
-  if (!spritePos) return null;
+  if (!spritePos || !Number.isInteger(spritePos.r) || !Number.isInteger(spritePos.c) || spritePos.r < 1 || spritePos.c < 1) {
+    return <div aria-label="Weapon image unavailable" style={{ width: height * 2, height, display: "grid", placeContent: "center", color: "#a7a7a7", border: "1px dashed #555", borderRadius: 4, fontSize: ".75rem" }}>No image</div>;
+  }
 
   const { r, c } = spritePos;
 

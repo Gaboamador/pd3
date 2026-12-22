@@ -1,4 +1,6 @@
-import loadoutData from "../data/payday3_loadout_items.json";
+import { getRole } from "../build/skills3Model.js";
+import { isSkills3 } from "../build/skillSystem.js";
+import loadoutData from "../data/loadoutData.js";
 import platesData from "../data/payday3_armor_plates.json";
 
 const loadoutIndex = Object.values(loadoutData)
@@ -71,11 +73,11 @@ export function matchesBuildLibrarySearch(build, query) {
   if (!words.length) return true;
   const details = getBuildLibraryDetails(build);
   const text = normalizeBuildSearch([build?.name, ...Object.values(details)].join(" "));
-  return words.every(word => text.includes(word));
+  return words.every(word => text.includes(word) || (isSkills3(build) && normalizeBuildSearch(getRole(build)?.name).includes(word)));
 }
 
 export function buildPreviewParts(build) {
   const { primary, secondary, overkill, armor, plates, throwable, deployable, tool } = getBuildLibraryDetails(build);
   const armorFull = armor && plates ? `${armor} (${plates})` : armor;
-  return [primary, secondary, overkill, armorFull, throwable, deployable, tool].filter(Boolean);
+  return [isSkills3(build) ? "Skills 3.0" : null, isSkills3(build) ? getRole(build)?.name : null, primary, secondary, overkill, armorFull, throwable, deployable, tool].filter(Boolean);
 }

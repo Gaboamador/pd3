@@ -598,6 +598,32 @@
     "weaponTypes": ["revolver"],
     "iconicOnly": true
   },
+  "perk_baba": {
+    "key": "perk_baba",
+    "name": "Failure to Stop",
+    "sourceKey": "Perk_Baba",
+    "values": {
+      "AdditionalHeadshotMultiplier": {
+        "value": 0.75,
+        "type": "rate"
+      }
+    },
+    "scope": "weapon",
+    "optionType": "perk",
+    "weaponTypes": ["pistol"],
+    "iconicOnly": true
+  },
+  "perk_weapons_free": {
+    "key": "perk_weapons_free",
+    "name": "Weapons Free",
+    "sourceKey": "Perk_Chulak",
+    "sprite_pos": null,
+    "values": {},
+    "scope": "weapon",
+    "optionType": "perk",
+    "weaponTypes": ["smg"],
+    "iconicOnly": true
+  },
   "perk_double_cross": {
     "key": "perk_double_cross",
     "name": "Double-Cross",

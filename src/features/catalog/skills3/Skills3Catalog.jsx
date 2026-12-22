@@ -1,11 +1,11 @@
 import { useEffect, useLayoutEffect, useMemo, useRef } from "react";
-import { Link, useSearchParams } from "react-router-dom";
+import { Link, useSearchParams, useLocation, useNavigate } from "react-router-dom";
 import { LuSearch, LuX, LuArrowLeftRight, LuCrosshair } from "react-icons/lu";
 import WeaponSprite from "../../../build/components/weapons/WeaponSprite";
 import ScrollArrow from "../../../components/ScrollArrow";
 import {
   skills, roles, weapons, groups, tags, costs, traits, weaponTypes,
-  skillById, weaponByKey, roleById, filterSkills, filterWeapons, filterRoles,
+  skillById, resolveCatalogWeapon, roleById, filterSkills, filterWeapons, filterRoles,
   compatibleSkills, compatibleWeapons, matchingEffectTags, highlightParts,
 } from "./catalogModel.js";
 import styles from "./Skills3Catalog.module.scss";
@@ -116,7 +116,7 @@ function WeaponCard({ weapon, query, effectSkill }) {
           <LuArrowLeftRight aria-hidden="true" /> {related.length} matching Skills ›
         </Link>
         {weapon.legacyKey && (
-          <Link className={styles.secondaryLink} to={`/catalog/${encodeURIComponent(weapon.legacyKey)}`}>Legacy details ›</Link>
+          <Link className={styles.secondaryLink} to={`/catalog/${encodeURIComponent(weapon.legacyKey)}`}>Weapon details ›</Link>
         )}
       </div>
     </article>
@@ -157,6 +157,8 @@ const slotOptions = [{ value: "primary", label: "Primary" }, { value: "secondary
 
 export default function Skills3Catalog() {
   const [params, setParams] = useSearchParams();
+  const location = useLocation();
+  const navigate = useNavigate();
   const pendingParams = useRef(params);
   useLayoutEffect(() => {
     pendingParams.current = params;
@@ -190,7 +192,7 @@ export default function Skills3Catalog() {
     return filterSkills(filters);
   }, [filters, isWeapons, isRoles, query]);
 
-  const weapon = weaponByKey.get(filters.weapon);
+  const weapon = resolveCatalogWeapon(filters.weapon);
   const skill = skillById.get(filters.skill);
   const total = isWeapons ? weapons.length : isRoles ? roles.length : skills.length;
   const role = roleById.get(filters.role);
@@ -203,6 +205,8 @@ export default function Skills3Catalog() {
 
   return (
     <main className={`${styles.page} ${!isWeapons && !isRoles ? styles.skillPage : ""}`}>
+      {location.state?.fromExplorer && <button type="button" className="secondary" onClick={() => navigate(`/library-explorer${location.state.explorerSearch ?? ""}`, {state:{restoreQuery:location.state.explorerQuery,restoreScroll:true}})}>‹ Back to Library Explorer</button>}
+      {location.state?.fromCompare && <button type="button" className="secondary" onClick={() => navigate(-1)}>‹ Back to comparison</button>}
       <section className={styles.catalogPanel} aria-label="Skills 3.0 catalog filters">
         <div className={styles.controls}>
           <nav className={styles.tabs} aria-label="Skills 3.0 catalog sections">
@@ -242,7 +246,7 @@ export default function Skills3Catalog() {
               }}><LuX /></button>
             </div>
           )}
-          {isWeapons && <p className={styles.note}>Base weapons with a known Trait. Iconic variants and Overkill are not classified here. Legacy details may reflect the old version.</p>}
+          {isWeapons && <p className={styles.note}>Base weapons with a known Trait. Iconic variants and Overkill are not classified here. Weapon details use the current source data.</p>}
           {isWeapons && skill && <p className={styles.note}>Matches a Weapon Type or Trait explicitly tagged in the Skill. General Skills and other conditions are not inferred.</p>}
           {!isWeapons && weapon && <p className={styles.note}>Only Skills with explicit matching weapon effect tags are shown.</p>}
           <div className={styles.resultBar}>

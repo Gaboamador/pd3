@@ -1,3 +1,5 @@
+import { SKILLS_3, LEGACY_SKILLS, filterSkillSystem } from "../../build/skillSystem.js";
+import perksData from "../../data/perksData.js";
 import { useMemo, useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate, useLocation } from "react-router-dom";
@@ -17,7 +19,7 @@ import { decodeFilters } from "../utils/filterSerialization";
 import { buildWeaponTypeIndex } from "../utils/buildWeaponTypeIndex";
 
 import HeistDealer from "../../heistDealer/HeistDealer";
-import loadoutData from "../../data/payday3_loadout_items.json";
+import loadoutData from "../../data/loadoutData.js";
 import Spinner from "../../components/Spinner";
 import BuildWheel from "../components/BulidWheel";
 
@@ -44,9 +46,11 @@ export default function LibraryRoulette() {
   const [selectedIndex, setSelectedIndex] = useState(null);
   const [filtersOpen, setFiltersOpen] = useState(false);
 
+  const params = new URLSearchParams(location.search);
+  const system = params.get("skills") === LEGACY_SKILLS || (!params.has("skills") && params.has("filters")) ? LEGACY_SKILLS : SKILLS_3;
   const indexedBuilds = useMemo(
-    () => attachSearchIndexToBuilds(filterActiveBuilds(library)),
-    [library]
+    () => attachSearchIndexToBuilds(filterActiveBuilds(filterSkillSystem(library, system)), {loadoutData, perksData}),
+    [library, system]
   );
 
   const weaponTypeIndex = useMemo(() => {
@@ -67,7 +71,7 @@ export default function LibraryRoulette() {
           return {
             type: "skill",
             key: f.key,
-            state: f.state ?? "base",
+            state: system === SKILLS_3 ? "any" : f.state ?? "base",
           };
 
         case "weaponType":
@@ -87,7 +91,7 @@ export default function LibraryRoulette() {
           return { type: f.k, key: f.key };
       }
     });
-  }, [location.search]);
+  }, [location.search, system]);
 
   // 2️⃣ Filtrar pool
   const basePool = useMemo(() => {
@@ -362,7 +366,10 @@ export default function LibraryRoulette() {
             )}
 
             <div className={styles.poolHeader}>
-              <div className={styles.resultsLength}>
+              <select aria-label="Skill system" value={system} disabled={spinning} onChange={e => {setSelected(null);setSelectedIndex(null);navigate({pathname:location.pathname,search:new URLSearchParams({skills:e.target.value}).toString()},{replace:true});}}>
+                <option value={SKILLS_3}>Skills 3.0</option><option value={LEGACY_SKILLS}>Legacy</option>
+              </select>
+              <div className={styles.resultsLength}>{system === SKILLS_3 ? "Skills 3.0 · " : "Legacy · "}
                 {pool.length} {t('library-roulette.msg.title1')}
                 {pool.length !== 1 ? "s" : ""} {t('library-roulette.msg.title2')}
               </div>

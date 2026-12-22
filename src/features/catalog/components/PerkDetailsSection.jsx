@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import loadoutData from "../../../data/payday3_loadout_items.json";
+import loadoutData from "../../../data/loadoutData.js";
 import perksData from "../../../data/perksData.js";
 import { formatWeaponTypeLabel } from "../../../utils/searchPresentation.utils";
 import {
@@ -20,7 +20,7 @@ function getOverkillName(weaponKey) {
 
 function getSourceName(source) {
   if (source.kind === "iconic" || source.count === 1) return source.name;
-  return `Any ${formatWeaponTypeLabel(source.weaponType)}`;
+  return source.allOfType === false ? source.names.join(", ") : `Any ${formatWeaponTypeLabel(source.weaponType)}`;
 }
 
 function PerkSource({ source, showPerk = false }) {

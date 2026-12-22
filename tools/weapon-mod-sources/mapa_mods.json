@@ -33,7 +33,12 @@
     "Stock_TQ": "TQ.png",
     "Stock_LightFrame": "Light_Frame.png",
     "Stock_HQ": "HQ.png",
-    "Stock_Minimized": "Minimized_Hook_Stock.png"
+    "Stock_Minimized": "Minimized_Hook_Stock.png",
+    "Sight_AlphaWolf": "Alpha_Scope.webp",
+    "Sight_WaywardOptic": "Wayward_Optic.webp",
+    "Sight_SlimWaywardOptic": "Slim_Wayward_Optic.webp",
+    "BarrelExt_WaywardSilencer": "Wayward_Silencer.webp",
+    "BarrelExt_WaywardWrapSilencer": "Wayward_Wrap_Silencer.webp"
   },
   "ATK7": {
     "BarrelExt_SnubSilencer": "Snub_Silencer.png",
@@ -119,7 +124,11 @@
     "VerticalGrip_Stub": "Stub_Grip.png",
     "VerticalGrip_FlatSide": "Flat-Side_STAB_Grip.png",
     "VerticalGrip_QuickHold": "Quick_Hold_Grip.png",
-    "VerticalGrip_RiggerHandstop": "Rigger_Handstop.png"
+    "VerticalGrip_RiggerHandstop": "Rigger_Handstop.png",
+    "Sight_WaywardOptic": "Wayward_Optic.webp",
+    "Sight_SlimWaywardOptic": "Slim_Wayward_Optic.webp",
+    "BarrelExt_WaywardSilencer": "Wayward_Silencer.webp",
+    "BarrelExt_WaywardWrapSilencer": "Wayward_Wrap_Silencer.webp"
   },
   "Castigo44": {
     "Castigo44_Barrel_Ranged": "JMC44_Ranged_Barrel.png",
@@ -231,7 +240,9 @@
     "Sight_Tactical": "Tactical_Sight.png",
     "Sight_Voyeur": "Voyeur_Scope.png",
     "Sight_TargeterOptic": "Targeter_Optic.png",
-    "Sight_LPVO": "Magi_Sight.png"
+    "Sight_LPVO": "Magi_Sight.png",
+    "Sight_WaywardOptic": "Wayward_Optic.webp",
+    "Sight_SlimWaywardOptic": "Slim_Wayward_Optic.webp"
   },
   "Fsa12": {
     "FSA12_Barrel_CQC": null,
@@ -289,7 +300,9 @@
     "Sight_Tactical": "Tactical_Sight.png",
     "Sight_Voyeur": "Voyeur_Scope.png",
     "Sight_TargeterOptic": "Targeter_Optic.png",
-    "Sight_LPVO": "Magi_Sight.png"
+    "Sight_LPVO": "Magi_Sight.png",
+    "Sight_WaywardOptic": "Wayward_Optic.webp",
+    "Sight_SlimWaywardOptic": "Slim_Wayward_Optic.webp"
   },
   "Julius": {
     "Julius_Barrel_Ranged": "SAG9_Ranged_Barrel.png",
@@ -332,7 +345,11 @@
     "Sight_Tactical": "Tactical_Sight.png",
     "Sight_Voyeur": "Voyeur_Scope.png",
     "Sight_TargeterOptic": "Targeter_Optic.png",
-    "Sight_LPVO": "Magi_Sight.png"
+    "Sight_LPVO": "Magi_Sight.png",
+    "Sight_WaywardOptic": "Wayward_Optic.webp",
+    "Sight_SlimWaywardOptic": "Slim_Wayward_Optic.webp",
+    "BarrelExt_WaywardSilencer": "Wayward_Silencer.webp",
+    "BarrelExt_WaywardWrapSilencer": "Wayward_Wrap_Silencer.webp"
   },
   "Justicar": {
     "Justicar_Barrel_Short": "J_12G_Snub_Barrel.png",
@@ -395,7 +412,11 @@
     "VerticalGrip_Stub": "Stub_Grip.png",
     "VerticalGrip_FlatSide": "Flat-Side_STAB_Grip.png",
     "VerticalGrip_QuickHold": "Quick_Hold_Grip.png",
-    "VerticalGrip_RiggerHandstop": "Rigger_Handstop.png"
+    "VerticalGrip_RiggerHandstop": "Rigger_Handstop.png",
+    "Sight_WaywardOptic": "Wayward_Optic.webp",
+    "Sight_SlimWaywardOptic": "Slim_Wayward_Optic.webp",
+    "BarrelExt_WaywardSilencer": "Wayward_Silencer.webp",
+    "BarrelExt_WaywardWrapSilencer": "Wayward_Wrap_Silencer.webp"
   },
   "MX63": {
     "Sight_ClassicRDS": "Classic_RDS.png",
@@ -432,7 +453,11 @@
     "VerticalGrip_Stub": "Stub_Grip.png",
     "VerticalGrip_FlatSide": "Flat-Side_STAB_Grip.png",
     "VerticalGrip_QuickHold": "Quick_Hold_Grip.png",
-    "VerticalGrip_RiggerHandstop": "Rigger_Handstop.png"
+    "VerticalGrip_RiggerHandstop": "Rigger_Handstop.png",
+    "Sight_WaywardOptic": "Wayward_Optic.webp",
+    "Sight_SlimWaywardOptic": "Slim_Wayward_Optic.webp",
+    "BarrelExt_WaywardSilencer": "Wayward_Silencer.webp",
+    "BarrelExt_WaywardWrapSilencer": "Wayward_Wrap_Silencer.webp"
   },
   "Mosconi12C": {
     "Mosconi12C_Barrel_CQC": "M12C_CQC_Barrel.png",
@@ -491,7 +516,11 @@
     "VerticalGrip_Stub": "Stub_Grip.png",
     "VerticalGrip_FlatSide": "Flat-Side_STAB_Grip.png",
     "VerticalGrip_QuickHold": "Quick_Hold_Grip.png",
-    "VerticalGrip_RiggerHandstop": "Rigger_Handstop.png"
+    "VerticalGrip_RiggerHandstop": "Rigger_Handstop.png",
+    "Sight_WaywardOptic": "Wayward_Optic.webp",
+    "Sight_SlimWaywardOptic": "Slim_Wayward_Optic.webp",
+    "BarrelExt_WaywardSilencer": "Wayward_Silencer.webp",
+    "BarrelExt_WaywardWrapSilencer": "Wayward_Wrap_Silencer.webp"
   },
   "PC9": {
     "Sight_ClassicRDS": "Classic_RDS.png",
@@ -525,7 +554,9 @@
     "VerticalGrip_RiggerHandstop": "Rigger_Handstop.png",
     "Grip_Biofit": "Biofit_Grip.png",
     "Grip_Tac": "Tac_Grip.png",
-    "Grip_Perforated": "Perforated_Grip.png"
+    "Grip_Perforated": "Perforated_Grip.png",
+    "Sight_WaywardOptic": "Wayward_Optic.webp",
+    "Sight_SlimWaywardOptic": "Slim_Wayward_Optic.webp"
   },
   "PD5": {
     "PD5_Stock_Combat": "PD5_Combat_Stock.png",
@@ -584,7 +615,11 @@
     "Sight_Tactical": "Tactical_Sight.png",
     "Sight_Voyeur": "Voyeur_Scope.png",
     "Sight_TargeterOptic": "Targeter_Optic.png",
-    "Sight_LPVO": "Magi_Sight.png"
+    "Sight_LPVO": "Magi_Sight.png",
+    "Sight_WaywardOptic": "Wayward_Optic.webp",
+    "Sight_SlimWaywardOptic": "Slim_Wayward_Optic.webp",
+    "BarrelExt_WaywardSilencer": "Wayward_Silencer.webp",
+    "BarrelExt_WaywardWrapSilencer": "Wayward_Wrap_Silencer.webp"
   },
   "Pocket": {
     "Pocket_StockAdapter_Light": "L12G_Light_Grip.png",
@@ -658,7 +693,12 @@
     "BarrelExt_CylindricSilencer": "Cylindric_Silencer.png",
     "BarrelExt_PipedSilencer": "Piped_Silencer.png",
     "BarrelExt_Torque": "Torque_Silencer.png",
-    "BarrelExt_Ridged": "Edge_Ridged_Silencer.png"
+    "BarrelExt_Ridged": "Edge_Ridged_Silencer.png",
+    "Sight_AlphaWolf": "Alpha_Scope.webp",
+    "Sight_WaywardOptic": "Wayward_Optic.webp",
+    "Sight_SlimWaywardOptic": "Slim_Wayward_Optic.webp",
+    "BarrelExt_WaywardSilencer": "Wayward_Silencer.webp",
+    "BarrelExt_WaywardWrapSilencer": "Wayward_Wrap_Silencer.webp"
   },
   "RG5": {
     "Sight_ClassicRDS": "Classic_RDS.png",
@@ -696,7 +736,11 @@
     "VerticalGrip_Stub": "Stub_Grip.png",
     "VerticalGrip_FlatSide": "Flat-Side_STAB_Grip.png",
     "VerticalGrip_QuickHold": "Quick_Hold_Grip.png",
-    "VerticalGrip_RiggerHandstop": "Rigger_Handstop.png"
+    "VerticalGrip_RiggerHandstop": "Rigger_Handstop.png",
+    "Sight_WaywardOptic": "Wayward_Optic.webp",
+    "Sight_SlimWaywardOptic": "Slim_Wayward_Optic.webp",
+    "BarrelExt_WaywardSilencer": "Wayward_Silencer.webp",
+    "BarrelExt_WaywardWrapSilencer": "Wayward_Wrap_Silencer.webp"
   },
   "S40": {
     "S40_Mag_Extended": "S40_Extended_Mag.png",
@@ -813,7 +857,11 @@
     "Sight_Tactical": "Tactical_Sight.png",
     "Sight_Voyeur": "Voyeur_Scope.png",
     "Sight_TargeterOptic": "Targeter_Optic.png",
-    "Sight_LPVO": "Magi_Sight.png"
+    "Sight_LPVO": "Magi_Sight.png",
+    "Sight_WaywardOptic": "Wayward_Optic.webp",
+    "Sight_SlimWaywardOptic": "Slim_Wayward_Optic.webp",
+    "BarrelExt_WaywardSilencer": "Wayward_Silencer.webp",
+    "BarrelExt_WaywardWrapSilencer": "Wayward_Wrap_Silencer.webp"
   },
   "Stryk7": {
     "Stryk7_Mag_Extended": "S7_Extended_Mag.png",
@@ -917,7 +965,11 @@
     "VerticalGrip_Stub": "Stub_Grip.png",
     "VerticalGrip_FlatSide": "Flat-Side_STAB_Grip.png",
     "VerticalGrip_QuickHold": "Quick_Hold_Grip.png",
-    "VerticalGrip_RiggerHandstop": "Rigger_Handstop.png"
+    "VerticalGrip_RiggerHandstop": "Rigger_Handstop.png",
+    "Sight_WaywardOptic": "Wayward_Optic.webp",
+    "Sight_SlimWaywardOptic": "Slim_Wayward_Optic.webp",
+    "BarrelExt_WaywardSilencer": "Wayward_Silencer.webp",
+    "BarrelExt_WaywardWrapSilencer": "Wayward_Wrap_Silencer.webp"
   },
   "War45": {
     "BarrelExt_SnubSilencer": "Snub_Silencer.png",
@@ -951,7 +1003,9 @@
     "Sight_Projection": "Projection_RDS.png",
     "Sight_LightHolographic": "Light_Holographic_Sight.png",
     "Sight_SquareClaim": "Square_Claim.png",
-    "Sight_Seymour": "SM-2_Sight.png"
+    "Sight_Seymour": "SM-2_Sight.png",
+    "Sight_WaywardOptic": "Wayward_Optic.webp",
+    "Sight_SlimWaywardOptic": "Slim_Wayward_Optic.webp"
   },
   "Yates": {
     "Yates_Mag_Short": "RJB9_Compact_Mag.png",
@@ -1035,7 +1089,11 @@
     "VerticalGrip_Cylinder": "Cylinder_Grip.png",
     "VerticalGrip_AngledGhost": "Angled_Ghost_Grip.png",
     "VerticalGrip_Stub": "Stub_Grip.png",
-    "VerticalGrip_FlatSide": "Flat-Side_STAB_Grip.png"
+    "VerticalGrip_FlatSide": "Flat-Side_STAB_Grip.png",
+    "Sight_WaywardOptic": "Wayward_Optic.webp",
+    "Sight_SlimWaywardOptic": "Slim_Wayward_Optic.webp",
+    "BarrelExt_WaywardSilencer": "Wayward_Silencer.webp",
+    "BarrelExt_WaywardWrapSilencer": "Wayward_Wrap_Silencer.webp"
   },
   "m7p": {
     "M7P_Barrel_CQC": "M7P_CQC_Barrel.png",
@@ -1102,5 +1160,18 @@
     "DualGrimshot_ChargingHandle_Stable": "G_Stable_Charging_Handle.png",
     "DualGrimshot_Grip_Birdhead": "G_Birdhead_Grip.png",
     "DualGrimshot_Grip_Ranger": "G_Ranger_Grip.png"
+  },
+  "Osiris": {
+    "Sight_AlphaWolf": "Alpha_Scope.webp",
+    "Sight_WaywardOptic": "Wayward_Optic.webp",
+    "Sight_SlimWaywardOptic": "Slim_Wayward_Optic.webp",
+    "BarrelExt_WaywardSilencer": "Wayward_Silencer.webp",
+    "BarrelExt_WaywardWrapSilencer": "Wayward_Wrap_Silencer.webp"
+  },
+  "Pilum": {
+    "Sight_WaywardOptic": "Wayward_Optic.webp",
+    "Sight_SlimWaywardOptic": "Slim_Wayward_Optic.webp",
+    "BarrelExt_WaywardSilencer": "Wayward_Silencer.webp",
+    "BarrelExt_WaywardWrapSilencer": "Wayward_Wrap_Silencer.webp"
   }
 }

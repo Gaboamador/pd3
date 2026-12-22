@@ -6,6 +6,8 @@
  * Los archivos JS descargados de terceros nunca se escriben desde aquí.
  */
 import perkDefinitions from './payday3_perks.json';
+import loadoutData from './loadoutData.js';
+import { getSourcePerkIds } from './weaponAttachments.js';
 import { getAttachment } from './weaponAttachments.js';
 import { renderSkillText } from '../build/utils/skillText.utils.js';
 
@@ -41,6 +43,22 @@ export function resolveWeaponPerkDescription(perk, getSource = getAttachment) {
 function hydrateWeaponPerk(perk, getSource) {
   const source = perk.sourceKey ? getSource(perk.sourceKey) : null;
   const perkType = source?.perkType;
+  // Source templates occasionally rename parameters without supplying values.
+  // Retain confirmed local values and label missing quantities; never guess.
+  const valueAliases = {
+    perk_lethal_cadence: { IncreasedReloadSpeed: "CycleSpeedIncrease" },
+    perk_double_cross: { BuffDuration: "DecayDuration" },
+    perk_trickshot: { IncreasedEquipSpeed: "IncreasedSwapSpeed" },
+  };
+  const values = { ...perk.values };
+  for (const [target, previous] of Object.entries(valueAliases[perk.key] ?? {})) {
+    if (!values[target] && values[previous]) values[target] = values[previous];
+  }
+  const resolved = resolveWeaponPerkDescription({ ...perk, values }, getSource);
+  const partial = getSource === getAttachment && source?.description && Object.keys(values).some(key => Number.isFinite(values[key]?.value))
+    ? renderSkillText(source.description, values).replace(/\{[A-Za-z0-9_]+\}/g, "[value unavailable]") : null;
+  const sourceText = getSource === getAttachment && source?.description
+    ? source.description.replace(/<[^>]*>/g, "").replace(/\{[A-Za-z0-9_]+\}/g, "[value unavailable]") : null;
 
   return {
     ...perk,
@@ -48,7 +66,7 @@ function hydrateWeaponPerk(perk, getSource) {
     // Mantener los flags derivados para no cambiar contratos de componentes.
     equipped: perkType === 'equipped',
     persistent: perkType === 'persistent',
-    description: resolveWeaponPerkDescription(perk, getSource),
+    description: resolved === UNAVAILABLE_DESCRIPTION ? partial ?? sourceText ?? resolved : resolved,
   };
 }
 
@@ -59,5 +77,30 @@ export function buildPerksData(definitions, getSource = getAttachment) {
   ]));
 }
 
-const perksData = buildPerksData(perkDefinitions);
+// New source perks get stable application keys; unknown parameters are not
+// invented. Existing definitions / preset references remain valid.
+const definitions = { ...perkDefinitions };
+const knownBySource = new Map(Object.values(definitions).filter(p => p.scope === "weapon").map(p => [p.sourceKey, p]));
+for (const weapon of ["primary", "secondary"].flatMap(slot => Object.values(loadoutData[slot])).filter(w => w.preset !== 1)) {
+  for (const sourceKey of getSourcePerkIds(weapon) ?? []) {
+    let perk = knownBySource.get(sourceKey);
+    if (!perk) {
+      const source = getAttachment(sourceKey);
+      if (!source?.displayName) continue;
+      const key = "perk_source_" + sourceKey.slice(5).toLowerCase();
+      perk = { key, sourceKey, name: source.displayName, scope: "weapon", optionType: "perk", weaponTypes: [],
+        description: source.description?.replace(/<[^>]*>/g,"").replace(/\{[A-Za-z0-9_]+\}/g,"[value unavailable]") ?? UNAVAILABLE_DESCRIPTION,
+        values: {}, sprite_pos: null };
+      definitions[key] = perk;
+      knownBySource.set(sourceKey, perk);
+    }
+    // Reconcile type coverage without mutating the original JSON.
+    if (perk.iconicOnly || !perk.weaponTypes?.includes(weapon.type)) {
+      perk = { ...perk, iconicOnly: false, weaponTypes: [...new Set([...(perk.weaponTypes ?? []), weapon.type])] };
+      definitions[perk.key] = perk;
+      knownBySource.set(sourceKey, perk);
+    }
+  }
+}
+const perksData = buildPerksData(definitions);
 export default perksData;

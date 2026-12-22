@@ -1,8 +1,10 @@
-import { MAX_SKILL_POINTS } from "./build.constants";
-import { calculateSkillPoints } from "./utils/skillPoints.utils";
-import { validateArmorPlatesOrder } from "./utils/armor.utils";
-import { validateWeaponMods } from "./utils/loadout.utils";
-import { validateLoadoutPerks } from "./utils/perks.utils";
+import { isSkills3 } from "./skillSystem.js";
+import { validateSkills3 } from "./skills3Model.js";
+import { MAX_SKILL_POINTS } from "./build.constants.js";
+import { calculateSkillPoints } from "./utils/skillPoints.utils.js";
+import { validateArmorPlatesOrder } from "./utils/armor.utils.js";
+import { validateWeaponMods } from "./utils/loadout.utils.js";
+import { validateLoadoutPerks } from "./utils/perks.utils.js";
 
 /**
  * @param {import("./build.types").Build} build
@@ -12,6 +14,8 @@ export function validateBuild(build, data) {
   const issues = [];
 
   // Skills
+  if (isSkills3(build)) issues.push(...validateSkills3(build));
+  else {
   const points = calculateSkillPoints(build.skills, data.skillsData);
   if (points > MAX_SKILL_POINTS) {
     issues.push({
@@ -28,6 +32,8 @@ export function validateBuild(build, data) {
         meta: { skillKey },
       });
     }
+  }
+
   }
 
   // Armor plates order / capacity

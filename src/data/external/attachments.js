@@ -5,24 +5,16 @@ const ATTACHMENT_DATA = Object.freeze({
         "displayName": "CQC Barrel",
         "attributeModifierMap": [
             {
-                "attribute": "OverallSwapSpeed",
-                "value": 5
-            },
-            {
                 "attribute": "TargetingTransitionTime",
                 "value": 10
             },
             {
                 "attribute": "OverallGunkick",
-                "value": 5
+                "value": 15
             },
             {
                 "attribute": "DamageDistance",
-                "value": -5
-            },
-            {
-                "attribute": "OverallSpread",
-                "value": -5
+                "value": -10
             },
             {
                 "attribute": "OverallRecoil",
@@ -36,26 +28,18 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "DamageDistance",
-                "value": 10
+                "value": 15
             },
             {
                 "attribute": "OverallRecoil",
-                "value": 5
-            },
-            {
-                "attribute": "OverallSpread",
-                "value": 5
-            },
-            {
-                "attribute": "OverallSwapSpeed",
-                "value": -5
-            },
-            {
-                "attribute": "TargetingTransitionTime",
-                "value": -5
+                "value": 10
             },
             {
                 "attribute": "OverallGunkick",
+                "value": -10
+            },
+            {
+                "attribute": "TargetingTransitionTime",
                 "value": -5
             }
         ]
@@ -82,7 +66,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "OverallReloadPlayRate",
-                "value": -10
+                "value": -15
             }
         ],
         "magazineData": {
@@ -100,7 +84,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "OverallReloadPlayRate",
-                "value": 15
+                "value": 25
             }
         ],
         "magazineData": {
@@ -134,15 +118,15 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "VerticalRecoil",
-                "value": 10
+                "value": 15
             },
             {
                 "attribute": "VerticalGunkick",
-                "value": 5
+                "value": 10
             },
             {
                 "attribute": "HorizontalRecoil",
-                "value": -5
+                "value": -10
             }
         ]
     },
@@ -152,7 +136,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "TargetingTransitionTime",
-                "value": 5
+                "value": 10
             },
             {
                 "attribute": "SprintExitPlayRate",
@@ -169,7 +153,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "OverallRecoil",
-                "value": 5
+                "value": 10
             },
             {
                 "attribute": "OverallSwapSpeed",
@@ -186,7 +170,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "OverallReloadPlayRate",
-                "value": 5
+                "value": 10
             }
         ],
         "magazineData": {
@@ -215,7 +199,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "OverallReloadPlayRate",
-                "value": -10
+                "value": -15
             }
         ],
         "magazineData": {
@@ -233,7 +217,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "OverallReloadPlayRate",
-                "value": 15
+                "value": 25
             }
         ],
         "magazineData": {
@@ -254,7 +238,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "TargetingTransitionTime",
-                "value": 10
+                "value": 20
             },
             {
                 "attribute": "SprintExitPlayRate",
@@ -262,11 +246,11 @@ const ATTACHMENT_DATA = Object.freeze({
             },
             {
                 "attribute": "HipfireSpread",
-                "value": -10
+                "value": -15
             },
             {
                 "attribute": "OverallRecoil",
-                "value": -5
+                "value": -10
             }
         ]
     },
@@ -275,44 +259,277 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "OverallRecoil",
+                "value": 15
+            },
+            {
+                "attribute": "OverallGunkick",
+                "value": 15
+            },
+            {
+                "attribute": "SprintExitPlayRate",
+                "value": -15
+            },
+            {
+                "attribute": "TargetingTransitionTime",
+                "value": -15
+            }
+        ]
+    },
+    "Ammo_12gauge": {},
+    "Ammo_277_Fury": {},
+    "Ammo_357magnum": {},
+    "Ammo_40mm": {},
+    "Ammo_410Bore": {},
+    "Ammo_44_SW": {},
+    "Ammo_44magnum": {},
+    "Ammo_500Magnum": {},
+    "Ammo_50AE": {},
+    "Ammo_5_56_Nato": {},
+    "Ammo_9mm": {},
+    "Arges_Perk_Christine": {
+        "displayName": "Killer Motor"
+    },
+    "Atlantis_BarrelExtension_Standard": {},
+    "Atlantis_Barrel_Long": {
+        "displayName": "Ranged Barrel",
+        "attributeModifierMap": [
+            {
+                "attribute": "DamageDistance",
+                "value": 15
+            },
+            {
+                "attribute": "OverallRecoil",
                 "value": 10
+            },
+            {
+                "attribute": "OverallGunkick",
+                "value": -10
+            },
+            {
+                "attribute": "TargetingTransitionTime",
+                "value": -5
+            }
+        ]
+    },
+    "Atlantis_Barrel_Short": {
+        "displayName": "Ultralight Barrel",
+        "attributeModifierMap": [
+            {
+                "attribute": "TargetingTransitionTime",
+                "value": 10
+            },
+            {
+                "attribute": "OverallGunkick",
+                "value": 15
+            },
+            {
+                "attribute": "DamageDistance",
+                "value": -10
+            },
+            {
+                "attribute": "OverallRecoil",
+                "value": -5
+            }
+        ]
+    },
+    "Atlantis_Barrel_Standard": {},
+    "Atlantis_Body_Standard": {},
+    "Atlantis_Charginghandle_Standard": {},
+    "Atlantis_Grip_Friction": {
+        "displayName": "Friction Grip",
+        "attributeModifierMap": [
+            {
+                "attribute": "OverallRecoil",
+                "value": 5
+            },
+            {
+                "attribute": "OverallSwapSpeed",
+                "value": 10
+            },
+            {
+                "attribute": "HipfireSpread",
+                "value": -5
+            }
+        ]
+    },
+    "Atlantis_Grip_Grained": {
+        "displayName": "Grained Grip",
+        "attributeModifierMap": [
+            {
+                "attribute": "OverallGunkick",
+                "value": 15
+            },
+            {
+                "attribute": "TargetingTransitionTime",
+                "value": -5
+            }
+        ]
+    },
+    "Atlantis_Grip_Ribbed": {
+        "displayName": "Ribbed Grip",
+        "attributeModifierMap": [
+            {
+                "attribute": "VerticalRecoil",
+                "value": 20
+            },
+            {
+                "attribute": "VerticalGunkick",
+                "value": 5
+            },
+            {
+                "attribute": "HorizontalRecoil",
+                "value": -10
+            }
+        ]
+    },
+    "Atlantis_Grip_Standard": {},
+    "Atlantis_Mag_Compact": {
+        "displayName": "Compact Magazine",
+        "attributeModifierMap": [
+            {
+                "attribute": "OverallReloadPlayRate",
+                "value": 10
+            }
+        ],
+        "magazineData": {
+            "ammoLoaded": 25,
+            "ammoInventory": 300,
+            "ammoInventoryMax": 450,
+            "ammoPickup": {
+                "min": 6,
+                "max": 12
+            }
+        }
+    },
+    "Atlantis_Mag_Quick": {
+        "displayName": "Quick-Pull Magazine",
+        "attributeModifierMap": [
+            {
+                "attribute": "OverallReloadPlayRate",
+                "value": 25
+            }
+        ],
+        "magazineData": {
+            "ammoLoaded": 50,
+            "ammoInventory": 250,
+            "ammoInventoryMax": 300,
+            "ammoPickup": {
+                "min": 6,
+                "max": 12
+            }
+        }
+    },
+    "Atlantis_Mag_Standard": {
+        "magazineData": {
+            "ammoLoaded": 50,
+            "ammoInventory": 250,
+            "ammoInventoryMax": 300,
+            "ammoPickup": {
+                "min": 6,
+                "max": 12
+            }
+        }
+    },
+    "Atlantis_RearSight_Standard": {},
+    "Atlantis_SightMount_Standard": {
+        "displayName": "Sling",
+        "attributeModifierMap": [
+            {
+                "attribute": "EquipPlayRate",
+                "value": 10
+            },
+            {
+                "attribute": "OverallGunkick",
+                "value": -5
+            }
+        ]
+    },
+    "Atlantis_Stock_Extended": {
+        "displayName": "Extended Stock",
+        "attributeModifierMap": [
+            {
+                "attribute": "OverallRecoil",
+                "value": 20
+            },
+            {
+                "attribute": "OverallSpread",
+                "value": 5
+            },
+            {
+                "attribute": "EquipPlayRate",
+                "value": -10
+            },
+            {
+                "attribute": "OverallSwapSpeed",
+                "value": -5
+            }
+        ]
+    },
+    "Atlantis_Stock_Padded": {
+        "displayName": "Padded Stock",
+        "attributeModifierMap": [
+            {
+                "attribute": "OverallGunkick",
+                "value": 15
+            },
+            {
+                "attribute": "OverallRecoil",
+                "value": 10
+            },
+            {
+                "attribute": "ViewKickRecoverySpeed",
+                "value": -10
+            },
+            {
+                "attribute": "TargetingTransitionTime",
+                "value": -5
+            }
+        ]
+    },
+    "Atlantis_Stock_Sling": {
+        "displayName": "Sling",
+        "attributeModifierMap": [
+            {
+                "attribute": "EquipPlayRate",
+                "value": 15
+            },
+            {
+                "attribute": "OverallGunkick",
+                "value": -5
+            }
+        ]
+    },
+    "Atlantis_Stock_Standard": {},
+    "BarrelExt_12GCoronetMuzzle": {
+        "displayName": "Coronet Muzzle",
+        "attributeModifierMap": [
+            {
+                "attribute": "HorizontalRecoil",
+                "value": 25
+            },
+            {
+                "attribute": "VerticalRecoil",
+                "value": -10
+            },
+            {
+                "attribute": "TargetingTransitionTime",
+                "value": -5
+            }
+        ]
+    },
+    "BarrelExt_12GGrimCompensator": {
+        "displayName": "12G Grim Compensator",
+        "attributeModifierMap": [
+            {
+                "attribute": "ViewKickRecoverySpeed",
+                "value": 5
             },
             {
                 "attribute": "OverallGunkick",
                 "value": 10
             },
             {
-                "attribute": "SprintExitPlayRate",
-                "value": -10
-            },
-            {
-                "attribute": "TargetingTransitionTime",
-                "value": -10
-            }
-        ]
-    },
-    "Ammo_12gauge": {},
-    "Ammo_357magnum": {},
-    "Ammo_40mm": {},
-    "Ammo_410Bore": {},
-    "Ammo_44magnum": {},
-    "Ammo_500Magnum": {},
-    "Ammo_50AE": {},
-    "Ammo_5_56_Nato": {},
-    "Ammo_9mm": {},
-    "BarrelExt_12GCoronetMuzzle": {
-        "displayName": "Coronet Muzzle",
-        "attributeModifierMap": [
-            {
-                "attribute": "HorizontalRecoil",
-                "value": 15
-            },
-            {
-                "attribute": "VerticalRecoil",
-                "value": -5
-            },
-            {
-                "attribute": "TargetingTransitionTime",
+                "attribute": "OverallSpread",
                 "value": -5
             }
         ]
@@ -322,7 +539,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "OverallRecoil",
-                "value": 5
+                "value": 10
             },
             {
                 "attribute": "DamageDistance",
@@ -339,7 +556,7 @@ const ATTACHMENT_DATA = Object.freeze({
             },
             {
                 "attribute": "DamageDistance",
-                "value": 5
+                "value": 10
             },
             {
                 "attribute": "OverallRecoil",
@@ -352,7 +569,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "HorizontalRecoil",
-                "value": 10
+                "value": 20
             },
             {
                 "attribute": "VerticalGunkick",
@@ -360,7 +577,7 @@ const ATTACHMENT_DATA = Object.freeze({
             },
             {
                 "attribute": "OverallSpread",
-                "value": -10
+                "value": -15
             }
         ]
     },
@@ -369,7 +586,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "OverallSwapSpeed",
-                "value": -5
+                "value": -10
             },
             {
                 "attribute": "TargetingTransitionTime",
@@ -378,22 +595,43 @@ const ATTACHMENT_DATA = Object.freeze({
         ]
     },
     "BarrelExt_Breacher": {
-        "displayName": "Breacher Muzzle ",
+        "displayName": "Breacher Muzzle",
         "attributeModifierMap": [
             {
                 "attribute": "HorizontalRecoil",
-                "value": 10
+                "value": 15
             },
             {
                 "attribute": "HorizontalGunkick",
-                "value": 5
+                "value": 10
             },
             {
                 "attribute": "EquipPlayRate",
-                "value": -5
+                "value": -10
             },
             {
                 "attribute": "ViewKickRecoveryDelay",
+                "value": -5
+            }
+        ]
+    },
+    "BarrelExt_BruteCompensator": {
+        "displayName": "Brute Compensator",
+        "attributeModifierMap": [
+            {
+                "attribute": "VerticalRecoil",
+                "value": 30
+            },
+            {
+                "attribute": "OverallGunkick",
+                "value": -10
+            },
+            {
+                "attribute": "OverallSwapSpeed",
+                "value": -10
+            },
+            {
+                "attribute": "SpreadIncrement",
                 "value": -5
             }
         ]
@@ -403,15 +641,15 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "VerticalRecoil",
-                "value": 10
+                "value": 15
             },
             {
                 "attribute": "VerticalGunkick",
-                "value": 5
+                "value": 10
             },
             {
                 "attribute": "HorizontalRecoil",
-                "value": -10
+                "value": -15
             }
         ]
     },
@@ -420,11 +658,11 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "HorizontalRecoil",
-                "value": 15
+                "value": 25
             },
             {
                 "attribute": "VerticalRecoil",
-                "value": -5
+                "value": -10
             },
             {
                 "attribute": "TargetingTransitionTime",
@@ -437,7 +675,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "OverallSpread",
-                "value": 5
+                "value": 10
             },
             {
                 "attribute": "DamageDistance",
@@ -450,7 +688,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "HorizontalGunkick",
-                "value": 5
+                "value": 10
             },
             {
                 "attribute": "OverallRecoil",
@@ -471,11 +709,11 @@ const ATTACHMENT_DATA = Object.freeze({
             },
             {
                 "attribute": "HorizontalRecoil",
-                "value": 10
+                "value": 20
             },
             {
                 "attribute": "TargetingTransitionTime",
-                "value": -5
+                "value": -10
             }
         ]
     },
@@ -484,15 +722,15 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "VerticalRecoil",
-                "value": 10
+                "value": 15
             },
             {
                 "attribute": "VerticalGunkick",
-                "value": 5
+                "value": 10
             },
             {
                 "attribute": "HorizontalRecoil",
-                "value": -10
+                "value": -15
             }
         ]
     },
@@ -501,11 +739,11 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "HorizontalRecoil",
-                "value": 15
+                "value": 25
             },
             {
                 "attribute": "VerticalRecoil",
-                "value": -5
+                "value": -10
             },
             {
                 "attribute": "TargetingTransitionTime",
@@ -518,11 +756,11 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "VerticalSpreadRadius",
-                "value": 15
+                "value": 25
             },
             {
                 "attribute": "HorizontalSpreadRadius",
-                "value": -10
+                "value": -15
             }
         ]
     },
@@ -531,7 +769,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "OverallSpread",
-                "value": 5
+                "value": 10
             },
             {
                 "attribute": "DamageDistance",
@@ -544,7 +782,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "OverallGunkick",
-                "value": 5
+                "value": 10
             },
             {
                 "attribute": "OverallSpread",
@@ -552,7 +790,7 @@ const ATTACHMENT_DATA = Object.freeze({
             },
             {
                 "attribute": "TargetingTransitionTime",
-                "value": -10
+                "value": -15
             }
         ]
     },
@@ -561,11 +799,11 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "HorizontalRecoil",
-                "value": 5
+                "value": 10
             },
             {
                 "attribute": "DamageDistance",
-                "value": -5
+                "value": -10
             },
             {
                 "attribute": "HipfireSpread",
@@ -578,7 +816,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "OverallRecoil",
-                "value": 5
+                "value": 10
             },
             {
                 "attribute": "DamageDistance",
@@ -591,7 +829,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "OverallSwapSpeed",
-                "value": -5
+                "value": -10
             },
             {
                 "attribute": "TargetingTransitionTime",
@@ -604,7 +842,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "OverallPelletDeviation",
-                "value": 5
+                "value": 10
             },
             {
                 "attribute": "OverallSpread",
@@ -621,7 +859,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "OverallRecoil",
-                "value": 5
+                "value": 10
             },
             {
                 "attribute": "DamageDistance",
@@ -634,11 +872,11 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "HorizontalRecoil",
-                "value": 15
+                "value": 25
             },
             {
                 "attribute": "VerticalRecoil",
-                "value": -5
+                "value": -10
             }
         ]
     },
@@ -656,10 +894,48 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "OverallGunkick",
-                "value": -5
+                "value": -10
             },
             {
                 "attribute": "OverallSwapSpeed",
+                "value": -5
+            }
+        ]
+    },
+    "BarrelExt_WaywardSilencer": {
+        "displayName": "Wayward Silencer",
+        "attributeModifierMap": [
+            {
+                "attribute": "OverallGunkick",
+                "value": 25
+            },
+            {
+                "attribute": "OverallSwapSpeed",
+                "value": -15
+            },
+            {
+                "attribute": "DamageDistance",
+                "value": -15
+            }
+        ]
+    },
+    "BarrelExt_WaywardWrapSilencer": {
+        "displayName": "Wayward Wrap Silencer",
+        "attributeModifierMap": [
+            {
+                "attribute": "OverallSpread",
+                "value": 10
+            },
+            {
+                "attribute": "OverallGunkick",
+                "value": 5
+            },
+            {
+                "attribute": "OverallSwapSpeed",
+                "value": -15
+            },
+            {
+                "attribute": "DamageDistance",
                 "value": -5
             }
         ]
@@ -673,7 +949,7 @@ const ATTACHMENT_DATA = Object.freeze({
             },
             {
                 "attribute": "OverallSpread",
-                "value": 5
+                "value": 10
             }
         ]
     },
@@ -682,11 +958,11 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "OverallGunkick",
-                "value": 10
+                "value": 15
             },
             {
                 "attribute": "TargetingTransitionTime",
-                "value": 5
+                "value": 10
             },
             {
                 "attribute": "OverallRecoil",
@@ -694,7 +970,7 @@ const ATTACHMENT_DATA = Object.freeze({
             },
             {
                 "attribute": "DamageDistance",
-                "value": -5
+                "value": -10
             }
         ]
     },
@@ -704,11 +980,11 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "DamageDistance",
-                "value": 10
+                "value": 15
             },
             {
                 "attribute": "OverallRecoil",
-                "value": 5
+                "value": 10
             },
             {
                 "attribute": "TargetingTransitionTime",
@@ -716,7 +992,7 @@ const ATTACHMENT_DATA = Object.freeze({
             },
             {
                 "attribute": "OverallGunkick",
-                "value": -5
+                "value": -10
             }
         ]
     },
@@ -729,15 +1005,15 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "VerticalRecoil",
-                "value": 10
+                "value": 15
             },
             {
                 "attribute": "VerticalGunkick",
-                "value": 5
+                "value": 10
             },
             {
                 "attribute": "HorizontalRecoil",
-                "value": -5
+                "value": -10
             }
         ]
     },
@@ -747,7 +1023,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "OverallGunkick",
-                "value": 5
+                "value": 10
             },
             {
                 "attribute": "TargetingSpread",
@@ -760,11 +1036,11 @@ const ATTACHMENT_DATA = Object.freeze({
         ]
     },
     "Bison_Grip_Tac": {
-        "displayName": "Tac Grip ",
+        "displayName": "Tac Grip",
         "attributeModifierMap": [
             {
                 "attribute": "OverallRecoil",
-                "value": 5
+                "value": 10
             },
             {
                 "attribute": "OverallSwapSpeed",
@@ -786,15 +1062,15 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "TargetingTransitionTime",
-                "value": 5
-            },
-            {
-                "attribute": "OverallGunkick",
                 "value": 10
             },
             {
+                "attribute": "OverallGunkick",
+                "value": 15
+            },
+            {
                 "attribute": "DamageDistance",
-                "value": -5
+                "value": -10
             },
             {
                 "attribute": "OverallRecoil",
@@ -808,11 +1084,11 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "DamageDistance",
-                "value": 10
+                "value": 15
             },
             {
                 "attribute": "OverallRecoil",
-                "value": 5
+                "value": 10
             },
             {
                 "attribute": "TargetingTransitionTime",
@@ -820,7 +1096,7 @@ const ATTACHMENT_DATA = Object.freeze({
             },
             {
                 "attribute": "OverallGunkick",
-                "value": -5
+                "value": -10
             }
         ]
     },
@@ -829,7 +1105,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "DamageDistance",
-                "value": 5
+                "value": 10
             },
             {
                 "attribute": "OverallSwapSpeed",
@@ -837,7 +1113,7 @@ const ATTACHMENT_DATA = Object.freeze({
             },
             {
                 "attribute": "OverallGunkick",
-                "value": 5
+                "value": 10
             },
             {
                 "attribute": "TargetingTransitionTime",
@@ -845,7 +1121,7 @@ const ATTACHMENT_DATA = Object.freeze({
             },
             {
                 "attribute": "OverallRecoil",
-                "value": -5
+                "value": -10
             }
         ]
     },
@@ -857,15 +1133,15 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "VerticalRecoil",
-                "value": 10
+                "value": 15
             },
             {
                 "attribute": "VerticalGunkick",
-                "value": 5
+                "value": 10
             },
             {
                 "attribute": "HorizontalRecoil",
-                "value": -5
+                "value": -10
             }
         ]
     },
@@ -875,7 +1151,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "OverallGunkick",
-                "value": 5
+                "value": 10
             },
             {
                 "attribute": "TargetingSpread",
@@ -892,7 +1168,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "OverallRecoil",
-                "value": 5
+                "value": 10
             },
             {
                 "attribute": "OverallSwapSpeed",
@@ -910,7 +1186,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "OverallRecoil",
-                "value": 5
+                "value": 10
             },
             {
                 "attribute": "OverallReloadPlayRate",
@@ -928,15 +1204,15 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "OverallGunkick",
-                "value": 10
+                "value": 15
             },
             {
                 "attribute": "TargetingTransitionTime",
-                "value": 5
+                "value": 10
             },
             {
                 "attribute": "DamageDistance",
-                "value": -5
+                "value": -10
             },
             {
                 "attribute": "OverallRecoil",
@@ -950,11 +1226,11 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "DamageDistance",
-                "value": 10
+                "value": 15
             },
             {
                 "attribute": "OverallRecoil",
-                "value": 5
+                "value": 10
             },
             {
                 "attribute": "TargetingTransitionTime",
@@ -962,7 +1238,7 @@ const ATTACHMENT_DATA = Object.freeze({
             },
             {
                 "attribute": "OverallGunkick",
-                "value": -5
+                "value": -10
             }
         ]
     },
@@ -977,7 +1253,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "OverallReloadPlayRate",
-                "value": 5
+                "value": 10
             }
         ],
         "magazineData": {
@@ -1006,7 +1282,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "OverallReloadPlayRate",
-                "value": -10
+                "value": -15
             }
         ],
         "magazineData": {
@@ -1024,7 +1300,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "OverallReloadPlayRate",
-                "value": 15
+                "value": 25
             }
         ],
         "magazineData": {
@@ -1047,15 +1323,15 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "TargetingTransitionTime",
-                "value": 5
-            },
-            {
-                "attribute": "OverallGunkick",
                 "value": 10
             },
             {
+                "attribute": "OverallGunkick",
+                "value": 15
+            },
+            {
                 "attribute": "DamageDistance",
-                "value": -5
+                "value": -10
             },
             {
                 "attribute": "OverallRecoil",
@@ -1069,11 +1345,11 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "DamageDistance",
-                "value": 10
+                "value": 15
             },
             {
                 "attribute": "OverallRecoil",
-                "value": 5
+                "value": 10
             },
             {
                 "attribute": "TargetingTransitionTime",
@@ -1081,7 +1357,7 @@ const ATTACHMENT_DATA = Object.freeze({
             },
             {
                 "attribute": "OverallGunkick",
-                "value": -5
+                "value": -10
             }
         ]
     },
@@ -1096,7 +1372,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "OverallReloadPlayRate",
-                "value": 5
+                "value": 10
             }
         ],
         "magazineData": {
@@ -1125,7 +1401,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "OverallReloadPlayRate",
-                "value": -10
+                "value": -15
             }
         ],
         "magazineData": {
@@ -1143,7 +1419,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "OverallReloadPlayRate",
-                "value": 15
+                "value": 25
             }
         ],
         "magazineData": {
@@ -1162,19 +1438,19 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "OverallRecoil",
-                "value": 10
+                "value": 15
             },
             {
                 "attribute": "OverallGunkick",
-                "value": 10
+                "value": 15
             },
             {
                 "attribute": "SprintExitPlayRate",
-                "value": -10
+                "value": -15
             },
             {
                 "attribute": "TargetingTransitionTime",
-                "value": -10
+                "value": -15
             }
         ]
     },
@@ -1183,7 +1459,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "TargetingTransitionTime",
-                "value": 10
+                "value": 20
             },
             {
                 "attribute": "SprintExitPlayRate",
@@ -1191,11 +1467,11 @@ const ATTACHMENT_DATA = Object.freeze({
             },
             {
                 "attribute": "HipfireSpread",
-                "value": -10
+                "value": -15
             },
             {
                 "attribute": "OverallRecoil",
-                "value": -5
+                "value": -10
             }
         ]
     },
@@ -1205,15 +1481,15 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "TargetingTransitionTime",
-                "value": 5
-            },
-            {
-                "attribute": "OverallGunkick",
                 "value": 10
             },
             {
+                "attribute": "OverallGunkick",
+                "value": 15
+            },
+            {
                 "attribute": "DamageDistance",
-                "value": -5
+                "value": -10
             },
             {
                 "attribute": "OverallRecoil",
@@ -1227,11 +1503,11 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "DamageDistance",
-                "value": 10
+                "value": 15
             },
             {
                 "attribute": "OverallRecoil",
-                "value": 5
+                "value": 10
             },
             {
                 "attribute": "TargetingTransitionTime",
@@ -1239,7 +1515,7 @@ const ATTACHMENT_DATA = Object.freeze({
             },
             {
                 "attribute": "OverallGunkick",
-                "value": -5
+                "value": -10
             }
         ]
     },
@@ -1248,7 +1524,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "DamageDistance",
-                "value": 5
+                "value": 10
             },
             {
                 "attribute": "OverallGunkick",
@@ -1264,15 +1540,15 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "VerticalRecoil",
-                "value": 10
+                "value": 15
             },
             {
                 "attribute": "VerticalGunkick",
-                "value": 5
+                "value": 10
             },
             {
                 "attribute": "HorizontalRecoil",
-                "value": -5
+                "value": -10
             }
         ]
     },
@@ -1282,7 +1558,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "OverallGunkick",
-                "value": 5
+                "value": 10
             },
             {
                 "attribute": "TargetingSpread",
@@ -1299,7 +1575,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "OverallRecoil",
-                "value": 5
+                "value": 10
             },
             {
                 "attribute": "OverallSwapSpeed",
@@ -1326,7 +1602,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "OverallReloadPlayRate",
-                "value": 5
+                "value": 10
             }
         ],
         "magazineData": {
@@ -1355,7 +1631,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "OverallReloadPlayRate",
-                "value": -10
+                "value": -15
             }
         ],
         "magazineData": {
@@ -1373,7 +1649,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "OverallReloadPlayRate",
-                "value": 15
+                "value": 25
             }
         ],
         "magazineData": {
@@ -1402,7 +1678,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "OverallReloadPlayRate",
-                "value": 5
+                "value": 10
             }
         ],
         "magazineData": {
@@ -1431,7 +1707,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "OverallReloadPlayRate",
-                "value": -10
+                "value": -15
             }
         ],
         "magazineData": {
@@ -1449,7 +1725,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "OverallReloadPlayRate",
-                "value": 15
+                "value": 25
             }
         ],
         "magazineData": {
@@ -1465,227 +1741,52 @@ const ATTACHMENT_DATA = Object.freeze({
     "Compact7_RearSight_Default": {},
     "Compact7_StockMount_Default": {},
     "Compact7_Stock_Default": {},
-    
-    "DualOutlaw_Barrel_Ranged": {
-        "displayName": "Ranged Barrel",
-        "attributeModifierMap": [
-            { "attribute": "DamageDistance", "value": 10 },
-            { "attribute": "OverallRecoil", "value": 5 },
-            { "attribute": "TargetingTransitionTime", "value": -5 },
-            { "attribute": "OverallGunkick", "value": -5 }
-        ]
-    },
-    "DualOutlaw_Barrel_CQC": {
-        "displayName": "CQC Barrel",
-        "attributeModifierMap": [
-            { "attribute": "TargetingTransitionTime", "value": 5 },
-            { "attribute": "OverallGunkick", "value": 10 },
-            { "attribute": "DamageDistance", "value": -5 },
-            { "attribute": "OverallRecoil", "value": -5 }
-        ]
-    },
-    "BarrelExt_BruteComp": {
-        "displayName": "Brute Compensator",
-        "attributeModifierMap": [
-            { "attribute": "VerticalRecoil", "value": 30 },
-            { "attribute": "SpreadIncrement", "value": -5 },
-            { "attribute": "OverallGunkick", "value": -10 },
-            { "attribute": "OverallSwapSpeed", "value": -10 }
-        ]
-    },
-    "DualOutlaw_Mag_Brute": {
-        "displayName": "Brute Cylinder",
-        "attributeModifierMap": [
-            {
-                "attribute": "OverallSwapSpeed",
-                "value": 5
-            },
-            {
-                "attribute": "SpreadIncrement",
-                "value": 5
-            },
-            {
-                "attribute": "OverallRecoil",
-                "value": -5
-            }
-        ]
-    },
-    "DualOutlaw_Mag_Engraved": {
-        "displayName": "Engraved Cylinder",
-        "attributeModifierMap": [
-            { "attribute": "OverallGunkick", "value": 10 },
-            { "attribute": "OverallReloadPlayRate", "value": 5 },
-            { "attribute": "SpreadIncrement", "value": -5 }
-        ]
-    },
-    "DualOutlaw_Mag_Smooth": {
-        "displayName": "Smooth Cylinder",
-        "attributeModifierMap": [
-            { "attribute": "OverallRecoil", "value": 10 },
-            { "attribute": "OverallReloadPlayRate", "value": -5 }
-        ]
-    },
-    "DualOutlaw_Grip_Ivory": {
-        "displayName": "Ivory Grip",
-        "attributeModifierMap": [
-            {
-                "attribute": "VerticalRecoil",
-                "value": 10
-            },
-            {
-                "attribute": "VerticalGunkick",
-                "value": 5
-            },
-            {
-                "attribute": "HorizontalRecoil",
-                "value": -5
-            }
-        ]
-    },
-    "DualOutlaw_Grip_Tactical": {
-        "displayName": "Tactical Grip",
-        "attributeModifierMap": [
-            { "attribute": "OverallRecoil", "value": 5 },
-            { "attribute": "OverallSwapSpeed", "value": 5 },
-            { "attribute": "HipfireSpread", "value": -5 }
-        ]
-    },
-    "DualOutlaw_Grip_Timber": {
-        "displayName": "Timber Grip",
-        "attributeModifierMap": [
-            { "attribute": "OverallGunkick", "value": 5 },
-            { "attribute": "TargetingSpread", "value": 5 },
-            { "attribute": "VerticalRecoil", "value": -5 }
-        ]
-    },
-    "DualGrimshot_Barrel_Medium": {
-        "displayName": "Medium Barrel",
-        "attributeModifierMap": [
-            {
-                "attribute": "VerticalRecoil",
-                "value": 5
-            },
-            {
-                "attribute": "OverallReloadPlayRate",
-                "value": 5
-            },
-            {
-                "attribute": "OverallSpread",
-                "value": -5
-            }
-        ],
-        "magazineData": {
-            "ammoLoaded": 8,
-            "ammoInventory": 72,
-            "ammoInventoryMax": 96,
-            "ammoPickup": {
-                "min": 2,
-                "max": 3
-            }
-        }
-    },
-    "DualGrimshot_Barrel_Octagon": {
-        "displayName": "Octagon Barrel",
-        "attributeModifierMap": [
-            {
-                "attribute": "DamageDistance",
-                "value": 5
-            },
-            {
-                "attribute": "OverallSpread",
-                "value": 5
-            },
-            {
-                "attribute": "OverallGunkick",
-                "value": -10
-            }
-        ],
-        "magazineData": {
-            "ammoInventory": 72,
-            "ammoInventoryMax": 96,
-            "ammoPickup": {
-                "min": 2,
-                "max": 3
-            }
-        }
-    },
-    "DualGrimshot_Barrel_CQC": {
-        "displayName": "CQC Barrel",
+    "Dual_Atlantis_Mag_Compact": {
+        "displayName": "Compact Magazine",
         "attributeModifierMap": [
             {
                 "attribute": "OverallReloadPlayRate",
                 "value": 10
-            },
-            {
-                "attribute": "OverallSpread",
-                "value": 10
-            },
-            {
-                "attribute": "DamageDistance",
-                "value": -10
-            },
-            {
-                "attribute": "OverallRecoil",
-                "value": -5
             }
         ],
         "magazineData": {
-            "ammoLoaded": 6,
-            "ammoInventory": 108,
-            "ammoInventoryMax": 120,
+            "ammoLoaded": 50,
+            "ammoInventory": 350,
+            "ammoInventoryMax": 450,
             "ammoPickup": {
-                "min": 2,
-                "max": 3
+                "min": 8,
+                "max": 15
             }
         }
     },
-    "BarrelExt_12GGrimComp": {
-        "displayName": "12G Grim Compensator",
+    "Dual_Atlantis_Mag_Quick": {
+        "displayName": "Quick-Pull Magazine",
         "attributeModifierMap": [
             {
-                "attribute": "ViewKickRecoverySpeed",
-                "value": 5
-            },
-            {
-                "attribute": "OverallGunkick",
-                "value": 5
-            },
-            {
-                "attribute": "OverallSpread",
-                "value": -5
+                "attribute": "OverallReloadPlayRate",
+                "value": 25
             }
-        ]
+        ],
+        "magazineData": {
+            "ammoLoaded": 100,
+            "ammoInventory": 300,
+            "ammoInventoryMax": 400,
+            "ammoPickup": {
+                "min": 8,
+                "max": 15
+            }
+        }
     },
-    "DualGrimshot_ChargingHandle_Swift": {
-        "displayName": "Swift Charging Handle",
-        "attributeModifierMap": [
-            { "attribute": "EndCycleReloadPlayRate", "value": 15 },
-            { "attribute": "OverallGunkick", "value": -10 }
-        ]
-    },
-    "DualGrimshot_ChargingHandle_Stable": {
-        "displayName": "Stable Charging Handle",
-        "attributeModifierMap": [
-            { "attribute": "OverallSpread", "value": 10 },
-            { "attribute": "SpreadIncrement", "value": 10 },
-            { "attribute": "EndCycleReloadPlayRate", "value": -15 }
-        ]
-    },
-    "DualGrimshot_Grip_Birdhead": {
-        "displayName": "Birdhead Grip",
-        "attributeModifierMap": [
-            { "attribute": "OverallRecoil", "value": 5 },
-            { "attribute": "OverallSwapSpeed", "value": 5 },
-            { "attribute": "HipfireSpread", "value": -5 }
-        ]
-    },
-    "DualGrimshot_Grip_Ranger": {
-        "displayName": "Ranger Grip",
-        "attributeModifierMap": [
-            { "attribute": "OverallGunkick", "value": 5 },
-            { "attribute": "TargetingSpread", "value": 5 },
-            { "attribute": "VerticalRecoil", "value": -5 }
-        ]
+    "Dual_Atlantis_Mag_Standard": {
+        "magazineData": {
+            "ammoLoaded": 100,
+            "ammoInventory": 300,
+            "ammoInventoryMax": 400,
+            "ammoPickup": {
+                "min": 8,
+                "max": 15
+            }
+        }
     },
     "FIK22_Ammo_Default": {},
     "FIK22_BarrelExt_MuzzleBreak": {},
@@ -1694,15 +1795,15 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "TargetingTransitionTime",
-                "value": 5
-            },
-            {
-                "attribute": "OverallGunkick",
                 "value": 10
             },
             {
+                "attribute": "OverallGunkick",
+                "value": 15
+            },
+            {
                 "attribute": "DamageDistance",
-                "value": -5
+                "value": -10
             },
             {
                 "attribute": "OverallRecoil",
@@ -1716,15 +1817,15 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "DamageDistance",
-                "value": 10
+                "value": 15
             },
             {
                 "attribute": "OverallRecoil",
-                "value": 5
+                "value": 10
             },
             {
                 "attribute": "OverallGunkick",
-                "value": -5
+                "value": -10
             },
             {
                 "attribute": "TargetingTransitionTime",
@@ -1742,7 +1843,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "OverallReloadPlayRate",
-                "value": 5
+                "value": 10
             }
         ],
         "magazineData": {
@@ -1771,7 +1872,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "OverallReloadPlayRate",
-                "value": -10
+                "value": -15
             }
         ],
         "magazineData": {
@@ -1789,7 +1890,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "OverallReloadPlayRate",
-                "value": 15
+                "value": 25
             }
         ],
         "magazineData": {
@@ -1812,11 +1913,11 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "OverallReloadPlayRate",
-                "value": 5
+                "value": 10
             },
             {
                 "attribute": "ViewKickRecoverySpeed",
-                "value": 10
+                "value": 15
             },
             {
                 "attribute": "OverallSpread",
@@ -1824,7 +1925,7 @@ const ATTACHMENT_DATA = Object.freeze({
             },
             {
                 "attribute": "OverallRecoil",
-                "value": -5
+                "value": -10
             }
         ]
     },
@@ -1834,7 +1935,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "DamageDistance",
-                "value": 5
+                "value": 10
             },
             {
                 "attribute": "OverallSpread",
@@ -1842,7 +1943,7 @@ const ATTACHMENT_DATA = Object.freeze({
             },
             {
                 "attribute": "OverallGunkick",
-                "value": -10
+                "value": -15
             }
         ]
     },
@@ -1856,7 +1957,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "OverallReloadPlayRate",
-                "value": 5
+                "value": 10
             }
         ],
         "magazineData": {
@@ -1882,7 +1983,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "OverallReloadPlayRate",
-                "value": -10
+                "value": -15
             }
         ],
         "magazineData": {
@@ -1900,7 +2001,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "OverallReloadPlayRate",
-                "value": 15
+                "value": 25
             }
         ],
         "magazineData": {
@@ -1919,7 +2020,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "DamageDistance",
-                "value": 10
+                "value": 20
             },
             {
                 "attribute": "OverallRecoil",
@@ -1931,12 +2032,12 @@ const ATTACHMENT_DATA = Object.freeze({
             },
             {
                 "attribute": "OverallGunkick",
-                "value": -5
+                "value": -10
             }
         ]
     },
     "GarstiniViper_Barrel_GarstiniViper_Barrel_Fluted": {
-        "displayName": " Whittled Fit",
+        "displayName": "Whittled Fit",
         "attributeModifierMap": [
             {
                 "attribute": "TargetingTransitionTime",
@@ -1944,7 +2045,7 @@ const ATTACHMENT_DATA = Object.freeze({
             },
             {
                 "attribute": "SprintExitPlayRate",
-                "value": 5
+                "value": 10
             },
             {
                 "attribute": "OverallGunkick",
@@ -1953,11 +2054,11 @@ const ATTACHMENT_DATA = Object.freeze({
         ]
     },
     "GarstiniViper_Barrel_GarstiniViper_Barrel_Ported": {
-        "displayName": " Force Vent Cut",
+        "displayName": "Force Vent Cut",
         "attributeModifierMap": [
             {
                 "attribute": "OverallGunkick",
-                "value": 5
+                "value": 10
             },
             {
                 "attribute": "OverallSpread",
@@ -1965,7 +2066,7 @@ const ATTACHMENT_DATA = Object.freeze({
             },
             {
                 "attribute": "TargetingTransitionTime",
-                "value": -10
+                "value": -15
             }
         ]
     },
@@ -1975,7 +2076,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "OverallSpread",
-                "value": 5
+                "value": 10
             },
             {
                 "attribute": "DamageDistance",
@@ -1992,15 +2093,15 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "VerticalRecoil",
-                "value": 10
+                "value": 15
             },
             {
                 "attribute": "VerticalGunkick",
-                "value": 5
+                "value": 10
             },
             {
                 "attribute": "HorizontalRecoil",
-                "value": -5
+                "value": -10
             }
         ]
     },
@@ -2010,7 +2111,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "OverallGunkick",
-                "value": 5
+                "value": 10
             },
             {
                 "attribute": "TargetingSpread",
@@ -2038,7 +2139,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "OverallReloadPlayRate",
-                "value": -10
+                "value": -15
             }
         ],
         "magazineData": {
@@ -2052,20 +2153,179 @@ const ATTACHMENT_DATA = Object.freeze({
     },
     "GarstiniViper_RearSight_Standard": {},
     "GarstiniViper_SightMount": {},
-    "Grip_Biofit": {
-        "displayName": "Biofit Grip",
+    "Grimshot_Barrel_Default": {
+        "magazineData": {
+            "ammoInventory": 72,
+            "ammoInventoryMax": 96,
+            "ammoPickup": {
+                "min": 2,
+                "max": 3
+            }
+        }
+    },
+    "Grimshot_Barrel_Medium": {
+        "displayName": "Medium Barrel",
         "attributeModifierMap": [
             {
                 "attribute": "VerticalRecoil",
                 "value": 10
             },
             {
-                "attribute": "VerticalGunkick",
+                "attribute": "OverallReloadPlayRate",
                 "value": 5
             },
             {
-                "attribute": "HorizontalRecoil",
+                "attribute": "OverallSpread",
                 "value": -5
+            }
+        ],
+        "magazineData": {
+            "ammoLoaded": 8,
+            "ammoInventory": 72,
+            "ammoInventoryMax": 96,
+            "ammoPickup": {
+                "min": 2,
+                "max": 3
+            }
+        }
+    },
+    "Grimshot_Barrel_Octagon": {
+        "displayName": "Octagon Barrel",
+        "attributeModifierMap": [
+            {
+                "attribute": "DamageDistance",
+                "value": 5
+            },
+            {
+                "attribute": "OverallSpread",
+                "value": 10
+            },
+            {
+                "attribute": "OverallGunkick",
+                "value": -15
+            }
+        ],
+        "magazineData": {
+            "ammoInventory": 72,
+            "ammoInventoryMax": 96,
+            "ammoPickup": {
+                "min": 2,
+                "max": 3
+            }
+        }
+    },
+    "Grimshot_Barrel_Small": {
+        "displayName": "CQC Barrel",
+        "attributeModifierMap": [
+            {
+                "attribute": "OverallReloadPlayRate",
+                "value": 15
+            },
+            {
+                "attribute": "OverallSpread",
+                "value": 15
+            },
+            {
+                "attribute": "DamageDistance",
+                "value": -15
+            },
+            {
+                "attribute": "OverallRecoil",
+                "value": -10
+            }
+        ],
+        "magazineData": {
+            "ammoLoaded": 6,
+            "ammoInventory": 108,
+            "ammoInventoryMax": 120,
+            "ammoPickup": {
+                "min": 2,
+                "max": 3
+            }
+        }
+    },
+    "Grimshot_Body_Default": {},
+    "Grimshot_ChargingHandle_Default": {},
+    "Grimshot_ChargingHandle_Stable": {
+        "displayName": "Stable Charging Handle",
+        "attributeModifierMap": [
+            {
+                "attribute": "OverallSpread",
+                "value": 15
+            },
+            {
+                "attribute": "SpreadIncrement",
+                "value": 15
+            },
+            {
+                "attribute": "EndCycleReloadPlayRate",
+                "value": -25
+            }
+        ]
+    },
+    "Grimshot_ChargingHandle_Swift": {
+        "displayName": "Swift Charging Handle",
+        "attributeModifierMap": [
+            {
+                "attribute": "EndCycleReloadPlayRate",
+                "value": 25
+            },
+            {
+                "attribute": "OverallGunkick",
+                "value": -15
+            }
+        ]
+    },
+    "Grimshot_Grip_Birdhead": {
+        "displayName": "Birdhead Grip",
+        "attributeModifierMap": [
+            {
+                "attribute": "OverallRecoil",
+                "value": 10
+            },
+            {
+                "attribute": "OverallSwapSpeed",
+                "value": 5
+            },
+            {
+                "attribute": "HipfireSpread",
+                "value": -5
+            }
+        ]
+    },
+    "Grimshot_Grip_Default": {},
+    "Grimshot_Grip_Ranger": {
+        "displayName": "Ranger Grip",
+        "attributeModifierMap": [
+            {
+                "attribute": "OverallGunkick",
+                "value": 10
+            },
+            {
+                "attribute": "TargetingSpread",
+                "value": 5
+            },
+            {
+                "attribute": "VerticalRecoil",
+                "value": -5
+            }
+        ]
+    },
+    "Grimshot_SightMount_Rail": {},
+    "Grip_Biofit": {
+        "displayName": "Biofit Grip",
+        "attributeModifierMap": [
+            {
+                "attribute": "VerticalRecoil",
+                "value": 15
+            },
+            {
+                "attribute": "VerticalGunkick",
+                "value": 10
+            },
+            {
+                "attribute": "HorizontalRecoil",
+                "value": -10
             }
         ]
     },
@@ -2078,7 +2338,7 @@ const ATTACHMENT_DATA = Object.freeze({
             },
             {
                 "attribute": "SprintExitPlayRate",
-                "value": 5
+                "value": 10
             },
             {
                 "attribute": "OverallGunkick",
@@ -2091,15 +2351,15 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "TargetingTransitionTime",
-                "value": 10
-            },
-            {
-                "attribute": "SprintExitPlayRate",
-                "value": -10
+                "value": 20
             },
             {
                 "attribute": "OverallGunkick",
                 "value": 5
+            },
+            {
+                "attribute": "SprintExitPlayRate",
+                "value": -15
             }
         ]
     },
@@ -2108,7 +2368,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "OverallRecoil",
-                "value": 5
+                "value": 10
             },
             {
                 "attribute": "OverallSwapSpeed",
@@ -2245,7 +2505,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "OverallReloadPlayRate",
-                "value": 5
+                "value": 10
             }
         ],
         "magazineData": {
@@ -2263,7 +2523,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "OverallReloadPlayRate",
-                "value": -10
+                "value": -15
             }
         ],
         "magazineData": {
@@ -2281,7 +2541,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "OverallReloadPlayRate",
-                "value": 10
+                "value": 25
             }
         ],
         "magazineData": {
@@ -2379,11 +2639,11 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "DamageDistance",
-                "value": 10
+                "value": 15
             },
             {
                 "attribute": "OverallRecoil",
-                "value": 5
+                "value": 10
             },
             {
                 "attribute": "TargetingTransitionTime",
@@ -2391,7 +2651,7 @@ const ATTACHMENT_DATA = Object.freeze({
             },
             {
                 "attribute": "OverallGunkick",
-                "value": -5
+                "value": -10
             }
         ]
     },
@@ -2400,7 +2660,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "DamageDistance",
-                "value": 5
+                "value": 10
             },
             {
                 "attribute": "OverallSpread",
@@ -2408,7 +2668,7 @@ const ATTACHMENT_DATA = Object.freeze({
             },
             {
                 "attribute": "OverallGunkick",
-                "value": -10
+                "value": -15
             }
         ]
     },
@@ -2417,11 +2677,11 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "OverallReloadPlayRate",
-                "value": 5
+                "value": 10
             },
             {
                 "attribute": "ViewKickRecoverySpeed",
-                "value": 10
+                "value": 15
             },
             {
                 "attribute": "OverallSpread",
@@ -2429,7 +2689,7 @@ const ATTACHMENT_DATA = Object.freeze({
             },
             {
                 "attribute": "OverallRecoil",
-                "value": -5
+                "value": -10
             }
         ]
     },
@@ -2438,11 +2698,11 @@ const ATTACHMENT_DATA = Object.freeze({
     "Justicar_FrontSight_Default": {},
     "Justicar_Grip_Default": {},
     "Justicar_Grip_Tactical": {
-        "displayName": "Gorge Grip ",
+        "displayName": "Gorge Grip",
         "attributeModifierMap": [
             {
                 "attribute": "OverallRecoil",
-                "value": 5
+                "value": 10
             },
             {
                 "attribute": "OverallSwapSpeed",
@@ -2455,7 +2715,7 @@ const ATTACHMENT_DATA = Object.freeze({
         ]
     },
     "Justicar_Grip_Wood": {
-        "displayName": "Greenwood Grip ",
+        "displayName": "Greenwood Grip",
         "attributeModifierMap": [
             {
                 "attribute": "OverallGunkick",
@@ -2463,7 +2723,7 @@ const ATTACHMENT_DATA = Object.freeze({
             },
             {
                 "attribute": "TargetingSpread",
-                "value": 5
+                "value": 10
             },
             {
                 "attribute": "VerticalRecoil",
@@ -2472,19 +2732,19 @@ const ATTACHMENT_DATA = Object.freeze({
         ]
     },
     "Justicar_Grip_WoodAgain": {
-        "displayName": "Bluewood Grip ",
+        "displayName": "Bluewood Grip",
         "attributeModifierMap": [
             {
                 "attribute": "VerticalRecoil",
-                "value": 10
+                "value": 15
             },
             {
                 "attribute": "VerticalGunkick",
-                "value": 5
+                "value": 10
             },
             {
                 "attribute": "HorizontalRecoil",
-                "value": -5
+                "value": -10
             }
         ]
     },
@@ -2499,11 +2759,11 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "DamageDistance",
-                "value": 10
+                "value": 15
             },
             {
                 "attribute": "OverallSpread",
-                "value": 5
+                "value": 10
             },
             {
                 "attribute": "TargetingTransitionTime",
@@ -2511,7 +2771,7 @@ const ATTACHMENT_DATA = Object.freeze({
             },
             {
                 "attribute": "OverallGunkick",
-                "value": -5
+                "value": -10
             }
         ]
     },
@@ -2520,15 +2780,15 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "OverallSwapSpeed",
-                "value": 10
+                "value": 15
             },
             {
                 "attribute": "OverallGunkick",
-                "value": 10
+                "value": 15
             },
             {
                 "attribute": "DamageDistance",
-                "value": -5
+                "value": -10
             },
             {
                 "attribute": "OverallSpread",
@@ -2543,15 +2803,15 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "VerticalRecoil",
-                "value": 10
+                "value": 15
             },
             {
                 "attribute": "VerticalGunkick",
-                "value": 5
+                "value": 10
             },
             {
                 "attribute": "HorizontalRecoil",
-                "value": -5
+                "value": -10
             }
         ]
     },
@@ -2565,7 +2825,7 @@ const ATTACHMENT_DATA = Object.freeze({
             },
             {
                 "attribute": "SprintExitPlayRate",
-                "value": 5
+                "value": 10
             },
             {
                 "attribute": "OverallGunkick",
@@ -2578,7 +2838,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "OverallRecoil",
-                "value": 5
+                "value": 10
             },
             {
                 "attribute": "OverallSwapSpeed",
@@ -2595,7 +2855,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "OverallReloadPlayRate",
-                "value": 5
+                "value": 10
             }
         ],
         "magazineData": {
@@ -2624,7 +2884,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "OverallReloadPlayRate",
-                "value": -10
+                "value": -15
             }
         ],
         "magazineData": {
@@ -2642,7 +2902,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "OverallReloadPlayRate",
-                "value": 15
+                "value": 25
             }
         ],
         "magazineData": {
@@ -2666,11 +2926,11 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "OverallReloadPlayRate",
-                "value": 5
+                "value": 10
             },
             {
                 "attribute": "ViewKickRecoverySpeed",
-                "value": 10
+                "value": 15
             },
             {
                 "attribute": "OverallSpread",
@@ -2678,7 +2938,7 @@ const ATTACHMENT_DATA = Object.freeze({
             },
             {
                 "attribute": "OverallRecoil",
-                "value": -5
+                "value": -10
             }
         ]
     },
@@ -2688,7 +2948,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "DamageDistance",
-                "value": 5
+                "value": 10
             },
             {
                 "attribute": "OverallSpread",
@@ -2696,7 +2956,7 @@ const ATTACHMENT_DATA = Object.freeze({
             },
             {
                 "attribute": "OverallGunkick",
-                "value": -10
+                "value": -15
             }
         ]
     },
@@ -2711,7 +2971,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "OverallReloadPlayRate",
-                "value": 5
+                "value": 10
             }
         ],
         "magazineData": {
@@ -2740,7 +3000,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "OverallReloadPlayRate",
-                "value": -10
+                "value": -15
             }
         ],
         "magazineData": {
@@ -2758,7 +3018,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "OverallReloadPlayRate",
-                "value": 15
+                "value": 25
             }
         ],
         "magazineData": {
@@ -2777,19 +3037,19 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "OverallRecoil",
-                "value": 10
+                "value": 15
             },
             {
                 "attribute": "OverallGunkick",
-                "value": 10
+                "value": 15
             },
             {
                 "attribute": "SprintExitPlayRate",
-                "value": -10
+                "value": -15
             },
             {
                 "attribute": "TargetingTransitionTime",
-                "value": -10
+                "value": -15
             }
         ]
     },
@@ -2801,15 +3061,15 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "TargetingTransitionTime",
-                "value": 5
-            },
-            {
-                "attribute": "OverallGunkick",
                 "value": 10
             },
             {
+                "attribute": "OverallGunkick",
+                "value": 15
+            },
+            {
                 "attribute": "DamageDistance",
-                "value": -5
+                "value": -10
             },
             {
                 "attribute": "OverallRecoil",
@@ -2823,11 +3083,11 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "DamageDistance",
-                "value": 10
+                "value": 15
             },
             {
                 "attribute": "OverallRecoil",
-                "value": 5
+                "value": 10
             },
             {
                 "attribute": "TargetingTransitionTime",
@@ -2835,7 +3095,7 @@ const ATTACHMENT_DATA = Object.freeze({
             },
             {
                 "attribute": "OverallGunkick",
-                "value": -5
+                "value": -10
             }
         ]
     },
@@ -2876,11 +3136,15 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "OverallReloadPlayRate",
-                "value": 5
+                "value": 10
             },
             {
                 "attribute": "ViewKickRecoverySpeed",
-                "value": 10
+                "value": 15
+            },
+            {
+                "attribute": "OverallRecoil",
+                "value": -10
             },
             {
                 "attribute": "OverallSpread",
@@ -2894,7 +3158,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "DamageDistance",
-                "value": 5
+                "value": 10
             },
             {
                 "attribute": "OverallSpread",
@@ -2902,7 +3166,7 @@ const ATTACHMENT_DATA = Object.freeze({
             },
             {
                 "attribute": "OverallGunkick",
-                "value": -10
+                "value": -15
             }
         ]
     },
@@ -2917,19 +3181,19 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "SprintExitPlayRate",
-                "value": 15
+                "value": 20
             },
             {
                 "attribute": "OverallSwapSpeed",
-                "value": 10
+                "value": 15
             },
             {
                 "attribute": "OverallRecoil",
-                "value": -10
+                "value": -15
             },
             {
                 "attribute": "OverallGunkick",
-                "value": -10
+                "value": -15
             }
         ]
     },
@@ -2939,15 +3203,15 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "OverallRecoil",
-                "value": 10
+                "value": 15
             },
             {
                 "attribute": "ViewKickRecoverySpeed",
-                "value": 5
+                "value": 10
             },
             {
                 "attribute": "OverallGunkick",
-                "value": -5
+                "value": -10
             },
             {
                 "attribute": "SprintExitPlayRate",
@@ -2960,11 +3224,11 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "OverallRecoil",
-                "value": 5
+                "value": 10
             },
             {
                 "attribute": "OverallGunkick",
-                "value": 10
+                "value": 15
             },
             {
                 "attribute": "TargetingTransitionTime",
@@ -2972,7 +3236,7 @@ const ATTACHMENT_DATA = Object.freeze({
             },
             {
                 "attribute": "ViewKickRecoverySpeed",
-                "value": -5
+                "value": -10
             }
         ]
     },
@@ -2990,7 +3254,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "OverallReloadPlayRate",
-                "value": 5
+                "value": 10
             }
         ],
         "magazineData": {
@@ -3019,7 +3283,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "OverallReloadPlayRate",
-                "value": -10
+                "value": -15
             }
         ],
         "magazineData": {
@@ -3037,7 +3301,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "OverallReloadPlayRate",
-                "value": 15
+                "value": 25
             }
         ],
         "magazineData": {
@@ -3053,6 +3317,317 @@ const ATTACHMENT_DATA = Object.freeze({
     "NWB9_RearSight_Default": {},
     "NWB9_StockMount_Default": {},
     "NWB9_stock_Default": {},
+    "Osiris_Ammo_Standard": {},
+    "Osiris_BarrelExtension_Standard": {
+        "displayName": "Ranged Barrel"
+    },
+    "Osiris_Barrel_Long": {
+        "displayName": "Ranged Barrel",
+        "attributeModifierMap": [
+            {
+                "attribute": "DamageDistance",
+                "value": 15
+            },
+            {
+                "attribute": "OverallRecoil",
+                "value": 10
+            },
+            {
+                "attribute": "HorizontalRecoil",
+                "value": -10
+            },
+            {
+                "attribute": "InitialRecoil",
+                "value": -5
+            }
+        ]
+    },
+    "Osiris_Barrel_Short": {
+        "displayName": "CQC Barrel",
+        "attributeModifierMap": [
+            {
+                "attribute": "TargetingTransitionTime",
+                "value": 10
+            },
+            {
+                "attribute": "OverallGunkick",
+                "value": 15
+            },
+            {
+                "attribute": "DamageDistance",
+                "value": -10
+            },
+            {
+                "attribute": "OverallRecoil",
+                "value": -5
+            }
+        ]
+    },
+    "Osiris_Barrel_Standard": {},
+    "Osiris_Body_Standard": {},
+    "Osiris_Bolt_Standard": {},
+    "Osiris_FirePin_Standard": {},
+    "Osiris_ForeGrip_Slitted": {
+        "displayName": "Slitted Rail Guard",
+        "attributeModifierMap": [
+            {
+                "attribute": "TargetingTransitionTime",
+                "value": -20
+            },
+            {
+                "attribute": "SprintExitPlayRate",
+                "value": -15
+            },
+            {
+                "attribute": "OverallRecoil",
+                "value": 10
+            },
+            {
+                "attribute": "HipfireSpread",
+                "value": 25
+            }
+        ]
+    },
+    "Osiris_ForeGrip_Standard": {},
+    "Osiris_ForeGrip_Vented": {
+        "displayName": "Vented Rail Guard",
+        "attributeModifierMap": [
+            {
+                "attribute": "TargetingTransitionTime",
+                "value": 25
+            },
+            {
+                "attribute": "SprintExitPlayRate",
+                "value": 15
+            },
+            {
+                "attribute": "OverallRecoil",
+                "value": -15
+            },
+            {
+                "attribute": "HipfireSpread",
+                "value": -25
+            }
+        ]
+    },
+    "Osiris_Grip_Standard": {},
+    "Osiris_Mag_Extended": {
+        "displayName": "Extended Magazine",
+        "attributeModifierMap": [
+            {
+                "attribute": "OverallReloadPlayRate",
+                "value": -10
+            }
+        ],
+        "magazineData": {
+            "ammoLoaded": 8,
+            "ammoInventory": 40,
+            "ammoInventoryMax": 56,
+            "ammoPickup": {
+                "min": 1,
+                "max": 2
+            }
+        }
+    },
+    "Osiris_Mag_Short": {
+        "displayName": "Compact Magazine",
+        "attributeModifierMap": [
+            {
+                "attribute": "OverallReloadPlayRate",
+                "value": 10
+            }
+        ],
+        "magazineData": {
+            "ammoLoaded": 5,
+            "ammoInventory": 50,
+            "ammoInventoryMax": 65,
+            "ammoPickup": {
+                "min": 1,
+                "max": 2
+            }
+        }
+    },
+    "Osiris_Mag_Standard": {
+        "magazineData": {
+            "ammoLoaded": 6,
+            "ammoInventory": 48,
+            "ammoInventoryMax": 60,
+            "ammoPickup": {
+                "min": 1,
+                "max": 2
+            }
+        }
+    },
+    "Osiris_StockMount_Standard": {},
+    "Osiris_Stock_Slim": {
+        "displayName": "Slim Stock",
+        "attributeModifierMap": [
+            {
+                "attribute": "TargetingTransitionTime",
+                "value": 25
+            },
+            {
+                "attribute": "SprintExitPlayRate",
+                "value": 15
+            },
+            {
+                "attribute": "OverallRecoil",
+                "value": -15
+            },
+            {
+                "attribute": "HipfireSpread",
+                "value": -15
+            }
+        ]
+    },
+    "Osiris_Stock_Standard": {},
+    "Outlaw_Barrel_Default": {},
+    "Outlaw_Barrel_Long": {
+        "displayName": "Ranged Barrel",
+        "attributeModifierMap": [
+            {
+                "attribute": "DamageDistance",
+                "value": 15
+            },
+            {
+                "attribute": "OverallRecoil",
+                "value": 10
+            },
+            {
+                "attribute": "TargetingTransitionTime",
+                "value": -5
+            },
+            {
+                "attribute": "OverallGunkick",
+                "value": -10
+            }
+        ]
+    },
+    "Outlaw_Barrel_Small": {
+        "displayName": "CQC Barrel",
+        "attributeModifierMap": [
+            {
+                "attribute": "TargetingTransitionTime",
+                "value": 10
+            },
+            {
+                "attribute": "OverallGunkick",
+                "value": 15
+            },
+            {
+                "attribute": "DamageDistance",
+                "value": -10
+            },
+            {
+                "attribute": "OverallRecoil",
+                "value": -5
+            }
+        ]
+    },
+    "Outlaw_Body_Default": {},
+    "Outlaw_Bolt_Default": {},
+    "Outlaw_Grip_Default": {},
+    "Outlaw_Grip_Ivory": {
+        "displayName": "Biofit Grip",
+        "attributeModifierMap": [
+            {
+                "attribute": "VerticalRecoil",
+                "value": 15
+            },
+            {
+                "attribute": "VerticalGunkick",
+                "value": 10
+            },
+            {
+                "attribute": "HorizontalRecoil",
+                "value": -10
+            }
+        ]
+    },
+    "Outlaw_Grip_Tactical": {
+        "displayName": "Tac Grip",
+        "attributeModifierMap": [
+            {
+                "attribute": "OverallRecoil",
+                "value": 10
+            },
+            {
+                "attribute": "OverallSwapSpeed",
+                "value": 5
+            },
+            {
+                "attribute": "HipfireSpread",
+                "value": -5
+            }
+        ]
+    },
+    "Outlaw_Grip_Timber": {
+        "displayName": "Hardwood Grip",
+        "attributeModifierMap": [
+            {
+                "attribute": "OverallGunkick",
+                "value": 10
+            },
+            {
+                "attribute": "TargetingSpread",
+                "value": 5
+            },
+            {
+                "attribute": "VerticalRecoil",
+                "value": -5
+            }
+        ]
+    },
+    "Outlaw_Mag_Brute": {
+        "displayName": "Brute Cylinder",
+        "attributeModifierMap": [
+            {
+                "attribute": "OverallSwapSpeed",
+                "value": 5
+            },
+            {
+                "attribute": "SpreadIncrement",
+                "value": 10
+            },
+            {
+                "attribute": "OverallRecoil",
+                "value": -5
+            }
+        ]
+    },
+    "Outlaw_Mag_Default": {},
+    "Outlaw_Mag_Engraved": {
+        "displayName": "Engraved Cylinder",
+        "attributeModifierMap": [
+            {
+                "attribute": "OverallGunkick",
+                "value": 15
+            },
+            {
+                "attribute": "OverallReloadPlayRate",
+                "value": 10
+            },
+            {
+                "attribute": "SpreadIncrement",
+                "value": -10
+            }
+        ]
+    },
+    "Outlaw_Mag_Unfluted": {
+        "displayName": "Smooth Cylinder",
+        "attributeModifierMap": [
+            {
+                "attribute": "OverallRecoil",
+                "value": 15
+            },
+            {
+                "attribute": "OverallReloadPlayRate",
+                "value": -5
+            }
+        ]
+    },
+    "Outlaw_SightMount_Rail": {},
+    "Outlaw_Speedloader_Default": {},
     "PC9_Ammo_Default": {},
     "PC9_BarrelExt_Default": {},
     "PC9_Barrel_Default": {},
@@ -3067,7 +3642,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "OverallReloadPlayRate",
-                "value": 5
+                "value": 10
             }
         ],
         "magazineData": {
@@ -3096,7 +3671,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "OverallReloadPlayRate",
-                "value": -10
+                "value": -15
             }
         ],
         "magazineData": {
@@ -3114,7 +3689,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "OverallReloadPlayRate",
-                "value": 15
+                "value": 25
             }
         ],
         "magazineData": {
@@ -3136,28 +3711,13 @@ const ATTACHMENT_DATA = Object.freeze({
     "PD5_Body_Default": {},
     "PD5_Bolt_Default": {},
     "PD5_ChargingHandle_Default": {},
-    "PD5_Grip_Default": {
-        "attributeModifierMap": [
-            {
-                "attribute": "VerticalRecoil",
-                "value": 10
-            },
-            {
-                "attribute": "VerticalGunkick",
-                "value": 5
-            },
-            {
-                "attribute": "HorizontalRecoil",
-                "value": -5
-            }
-        ]
-    },
+    "PD5_Grip_Default": {},
     "PD5_Grip_Premier": {
         "displayName": "Premier Grip",
         "attributeModifierMap": [
             {
                 "attribute": "OverallGunkick",
-                "value": 5
+                "value": 10
             },
             {
                 "attribute": "TargetingSpread",
@@ -3174,7 +3734,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "OverallRecoil",
-                "value": 5
+                "value": 10
             },
             {
                 "attribute": "OverallSwapSpeed",
@@ -3202,7 +3762,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "OverallReloadPlayRate",
-                "value": -10
+                "value": -15
             }
         ],
         "magazineData": {
@@ -3220,7 +3780,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "OverallReloadPlayRate",
-                "value": 15
+                "value": 25
             }
         ],
         "magazineData": {
@@ -3234,60 +3794,30 @@ const ATTACHMENT_DATA = Object.freeze({
         }
     },
     "PD5_RearSight_Default": {},
-    "PD5_SightMount_Default": {
-        "attributeModifierMap": [
-            {
-                "attribute": "VerticalRecoil",
-                "value": 10
-            },
-            {
-                "attribute": "VerticalGunkick",
-                "value": 5
-            },
-            {
-                "attribute": "HorizontalRecoil",
-                "value": -5
-            }
-        ]
-    },
+    "PD5_SightMount_Default": {},
     "PD5_StockMount_Default": {},
     "PD5_Stock_Combat": {
         "displayName": "Combat Stock",
         "attributeModifierMap": [
             {
                 "attribute": "TargetingTransitionTime",
-                "value": 10
+                "value": 15
             },
             {
                 "attribute": "SprintExitPlayRate",
-                "value": 10
+                "value": 15
             },
             {
                 "attribute": "HipfireSpread",
-                "value": -10
+                "value": -15
             },
             {
                 "attribute": "OverallRecoil",
-                "value": -5
+                "value": -10
             }
         ]
     },
-    "PD5_VertGrip_Default": {
-        "attributeModifierMap": [
-            {
-                "attribute": "VerticalRecoil",
-                "value": 10
-            },
-            {
-                "attribute": "VerticalGunkick",
-                "value": 5
-            },
-            {
-                "attribute": "HorizontalRecoil",
-                "value": -5
-            }
-        ]
-    },
+    "PD5_VertGrip_Default": {},
     "PFLK_Ammo_Default": {},
     "PFLK_BarrelExtension_Standard": {},
     "PFLK_Barrel_Standard": {},
@@ -3352,174 +3882,326 @@ const ATTACHMENT_DATA = Object.freeze({
     },
     "PFLK_Stock_Standard": {},
     "Perk_Assassin": {
-        "perkType": "equipped",
         "displayName": "Assassin",
+        "perkType": "equipped",
         "description": "Shots from this weapon are treated as silent"
     },
-    "Perk_Bite": {
+    "Perk_Baba": {
+        "displayName": "Failure to Stop",
         "perkType": "equipped",
+        "description": "Each body shot increases your critical hit modifier by {AdditionalHeadshotMultiplier} until the next critical hit. Reloading or swapping weapons resets this bonus."
+    },
+    "Perk_Bite": {
         "displayName": "Hot Lead",
+        "perkType": "equipped",
         "description": "Whenever you do a critical hit, reduce the weapon's armor penetration by {DecreasedArmorPenetration} of its base (down to {MinArmorPenetration}) but increase damage with {IncreasedDamage} (max {MaxIncreasedDamage}) for {BuffDuration} seconds. Critical hits refresh the timer."
     },
     "Perk_Bleed": {
-        "perkType": "equipped",
         "displayName": "Bleed",
-        "description": "When you do health damage to an enemy you have {BleedChance} chance to affect them with bleed, causing them to take {BleedDamage} damage every {BleedInterval} seconds for {BleedDuration} seconds."
-    },
-    "Perk_BounceBack": {
         "perkType": "equipped",
-        "displayName": "Bounce Back",
-        "description": "Every critical hit has a {HitChance} chance to deal damage to an enemy within a {WithinRange} meter radius."
+        "description": "When you do damage to an enemy with this gun you have {BleedChance} chance to affect them with bleed, causing them to take {BleedDamage} damage every {BleedInterval} seconds for {BleedDuration} seconds."
+    },
+    "Perk_Bounty": {
+        "displayName": "Bounty Hunter",
+        "perkType": "equipped",
+        "description": "Whenever you kill these marked special enemies with a Handgun, receive a bounty.\n\n<Hostile>Zappers</> restore {AddedTool} tool. <Hostile>Naders</> restore {AddedThrowable} throwable. <Hostile>Techies</> restore <Skill>1</> broken armor plate."
     },
     "Perk_Bulky": {
-        "perkType": "persistent",
         "displayName": "Bulky",
+        "perkType": "persistent",
         "description": "You carry and start the game with {DecreasedInventoryAmmo} less ammo for your primary and your secondary weapon, but have {DecreasedIncomingArmorDamage} increased armor damage resistance."
     },
     "Perk_ChainReact": {
-        "perkType": "equipped",
         "displayName": "Domino Effect",
+        "perkType": "equipped",
         "description": "When you kill a specialist with this weapon, it triggers their equipment destruction effect. You are immune to that effect."
     },
-    "Perk_Critter": {
+    "Perk_Chulak": {
+        "displayName": "Weapons Free",
         "perkType": "equipped",
+        "description": "Starts at {DecreasedDamage} base damage. For each bullet fired, damage increases by {AdditionalDamage}. This buff disappears after {BuffDuration} seconds if no bullet is fired. When reloading, the damage bonus is converted to a reload speed bonus, then resets."
+    },
+    "Perk_Critter": {
         "displayName": "Luck of the Draw",
+        "perkType": "equipped",
         "description": "Each shot has a {HitChance} chance to do {IncreasedDamage} extra damage."
     },
-    "Perk_DoubleCross": {
-        "perkType": "equipped",
-        "displayName": "Double-Cross",
-        "description": "The more pellets that hit your target, the higher the damage increase of your next shot, for a maximum {MaxIncreasedDamage} increase. This effect resets after {DecayDuration} seconds."
-    },
     "Perk_EdgeCrit": {
-        "perkType": "persistent",
-        "persistentDamageEffect": { "flatBonus": 0.1 },
         "displayName": "Bleeding Edge",
-        "description": "When you kill an enemy with a critical hit, you gain EDGE: deal 10% extra damage for 20s."
+        "perkType": "persistent",
+        "description": "When you kill an enemy with a critical hit, you gain EDGE: deal 10% extra damage for 20s.",
+        "persistentDamageEffect": {
+            "flatBonus": 0.1
+        }
     },
     "Perk_Final": {
-        "perkType": "equipped",
         "displayName": "Final Tap",
+        "perkType": "equipped",
         "description": "The last shot in the mag deals {IncreasedDamage} additional damage."
     },
     "Perk_Fool": {
-        "perkType": "equipped",
         "displayName": "Trigger Happy",
+        "perkType": "equipped",
         "description": "For every shot you fire, your damage increases by {IncreasedDamage} until you stop firing."
     },
     "Perk_Glass": {
-        "perkType": "persistent",
-        "persistentDamageEffect": { "flatBonus": 0.15 },
         "displayName": "Glass Cannon",
-        "description": "You deal {IncreasedDamage} additional base damage but take {IncreasedIncomingArmorDamage} increased incoming damage to your armor."
+        "perkType": "persistent",
+        "description": "You deal {IncreasedDamage} additional base damage but take {IncreasedIncomingArmorDamage} increased incoming damage to your armor.",
+        "persistentDamageEffect": {
+            "flatBonus": 0.15
+        }
     },
     "Perk_GritPlate": {
-        "perkType": "persistent",
         "displayName": "Battle Grit",
+        "perkType": "persistent",
         "description": "When you lose an armor plate, you gain GRIT: take 10% less damage for 20s."
     },
-    "Perk_Trickshot": {
+    "Perk_Lawman": {
+        "displayName": "Lethal Cadence",
         "perkType": "equipped",
-        "displayName": "Trickshot",
-        "description": "This weapon's swap speed is increased by {IncreasedSwapSpeed}. When you swap to this weapon, it deals {IncreasedDamage} extra damage for {BuffDuration} seconds."
+        "description": "After a critical hit, your weapon cycle speed is increased by {IncreasedReloadSpeed}."
     },
     "Perk_LeadFed": {
-        "perkType": "persistent",
-        "persistentDamageEffect": { "perAmmoPickup": 0.1, "maxBonus": 0.25 },
         "displayName": "Ammo Feed",
-        "description": "Whenever you pick up ammo, you gain {IncreasedDamage} increased damage up to maximum {MaxIncreasedDamage}. This effect lasts {DecayDuration} seconds. The timer refreshes on ammo pickup."
+        "perkType": "persistent",
+        "description": "Whenever you pick up ammo, you gain {IncreasedDamage} increased damage up to maximum {MaxIncreasedDamage}. This effect lasts {DecayDuration} seconds. The timer refreshes on ammo pickup.",
+        "persistentDamageEffect": {
+            "perAmmoPickup": 0.1,
+            "maxBonus": 0.25
+        }
     },
     "Perk_LuckyShot": {
-        "perkType": "equipped",
         "displayName": "Spray & Pray",
-        "description": "Every {PenetrationCount}th shot deals critical hit damage."
+        "perkType": "equipped",
+        "description": "Every {WeaponFiredCount}th shot deals critical hit damage."
+    },
+    "Perk_Nomad": {
+        "displayName": "Tap Fire",
+        "perkType": "equipped",
+        "description": "The first <Skill>3</> shots each time you pull the trigger have their headshot multiplier increased by {AdditionalHeadshotMultiplier}."
+    },
+    "Perk_Numbskull": {
+        "displayName": "Bounce Back",
+        "perkType": "equipped",
+        "description": "Every critical hit has a {HitChance} chance to deal damage to an enemy within a {WithinRange}m radius."
+    },
+    "Perk_PelletPopper_Vendor_Permission": {},
+    "Perk_Pelletpopper": {
+        "displayName": "Double-Cross",
+        "perkType": "equipped",
+        "description": "The more pellets that hit your target, the higher the damage increase of your next shot, for a maximum {MaxIncreasedDamage} increase. This effect resets after {BuffDuration} seconds."
     },
     "Perk_PinPuller": {
-        "perkType": "equipped",
         "displayName": "Pin Puller",
+        "perkType": "equipped",
         "description": "When you use a SWAT as a human shield and shove them away, the SWAT’s smoke grenade triggers when they land. Only one grenade per SWAT can be triggered. This ability goes on a cooldown for {Cooldown} seconds."
     },
     "Perk_Quickshot": {
-        "perkType": "equipped",
         "displayName": "Quickshot",
+        "perkType": "equipped",
         "description": "When you kill an enemy with a critical hit, you don’t have to cycle the weapon to fire the next shot in the magazine. Reload cancels the free cycle."
     },
-    "Perk_Lethal_Cadence": {
+    "Perk_Rapido": {
+        "displayName": "Viper Strike",
         "perkType": "equipped",
-        "displayName": "Lethal Cadence",
-        "description": "After a critical hit, your weapon cycle speed is increased by {CycleSpeedIncrease}."
+        "description": "After reloading, your ADS, reload, and weapon swap speed is increased by {IncreasedEquipSpeed} for {BuffDuration} seconds."
     },
     "Perk_Resilient": {
-        "perkType": "persistent",
-        "persistentDamageEffect": { "flatBonus": -0.15 },
         "displayName": "Resilient",
-        "description": "You take {DecreasedIncomingArmorDamage} less incoming damage to your armor, but deal {DamageReduction} less base damage from all sources."
+        "perkType": "persistent",
+        "description": "You take {DecreasedIncomingArmorDamage} less incoming damage to your armor, but deal {DamageReduction} less base damage from all sources.",
+        "persistentDamageEffect": {
+            "flatBonus": -0.1
+        }
     },
     "Perk_Runner": {
-        "perkType": "persistent",
         "displayName": "Run & Gun",
+        "perkType": "persistent",
         "description": "You can shoot and reload your weapons while sprinting or sliding."
     },
     "Perk_RushSlide": {
-        "perkType": "persistent",
         "displayName": "Accelerator",
+        "perkType": "persistent",
         "description": "When you slide, you gain RUSH: move 10% faster for 20s."
     },
     "Perk_Sabot": {
-        "perkType": "equipped",
         "displayName": "Hard Cast",
+        "perkType": "equipped",
         "description": "{ArmorPassthrough} of damage dealt to armor is dealt directly to the enemy's HP."
     },
     "Perk_Sharpshooter": {
-        "perkType": "equipped",
         "displayName": "Sharpshooter",
+        "perkType": "equipped",
         "description": "Each critical hit increases the damage of the next shot with {IncreasedDamage}. This effect stacks up to a maximum of {MaxIncreasedDamage}. If you miss a shot or hit a body part, the effect ends."
     },
     "Perk_Slap": {
-        "perkType": "persistent",
         "displayName": "Haymaker",
+        "perkType": "persistent",
         "description": "Meleeing a SWAT or Heavy SWAT allows you to take them as a human shield."
     },
     "Perk_Smith": {
-        "perkType": "equipped",
         "displayName": "Midas Touch",
+        "perkType": "equipped",
         "description": "For each critical hit, gain {DecreasedArmorPenetration} armor penetration until you reload the weapon (Max: {MaxArmorPenetration}). Each Critical Hit that penetrates armor breaks one armor layer."
     },
     "Perk_Superstar": {
-        "perkType": "equipped",
         "displayName": "Target Practice",
+        "perkType": "equipped",
         "description": "When you kill an enemy with a critical hit, this weapon deals {IncreasedDamage} extra damage for {DecayDuration} seconds."
     },
     "Perk_Threat": {
-        "perkType": "persistent",
         "displayName": "Browbeater",
+        "perkType": "persistent",
         "description": "Shooting an unsilenced weapon will shout all civilians down within {WithinRange} meter radius. Civilians are shouted down {IncreasedDuration} longer."
     },
-    "Perk_Trip": {
+    "Perk_Trichskot_Vendor_Permission": {},
+    "Perk_Trickshot": {
+        "displayName": "Trickshot",
         "perkType": "equipped",
+        "description": "This weapon's swap speed is increased by {IncreasedEquipSpeed}. When you swap to this weapon, it deals {IncreasedDamage} extra damage for {BuffDuration} seconds."
+    },
+    "Perk_Trip": {
         "displayName": "Knockback",
+        "perkType": "equipped",
         "description": "Every shot has {IncreasedHurtStun} higher chance to trigger a Stunning/medium hurt reaction. Every shot has a minimum chance of {MinHurtStun} to trigger a stunning hurt reaction."
     },
     "Perk_Vampire": {
-        "perkType": "equipped",
         "displayName": "Vampire",
-        "description": "When you deal damage with this weapon you recover {HealPercentage} of your health. This also gives you adrenaline."
+        "perkType": "equipped",
+        "description": "Whenever you deal damage with this weapon you recover {HealPercentage} health. Other damage dealt while holding this weapon will recover {OtherHealPercentage} health, this also gives you Adrenaline."
     },
     "Perk_Veteran": {
-        "perkType": "equipped",
         "displayName": "Veteran",
+        "perkType": "equipped",
         "description": "When you kill an enemy, you have {PickupChance} chance to immediately add the dropped ammo into the magazine. Excess ammo goes into the ammo inventory."
     },
-    "Perk_ViperStrike": {
-        "perkType": "equipped",
-        "displayName": "Viper Strike",
-        "description": "After reloading, your ADS, reload, and weapon swap speed are increased for a duration."
-    },
     "Perk_WestWood": {
-        "perkType": "equipped",
         "displayName": "Fog of War",
+        "perkType": "equipped",
         "description": "When killing an enemy, other enemies within {WithinRange} meters of that enemy lose {DecreasedAccuracy} accuracy for {DecayDuration}s. This effect stacks to a maximum of {MaxDecreasedAccuracy}."
     },
+    "Perk_Wolves": {
+        "displayName": "Alpha Wolf",
+        "perkType": "equipped",
+        "description": "When you kill an enemy, there's a {ConversionChance} chance to convert a non-Special enemy within {WithinRange} meters to fight on your side. Killing a Special enemy will guarantee this effect. You can have up to {MaxConvertedEnemies} converts."
+    },
+    "Pilum_BarrelExtension_Standard": {},
+    "Pilum_Barrel_Long": {
+        "displayName": "Ranged Barrel",
+        "attributeModifierMap": [
+            {
+                "attribute": "DamageDistance",
+                "value": 15
+            },
+            {
+                "attribute": "OverallRecoil",
+                "value": 10
+            },
+            {
+                "attribute": "OverallGunkick",
+                "value": -10
+            },
+            {
+                "attribute": "TargetingTransitionTime",
+                "value": -5
+            }
+        ]
+    },
+    "Pilum_Barrel_Short": {
+        "displayName": "CQC Barrel",
+        "attributeModifierMap": [
+            {
+                "attribute": "TargetingTransitionTime",
+                "value": 10
+            },
+            {
+                "attribute": "OverallGunkick",
+                "value": 15
+            },
+            {
+                "attribute": "DamageDistance",
+                "value": -10
+            },
+            {
+                "attribute": "OverallRecoil",
+                "value": -5
+            }
+        ]
+    },
+    "Pilum_Barrel_Standard": {},
+    "Pilum_Body_Standard": {},
+    "Pilum_Bolt_Standard": {},
+    "Pilum_ChargingHandle_Standard": {},
+    "Pilum_Grip_Standard": {},
+    "Pilum_Mag_Extended": {
+        "displayName": "Extended Magazine",
+        "attributeModifierMap": [
+            {
+                "attribute": "OverallReloadPlayRate",
+                "value": -15
+            }
+        ],
+        "magazineData": {
+            "ammoLoaded": 30,
+            "ammoInventory": 180,
+            "ammoInventoryMax": 240,
+            "ammoPickup": {
+                "min": 6,
+                "max": 8
+            }
+        }
+    },
+    "Pilum_Mag_Quick": {
+        "displayName": "Quick-Pull Magazine",
+        "attributeModifierMap": [
+            {
+                "attribute": "OverallReloadPlayRate",
+                "value": 25
+            }
+        ],
+        "magazineData": {
+            "ammoLoaded": 25,
+            "ammoInventory": 180,
+            "ammoInventoryMax": 240,
+            "ammoPickup": {
+                "min": 6,
+                "max": 8
+            }
+        }
+    },
+    "Pilum_Mag_Short": {
+        "displayName": "Compact Magazine",
+        "attributeModifierMap": [
+            {
+                "attribute": "OverallReloadPlayRate",
+                "value": 10
+            }
+        ],
+        "magazineData": {
+            "ammoLoaded": 20,
+            "ammoInventory": 240,
+            "ammoInventoryMax": 280,
+            "ammoPickup": {
+                "min": 6,
+                "max": 8
+            }
+        }
+    },
+    "Pilum_Mag_Standard": {
+        "magazineData": {
+            "ammoLoaded": 25,
+            "ammoInventory": 180,
+            "ammoInventoryMax": 240,
+            "ammoPickup": {
+                "min": 6,
+                "max": 8
+            }
+        }
+    },
+    "Pilum_StockAdapter_Standard": {},
+    "Pilum_StockMount_Standard": {},
+    "Pilum_Stock_Standard": {},
     "Pocket_Barrel_Standard": {},
     "Pocket_Body_Standard": {},
     "Pocket_Bolt_Standard": {},
@@ -3530,19 +4212,19 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "SprintExitPlayRate",
-                "value": 15
+                "value": 25
             },
             {
                 "attribute": "OverallSwapSpeed",
-                "value": 10
+                "value": 15
             },
             {
                 "attribute": "OverallRecoil",
-                "value": -10
+                "value": -15
             },
             {
                 "attribute": "OverallGunkick",
-                "value": -10
+                "value": -15
             }
         ]
     },
@@ -3555,7 +4237,7 @@ const ATTACHMENT_DATA = Object.freeze({
             },
             {
                 "attribute": "OverallGunkick",
-                "value": 10
+                "value": 20
             },
             {
                 "attribute": "TargetingTransitionTime",
@@ -3563,7 +4245,7 @@ const ATTACHMENT_DATA = Object.freeze({
             },
             {
                 "attribute": "ViewKickRecoverySpeed",
-                "value": -5
+                "value": -10
             }
         ]
     },
@@ -3572,15 +4254,15 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "OverallRecoil",
-                "value": 10
+                "value": 15
             },
             {
                 "attribute": "ViewKickRecoverySpeed",
-                "value": 5
+                "value": 10
             },
             {
                 "attribute": "OverallGunkick",
-                "value": -5
+                "value": -10
             },
             {
                 "attribute": "SprintExitPlayRate",
@@ -3598,7 +4280,7 @@ const ATTACHMENT_DATA = Object.freeze({
             },
             {
                 "attribute": "EndCycleReloadPlayRate",
-                "value": 5
+                "value": 10
             },
             {
                 "attribute": "TargetingTransitionTime",
@@ -3611,7 +4293,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "OverallSwapSpeed",
-                "value": 15
+                "value": 25
             },
             {
                 "attribute": "TargetingTransitionTime",
@@ -3619,11 +4301,11 @@ const ATTACHMENT_DATA = Object.freeze({
             },
             {
                 "attribute": "OverallGunkick",
-                "value": -10
+                "value": -15
             },
             {
                 "attribute": "SpreadIncrement",
-                "value": -5
+                "value": -10
             }
         ]
     },
@@ -3632,7 +4314,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "EndCycleReloadPlayRate",
-                "value": 10
+                "value": 15
             },
             {
                 "attribute": "OverallSwapSpeed",
@@ -3647,15 +4329,15 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "OverallReloadPlayRate",
-                "value": 5
-            },
-            {
-                "attribute": "ViewKickRecoverySpeed",
                 "value": 10
             },
             {
+                "attribute": "ViewKickRecoverySpeed",
+                "value": 15
+            },
+            {
                 "attribute": "OverallRecoil",
-                "value": -5
+                "value": -10
             },
             {
                 "attribute": "OverallSpread",
@@ -3668,7 +4350,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "VerticalRecoil",
-                "value": 10
+                "value": 15
             },
             {
                 "attribute": "HorizontalRecoil",
@@ -3682,7 +4364,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "DamageDistance",
-                "value": 5
+                "value": 10
             },
             {
                 "attribute": "OverallSpread",
@@ -3690,7 +4372,7 @@ const ATTACHMENT_DATA = Object.freeze({
             },
             {
                 "attribute": "OverallGunkick",
-                "value": -10
+                "value": -15
             }
         ]
     },
@@ -3701,7 +4383,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "VerticalRecoil",
-                "value": 5
+                "value": 10
             },
             {
                 "attribute": "EndCycleReloadPlayRate",
@@ -3719,7 +4401,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "EndCycleReloadPlayRate",
-                "value": 10
+                "value": 15
             },
             {
                 "attribute": "OverallSwapSpeed",
@@ -3735,19 +4417,19 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "SprintExitPlayRate",
-                "value": 15
+                "value": 20
             },
             {
                 "attribute": "OverallSwapSpeed",
-                "value": 10
+                "value": 15
             },
             {
                 "attribute": "OverallRecoil",
-                "value": -10
+                "value": -15
             },
             {
                 "attribute": "OverallGunkick",
-                "value": -10
+                "value": -15
             }
         ]
     },
@@ -3757,15 +4439,15 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "OverallRecoil",
-                "value": 10
+                "value": 15
             },
             {
                 "attribute": "ViewKickRecoverySpeed",
-                "value": 5
+                "value": 10
             },
             {
                 "attribute": "OverallGunkick",
-                "value": -5
+                "value": -10
             },
             {
                 "attribute": "SprintExitPlayRate",
@@ -3778,11 +4460,11 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "OverallRecoil",
-                "value": 5
+                "value": 10
             },
             {
                 "attribute": "OverallGunkick",
-                "value": 10
+                "value": 15
             },
             {
                 "attribute": "TargetingTransitionTime",
@@ -3790,7 +4472,7 @@ const ATTACHMENT_DATA = Object.freeze({
             },
             {
                 "attribute": "ViewKickRecoverySpeed",
-                "value": -5
+                "value": -10
             }
         ]
     },
@@ -3800,15 +4482,15 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "TargetingTransitionTime",
-                "value": 5
-            },
-            {
-                "attribute": "OverallGunkick",
                 "value": 10
             },
             {
+                "attribute": "OverallGunkick",
+                "value": 15
+            },
+            {
                 "attribute": "DamageDistance",
-                "value": -5
+                "value": -10
             },
             {
                 "attribute": "OverallRecoil",
@@ -3822,11 +4504,11 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "DamageDistance",
-                "value": 10
+                "value": 15
             },
             {
                 "attribute": "OverallRecoil",
-                "value": 5
+                "value": 10
             },
             {
                 "attribute": "TargetingTransitionTime",
@@ -3834,7 +4516,7 @@ const ATTACHMENT_DATA = Object.freeze({
             },
             {
                 "attribute": "OverallGunkick",
-                "value": -5
+                "value": -10
             }
         ]
     },
@@ -3859,7 +4541,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "OverallReloadPlayRate",
-                "value": -10
+                "value": -15
             }
         ],
         "magazineData": {
@@ -3878,19 +4560,19 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "OverallRecoil",
-                "value": 15
+                "value": 25
             },
             {
                 "attribute": "OverallSpread",
-                "value": 10
+                "value": 15
             },
             {
                 "attribute": "TargetingTransitionTime",
-                "value": -5
+                "value": -10
             },
             {
                 "attribute": "SprintExitPlayRate",
-                "value": -10
+                "value": -15
             }
         ]
     },
@@ -3899,19 +4581,19 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "TargetingTransitionTime",
-                "value": 5
-            },
-            {
-                "attribute": "SprintExitPlayRate",
                 "value": 10
             },
             {
+                "attribute": "SprintExitPlayRate",
+                "value": 15
+            },
+            {
                 "attribute": "OverallRecoil",
-                "value": -5
+                "value": -10
             },
             {
                 "attribute": "HipfireSpread",
-                "value": -10
+                "value": -15
             }
         ]
     },
@@ -3922,15 +4604,15 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "TargetingTransitionTime",
-                "value": 5
-            },
-            {
-                "attribute": "OverallGunkick",
                 "value": 10
             },
             {
+                "attribute": "OverallGunkick",
+                "value": 15
+            },
+            {
                 "attribute": "DamageDistance",
-                "value": -5
+                "value": -10
             },
             {
                 "attribute": "OverallRecoil",
@@ -3944,11 +4626,11 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "DamageDistance",
-                "value": 10
+                "value": 15
             },
             {
                 "attribute": "OverallRecoil",
-                "value": 5
+                "value": 10
             },
             {
                 "attribute": "TargetingTransitionTime",
@@ -3956,7 +4638,7 @@ const ATTACHMENT_DATA = Object.freeze({
             },
             {
                 "attribute": "OverallGunkick",
-                "value": -5
+                "value": -10
             }
         ]
     },
@@ -3970,15 +4652,15 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "VerticalRecoil",
-                "value": 10
+                "value": 15
             },
             {
                 "attribute": "VerticalGunkick",
-                "value": 5
+                "value": 10
             },
             {
                 "attribute": "HorizontalRecoil",
-                "value": -5
+                "value": -10
             }
         ]
     },
@@ -3988,7 +4670,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "TargetingTransitionTime",
-                "value": 5
+                "value": 10
             },
             {
                 "attribute": "SprintExitPlayRate",
@@ -4005,7 +4687,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "OverallRecoil",
-                "value": 5
+                "value": 10
             },
             {
                 "attribute": "OverallSwapSpeed",
@@ -4022,7 +4704,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "OverallReloadPlayRate",
-                "value": 5
+                "value": 10
             }
         ],
         "magazineData": {
@@ -4051,7 +4733,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "OverallReloadPlayRate",
-                "value": -10
+                "value": -15
             }
         ],
         "magazineData": {
@@ -4069,7 +4751,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "OverallReloadPlayRate",
-                "value": 15
+                "value": 25
             }
         ],
         "magazineData": {
@@ -4090,7 +4772,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "OverallRecoil",
-                "value": 5
+                "value": 10
             },
             {
                 "attribute": "OverallGunkick",
@@ -4107,7 +4789,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "TargetingTransitionTime",
-                "value": 10
+                "value": 20
             },
             {
                 "attribute": "SprintExitPlayRate",
@@ -4115,11 +4797,11 @@ const ATTACHMENT_DATA = Object.freeze({
             },
             {
                 "attribute": "HipfireSpread",
-                "value": -10
+                "value": -15
             },
             {
                 "attribute": "OverallRecoil",
-                "value": -5
+                "value": -10
             }
         ]
     },
@@ -4128,19 +4810,19 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "OverallRecoil",
-                "value": 10
+                "value": 15
             },
             {
                 "attribute": "OverallGunkick",
-                "value": 10
+                "value": 15
             },
             {
                 "attribute": "SprintExitPlayRate",
-                "value": -10
+                "value": -15
             },
             {
                 "attribute": "TargetingTransitionTime",
-                "value": -10
+                "value": -15
             }
         ]
     },
@@ -4159,7 +4841,7 @@ const ATTACHMENT_DATA = Object.freeze({
             },
             {
                 "attribute": "OverallSwapSpeed",
-                "value": 5
+                "value": 10
             },
             {
                 "attribute": "HipfireSpread",
@@ -4172,7 +4854,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "OverallGunkick",
-                "value": 10
+                "value": 15
             },
             {
                 "attribute": "TargetingTransitionTime",
@@ -4185,7 +4867,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "VerticalRecoil",
-                "value": 10
+                "value": 20
             },
             {
                 "attribute": "VerticalGunkick",
@@ -4193,7 +4875,7 @@ const ATTACHMENT_DATA = Object.freeze({
             },
             {
                 "attribute": "HorizontalRecoil",
-                "value": -5
+                "value": -10
             }
         ]
     },
@@ -4213,7 +4895,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "OverallReloadPlayRate",
-                "value": -10
+                "value": -15
             }
         ],
         "magazineData": {
@@ -4231,7 +4913,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "OverallReloadPlayRate",
-                "value": 15
+                "value": 25
             }
         ],
         "magazineData": {
@@ -4258,7 +4940,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "OverallGunkick",
-                "value": 10
+                "value": 15
             },
             {
                 "attribute": "TargetingTransitionTime",
@@ -4271,7 +4953,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "OverallGunkick",
-                "value": 5
+                "value": 10
             },
             {
                 "attribute": "TargetingSpread",
@@ -4288,7 +4970,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "OverallRecoil",
-                "value": 5
+                "value": 10
             },
             {
                 "attribute": "OverallSwapSpeed",
@@ -4316,7 +4998,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "OverallReloadPlayRate",
-                "value": -10
+                "value": -15
             }
         ],
         "magazineData": {
@@ -4334,7 +5016,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "OverallReloadPlayRate",
-                "value": 15
+                "value": 25
             }
         ],
         "magazineData": {
@@ -4358,7 +5040,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "VerticalRecoil",
-                "value": 10
+                "value": 20
             },
             {
                 "attribute": "VerticalGunkick",
@@ -4366,16 +5048,16 @@ const ATTACHMENT_DATA = Object.freeze({
             },
             {
                 "attribute": "HorizontalRecoil",
-                "value": -5
+                "value": -10
             }
         ]
     },
     "SE5_Grip_Simple": {
-        "displayName": "Strafed Handle ",
+        "displayName": "Strafed Handle",
         "attributeModifierMap": [
             {
                 "attribute": "TargetingTransitionTime",
-                "value": 5
+                "value": 10
             },
             {
                 "attribute": "SprintExitPlayRate",
@@ -4393,7 +5075,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "OverallRecoil",
-                "value": 5
+                "value": 10
             },
             {
                 "attribute": "OverallSwapSpeed",
@@ -4410,7 +5092,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "OverallReloadPlayRate",
-                "value": -10
+                "value": -15
             }
         ],
         "magazineData": {
@@ -4437,7 +5119,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "OverallReloadPlayRate",
-                "value": 15
+                "value": 25
             }
         ],
         "magazineData": {
@@ -4455,7 +5137,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "TargetingTransitionTime",
-                "value": 10
+                "value": 15
             },
             {
                 "attribute": "OverallSwapSpeed",
@@ -4478,7 +5160,7 @@ const ATTACHMENT_DATA = Object.freeze({
             },
             {
                 "attribute": "TargetingSpread",
-                "value": 5
+                "value": 10
             },
             {
                 "attribute": "VerticalRecoil",
@@ -4492,7 +5174,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "OverallGunkick",
-                "value": 10
+                "value": 15
             },
             {
                 "attribute": "TargetingTransitionTime",
@@ -4505,7 +5187,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "OverallRecoil",
-                "value": 5
+                "value": 10
             },
             {
                 "attribute": "OverallSwapSpeed",
@@ -4531,7 +5213,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "OverallReloadPlayRate",
-                "value": -10
+                "value": -15
             }
         ],
         "magazineData": {
@@ -4549,7 +5231,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "OverallReloadPlayRate",
-                "value": 15
+                "value": 25
             }
         ],
         "magazineData": {
@@ -4562,6 +5244,27 @@ const ATTACHMENT_DATA = Object.freeze({
     },
     "SPM11_RearSight_Default": {},
     "SPM11_SightMount_Default": {},
+    "Sight_AlphaWolf": {
+        "displayName": "Alpha Scope",
+        "attributeModifierMap": [
+            {
+                "attribute": "VerticalGunkick",
+                "value": 10
+            },
+            {
+                "attribute": "OverallRecoil",
+                "value": 5
+            },
+            {
+                "attribute": "OverallSwapSpeed",
+                "value": -5
+            }
+        ],
+        "targetingData": {
+            "targetingMagnification": 7.5,
+            "targetingOnTopMagnification": 6
+        }
+    },
     "Sight_Box": {
         "displayName": "Box RDS",
         "attributeModifierMap": [
@@ -4571,11 +5274,11 @@ const ATTACHMENT_DATA = Object.freeze({
             },
             {
                 "attribute": "VerticalRecoil",
-                "value": 5
+                "value": 10
             },
             {
                 "attribute": "TargetingTransitionTime",
-                "value": -10
+                "value": -15
             }
         ],
         "targetingData": {
@@ -4587,7 +5290,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "TargetingTransitionTime",
-                "value": 5
+                "value": 10
             },
             {
                 "attribute": "OverallSwapSpeed",
@@ -4604,7 +5307,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "OverallGunkick",
-                "value": 5
+                "value": 10
             },
             {
                 "attribute": "TargetingTransitionTime",
@@ -4621,7 +5324,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "OverallGunkick",
-                "value": 10
+                "value": 20
             },
             {
                 "attribute": "OverallRecoil",
@@ -4629,7 +5332,7 @@ const ATTACHMENT_DATA = Object.freeze({
             },
             {
                 "attribute": "OverallSwapSpeed",
-                "value": -10
+                "value": -15
             }
         ],
         "targetingData": {
@@ -4658,7 +5361,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "TargetingTransitionTime",
-                "value": 5
+                "value": 10
             },
             {
                 "attribute": "SprintExitPlayRate",
@@ -4674,15 +5377,15 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "OverallGunkick",
-                "value": -5
+                "value": 15
             },
             {
                 "attribute": "OverallRecoil",
-                "value": -15
+                "value": -10
             },
             {
                 "attribute": "TargetingTransitionTime",
-                "value": 10
+                "value": 5
             }
         ],
         "targetingData": {
@@ -4695,15 +5398,15 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "InitialRecoil",
-                "value": 10
+                "value": 15
             },
             {
                 "attribute": "OverallRecoil",
-                "value": 10
+                "value": 15
             },
             {
                 "attribute": "SprintExitPlayRate",
-                "value": -15
+                "value": -25
             }
         ],
         "targetingData": {
@@ -4720,7 +5423,7 @@ const ATTACHMENT_DATA = Object.freeze({
             },
             {
                 "attribute": "OverallRecoil",
-                "value": 5
+                "value": 10
             },
             {
                 "attribute": "TargetingTransitionTime",
@@ -4743,7 +5446,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "TargetingTransitionTime",
-                "value": 5
+                "value": 10
             },
             {
                 "attribute": "OverallSwapSpeed",
@@ -4759,15 +5462,15 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "OverallGunkick",
-                "value": 5
-            },
-            {
-                "attribute": "OverallRecoil",
                 "value": 10
             },
             {
+                "attribute": "OverallRecoil",
+                "value": 15
+            },
+            {
                 "attribute": "TargetingTransitionTime",
-                "value": -10
+                "value": -15
             }
         ],
         "targetingData": {
@@ -4780,7 +5483,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "InitialRecoil",
-                "value": 5
+                "value": 10
             },
             {
                 "attribute": "OverallRecoil",
@@ -4801,11 +5504,11 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "TargetingTransitionTime",
-                "value": 10
+                "value": 15
             },
             {
                 "attribute": "OverallSwapSpeed",
-                "value": -10
+                "value": -15
             }
         ],
         "targetingData": {
@@ -4818,7 +5521,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "OverallGunkick",
-                "value": 5
+                "value": 10
             },
             {
                 "attribute": "OverallSwapSpeed",
@@ -4834,7 +5537,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "TargetingTransitionTime",
-                "value": 5
+                "value": 10
             },
             {
                 "attribute": "OverallSwapSpeed",
@@ -4845,12 +5548,29 @@ const ATTACHMENT_DATA = Object.freeze({
             "targetingMagnification": 1.1
         }
     },
+    "Sight_SlimWaywardOptic": {
+        "displayName": "Slim Wayward Optic",
+        "attributeModifierMap": [
+            {
+                "attribute": "OverallGunkick",
+                "value": 15
+            },
+            {
+                "attribute": "TargetingTransitionTime",
+                "value": -5
+            }
+        ],
+        "targetingData": {
+            "targetingMagnification": 1.5,
+            "targetingOnTopMagnification": 1.3
+        }
+    },
     "Sight_Snapshot": {
         "displayName": "Snapshot Clear-Tag",
         "attributeModifierMap": [
             {
                 "attribute": "TargetingTransitionTime",
-                "value": 5
+                "value": 10
             },
             {
                 "attribute": "OverallSwapSpeed",
@@ -4867,15 +5587,15 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "InitialRecoil",
-                "value": 10
+                "value": 15
             },
             {
                 "attribute": "OverallRecoil",
-                "value": 10
+                "value": 15
             },
             {
                 "attribute": "SprintExitPlayRate",
-                "value": -15
+                "value": -25
             }
         ],
         "targetingData": {
@@ -4888,19 +5608,19 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "ScreenShakeAmplitude",
-                "value": 5
-            },
-            {
-                "attribute": "OverallRecoil",
                 "value": 10
             },
             {
+                "attribute": "OverallRecoil",
+                "value": 15
+            },
+            {
                 "attribute": "TargetingTransitionTime",
-                "value": -10
+                "value": -15
             },
             {
                 "attribute": "SprintExitPlayRate",
-                "value": -5
+                "value": -10
             }
         ],
         "targetingData": {
@@ -4913,7 +5633,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "TargetingTransitionTime",
-                "value": 10
+                "value": 15
             },
             {
                 "attribute": "OverallSwapSpeed",
@@ -4950,11 +5670,11 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "OverallGunkick",
-                "value": 10
+                "value": 15
             },
             {
                 "attribute": "ScreenShakeAmplitude",
-                "value": 5
+                "value": 10
             },
             {
                 "attribute": "TargetingTransitionTime",
@@ -4962,7 +5682,7 @@ const ATTACHMENT_DATA = Object.freeze({
             },
             {
                 "attribute": "OverallSwapSpeed",
-                "value": -5
+                "value": -10
             }
         ],
         "targetingData": {
@@ -4975,11 +5695,36 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "ScreenShakeAmplitude",
-                "value": 5
+                "value": 10
             },
             {
                 "attribute": "OverallRecoil",
-                "value": 10
+                "value": 15
+            },
+            {
+                "attribute": "TargetingTransitionTime",
+                "value": -15
+            },
+            {
+                "attribute": "SprintExitPlayRate",
+                "value": -10
+            }
+        ],
+        "targetingData": {
+            "targetingMagnification": 1.5,
+            "targetingOnTopMagnification": 2.3
+        }
+    },
+    "Sight_WaywardOptic": {
+        "displayName": "Wayward Optic",
+        "attributeModifierMap": [
+            {
+                "attribute": "OverallRecoil",
+                "value": 15
+            },
+            {
+                "attribute": "ScreenShakeAmplitude",
+                "value": 15
             },
             {
                 "attribute": "TargetingTransitionTime",
@@ -4987,12 +5732,12 @@ const ATTACHMENT_DATA = Object.freeze({
             },
             {
                 "attribute": "SprintExitPlayRate",
-                "value": -5
+                "value": -10
             }
         ],
         "targetingData": {
-            "targetingMagnification": 1.5,
-            "targetingOnTopMagnification": 2.3
+            "targetingMagnification": 2,
+            "targetingOnTopMagnification": 2
         }
     },
     "Spearfish_Ammo_Default": {},
@@ -5006,19 +5751,19 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "TargetingTransitionTime",
-                "value": -15
+                "value": -25
             },
             {
                 "attribute": "SprintExitPlayRate",
-                "value": -10
+                "value": -15
             },
             {
                 "attribute": "OverallRecoil",
-                "value": 15
+                "value": 25
             },
             {
                 "attribute": "TargetingSpread",
-                "value": 15
+                "value": 25
             }
         ]
     },
@@ -5027,19 +5772,19 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "TargetingTransitionTime",
-                "value": 15
+                "value": 25
             },
             {
                 "attribute": "SprintExitPlayRate",
-                "value": 10
+                "value": 15
             },
             {
                 "attribute": "OverallRecoil",
-                "value": -15
+                "value": -25
             },
             {
                 "attribute": "TargetingSpread",
-                "value": -15
+                "value": -25
             }
         ]
     },
@@ -5049,11 +5794,11 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "EndCycleReloadPlayRate",
-                "value": -20
+                "value": -15
             },
             {
                 "attribute": "TargetingTransitionTime",
-                "value": -20
+                "value": -15
             },
             {
                 "attribute": "SprintExitPlayRate",
@@ -5070,15 +5815,15 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "EndCycleReloadPlayRate",
-                "value": 40
-            },
-            {
-                "attribute": "TargetingTransitionTime",
-                "value": -10
+                "value": 25
             },
             {
                 "attribute": "OverallSwapSpeed",
-                "value": 20
+                "value": 25
+            },
+            {
+                "attribute": "TargetingTransitionTime",
+                "value": -15
             }
         ]
     },
@@ -5088,27 +5833,19 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "SprintExitPlayRate",
-                "value": 40
-            },
-            {
-                "attribute": "TargetingTransitionTime",
-                "value": 30
-            },
-            {
-                "attribute": "OverallRecoil",
-                "value": -30
-            },
-            {
-                "attribute": "EndCycleReloadPlayRate",
                 "value": 20
             },
             {
-                "attribute": "OverallGunkick",
-                "value": -40
+                "attribute": "OverallSwapSpeed",
+                "value": 15
             },
             {
-                "attribute": "OverallSwapSpeed",
-                "value": 30
+                "attribute": "OverallRecoil",
+                "value": -15
+            },
+            {
+                "attribute": "OverallGunkick",
+                "value": -15
             }
         ]
     },
@@ -5117,24 +5854,20 @@ const ATTACHMENT_DATA = Object.freeze({
         "displayName": "Padded Stock",
         "attributeModifierMap": [
             {
-                "attribute": "SprintExitPlayRate",
-                "value": -25
+                "attribute": "EndCycleReloadPlayRate",
+                "value": -10
             },
             {
                 "attribute": "TargetingTransitionTime",
-                "value": -20
+                "value": -5
             },
             {
                 "attribute": "OverallRecoil",
-                "value": 50
+                "value": 20
             },
             {
                 "attribute": "OverallGunkick",
-                "value": 30
-            },
-            {
-                "attribute": "EndCycleReloadPlayRate",
-                "value": -20
+                "value": 5
             }
         ]
     },
@@ -5143,11 +5876,11 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "SprintExitPlayRate",
-                "value": -20
+                "value": -15
             },
             {
                 "attribute": "TargetingTransitionTime",
-                "value": -10
+                "value": -15
             },
             {
                 "attribute": "OverallRecoil",
@@ -5155,11 +5888,7 @@ const ATTACHMENT_DATA = Object.freeze({
             },
             {
                 "attribute": "OverallGunkick",
-                "value": 10
-            },
-            {
-                "attribute": "TargetingSpread",
-                "value": 20
+                "value": 15
             }
         ],
         "magazineData": {
@@ -5177,7 +5906,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "OverallRecoil",
-                "value": 5
+                "value": 10
             },
             {
                 "attribute": "OverallGunkick",
@@ -5194,32 +5923,11 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "TargetingTransitionTime",
-                "value": 10
+                "value": 20
             },
             {
                 "attribute": "SprintExitPlayRate",
                 "value": 10
-            },
-            {
-                "attribute": "HipfireSpread",
-                "value": -10
-            },
-            {
-                "attribute": "OverallRecoil",
-                "value": -5
-            }
-        ]
-    },
-    "Stock_Minimized": {
-        "displayName": "Minimized Hook Stock",
-        "attributeModifierMap": [
-            {
-                "attribute": "TargetingTransitionTime",
-                "value": 15
-            },
-            {
-                "attribute": "SprintExitPlayRate",
-                "value": 15
             },
             {
                 "attribute": "HipfireSpread",
@@ -5231,24 +5939,45 @@ const ATTACHMENT_DATA = Object.freeze({
             }
         ]
     },
+    "Stock_Minimized": {
+        "displayName": "Minimized Hook Stock",
+        "attributeModifierMap": [
+            {
+                "attribute": "TargetingTransitionTime",
+                "value": 20
+            },
+            {
+                "attribute": "SprintExitPlayRate",
+                "value": 20
+            },
+            {
+                "attribute": "HipfireSpread",
+                "value": -20
+            },
+            {
+                "attribute": "OverallRecoil",
+                "value": -15
+            }
+        ]
+    },
     "Stock_PaddedTube": {
         "displayName": "Padded Tube",
         "attributeModifierMap": [
             {
                 "attribute": "SprintExitPlayRate",
-                "value": 15
+                "value": 25
             },
             {
                 "attribute": "OverallSwapSpeed",
-                "value": 10
+                "value": 15
             },
             {
                 "attribute": "OverallRecoil",
-                "value": -10
+                "value": -15
             },
             {
                 "attribute": "OverallGunkick",
-                "value": -10
+                "value": -15
             }
         ]
     },
@@ -5257,19 +5986,19 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "OverallRecoil",
-                "value": 10
+                "value": 15
             },
             {
                 "attribute": "OverallGunkick",
-                "value": 10
+                "value": 15
             },
             {
                 "attribute": "SprintExitPlayRate",
-                "value": -10
+                "value": -15
             },
             {
                 "attribute": "TargetingTransitionTime",
-                "value": -10
+                "value": -15
             }
         ]
     },
@@ -5288,7 +6017,7 @@ const ATTACHMENT_DATA = Object.freeze({
             },
             {
                 "attribute": "OverallSwapSpeed",
-                "value": 5
+                "value": 10
             },
             {
                 "attribute": "HipfireSpread",
@@ -5301,7 +6030,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "OverallGunkick",
-                "value": 10
+                "value": 15
             },
             {
                 "attribute": "TargetingTransitionTime",
@@ -5314,7 +6043,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "VerticalRecoil",
-                "value": 10
+                "value": 20
             },
             {
                 "attribute": "VerticalGunkick",
@@ -5322,7 +6051,7 @@ const ATTACHMENT_DATA = Object.freeze({
             },
             {
                 "attribute": "HorizontalRecoil",
-                "value": -5
+                "value": -10
             }
         ]
     },
@@ -5342,7 +6071,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "OverallReloadPlayRate",
-                "value": -10
+                "value": -15
             }
         ],
         "magazineData": {
@@ -5360,7 +6089,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "OverallReloadPlayRate",
-                "value": 15
+                "value": 25
             }
         ],
         "magazineData": {
@@ -5388,7 +6117,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "OverallReloadPlayRate",
-                "value": 5
+                "value": 10
             }
         ],
         "magazineData": {
@@ -5417,7 +6146,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "OverallReloadPlayRate",
-                "value": -10
+                "value": -15
             }
         ],
         "magazineData": {
@@ -5435,7 +6164,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "OverallReloadPlayRate",
-                "value": 15
+                "value": 25
             }
         ],
         "magazineData": {
@@ -5461,15 +6190,15 @@ const ATTACHMENT_DATA = Object.freeze({
             },
             {
                 "attribute": "OverallGunkick",
-                "value": 10
+                "value": 20
             },
             {
                 "attribute": "SprintExitPlayRate",
-                "value": -10
+                "value": -15
             },
             {
                 "attribute": "TargetingTransitionTime",
-                "value": -10
+                "value": -15
             }
         ]
     },
@@ -5478,15 +6207,15 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "OverallSwapSpeed",
-                "value": 10
+                "value": 15
             },
             {
                 "attribute": "SprintExitPlayRate",
-                "value": 10
+                "value": 15
             },
             {
                 "attribute": "HipfireSpread",
-                "value": -5
+                "value": -10
             },
             {
                 "attribute": "OverallRecoil",
@@ -5500,15 +6229,15 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "OverallReloadPlayRate",
-                "value": 5
-            },
-            {
-                "attribute": "ViewKickRecoverySpeed",
                 "value": 10
             },
             {
+                "attribute": "ViewKickRecoverySpeed",
+                "value": 15
+            },
+            {
                 "attribute": "OverallRecoil",
-                "value": -5
+                "value": -10
             },
             {
                 "attribute": "OverallSpread",
@@ -5526,15 +6255,15 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "VerticalRecoil",
-                "value": 10
+                "value": 15
             },
             {
                 "attribute": "VerticalGunkick",
-                "value": 5
+                "value": 10
             },
             {
                 "attribute": "HorizontalRecoil",
-                "value": -5
+                "value": -10
             }
         ]
     },
@@ -5547,7 +6276,7 @@ const ATTACHMENT_DATA = Object.freeze({
             },
             {
                 "attribute": "SprintExitPlayRate",
-                "value": 5
+                "value": 10
             },
             {
                 "attribute": "OverallGunkick",
@@ -5561,7 +6290,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "OverallRecoil",
-                "value": 5
+                "value": 10
             },
             {
                 "attribute": "OverallSwapSpeed",
@@ -5580,19 +6309,19 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "OverallRecoil",
-                "value": 15
+                "value": 25
             },
             {
                 "attribute": "OverallSpread",
-                "value": 10
+                "value": 15
             },
             {
                 "attribute": "TargetingTransitionTime",
-                "value": -5
+                "value": -10
             },
             {
                 "attribute": "SprintExitPlayRate",
-                "value": -10
+                "value": -15
             }
         ]
     },
@@ -5601,23 +6330,27 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "SprintExitPlayRate",
-                "value": 15
+                "value": 25
             },
             {
                 "attribute": "OverallSwapSpeed",
-                "value": 10
+                "value": 15
             },
             {
                 "attribute": "OverallRecoil",
-                "value": -10
+                "value": -15
             },
             {
                 "attribute": "OverallGunkick",
-                "value": -10
+                "value": -15
             }
         ]
     },
     "TAS12_Stock_TAS12_Stock_Standard": {},
+    "Tech_Laser_Wild": {
+        "displayName": "Tactical Laser"
+    },
+    "ThePunch_Body_Default": {},
     "VF7S_Ammo_Default": {},
     "VF7S_BarrelExt_Default": {},
     "VF7S_Barrel_CQC": {
@@ -5625,15 +6358,15 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "TargetingTransitionTime",
-                "value": 5
-            },
-            {
-                "attribute": "OverallGunkick",
                 "value": 10
             },
             {
+                "attribute": "OverallGunkick",
+                "value": 15
+            },
+            {
                 "attribute": "DamageDistance",
-                "value": -5
+                "value": -10
             },
             {
                 "attribute": "OverallRecoil",
@@ -5647,11 +6380,11 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "DamageDistance",
-                "value": 10
+                "value": 15
             },
             {
                 "attribute": "OverallRecoil",
-                "value": 5
+                "value": 10
             },
             {
                 "attribute": "TargetingTransitionTime",
@@ -5659,7 +6392,7 @@ const ATTACHMENT_DATA = Object.freeze({
             },
             {
                 "attribute": "OverallGunkick",
-                "value": -5
+                "value": -10
             }
         ]
     },
@@ -5673,7 +6406,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "OverallReloadPlayRate",
-                "value": 5
+                "value": 10
             }
         ],
         "magazineData": {
@@ -5701,7 +6434,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "OverallReloadPlayRate",
-                "value": -10
+                "value": -15
             }
         ],
         "magazineData": {
@@ -5719,7 +6452,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "OverallReloadPlayRate",
-                "value": 15
+                "value": 25
             }
         ],
         "magazineData": {
@@ -5744,7 +6477,7 @@ const ATTACHMENT_DATA = Object.freeze({
             },
             {
                 "attribute": "HorizontalRecoil",
-                "value": 5
+                "value": 10
             },
             {
                 "attribute": "VerticalRecoil",
@@ -5757,15 +6490,15 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "HipfireSpread",
-                "value": 10
+                "value": 15
             },
             {
                 "attribute": "VerticalRecoil",
-                "value": 10
+                "value": 15
             },
             {
                 "attribute": "OverallSwapSpeed",
-                "value": -10
+                "value": -20
             },
             {
                 "attribute": "TargetingTransitionTime",
@@ -5778,7 +6511,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "HipfireSpread",
-                "value": 10
+                "value": 20
             },
             {
                 "attribute": "VerticalRecoil",
@@ -5786,7 +6519,7 @@ const ATTACHMENT_DATA = Object.freeze({
             },
             {
                 "attribute": "HorizontalRecoil",
-                "value": -15
+                "value": -25
             }
         ]
     },
@@ -5799,11 +6532,11 @@ const ATTACHMENT_DATA = Object.freeze({
             },
             {
                 "attribute": "HorizontalRecoil",
-                "value": 10
+                "value": 20
             },
             {
                 "attribute": "VerticalRecoil",
-                "value": -5
+                "value": -10
             },
             {
                 "attribute": "InitialRecoil",
@@ -5816,15 +6549,15 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "OverallSpread",
-                "value": 5
-            },
-            {
-                "attribute": "VerticalRecoil",
                 "value": 10
             },
             {
+                "attribute": "VerticalRecoil",
+                "value": 15
+            },
+            {
                 "attribute": "HorizontalRecoil",
-                "value": -5
+                "value": -10
             },
             {
                 "attribute": "InitialRecoil",
@@ -5841,7 +6574,7 @@ const ATTACHMENT_DATA = Object.freeze({
             },
             {
                 "attribute": "VerticalRecoil",
-                "value": 5
+                "value": 10
             },
             {
                 "attribute": "HorizontalRecoil",
@@ -5862,7 +6595,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "OverallReloadPlayRate",
-                "value": 5
+                "value": 10
             }
         ],
         "magazineData": {
@@ -5891,7 +6624,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "OverallReloadPlayRate",
-                "value": -10
+                "value": -15
             }
         ],
         "magazineData": {
@@ -5909,7 +6642,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "OverallReloadPlayRate",
-                "value": 15
+                "value": 25
             }
         ],
         "magazineData": {
@@ -5989,7 +6722,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "OverallReloadPlayRate",
-                "value": -10
+                "value": -15
             }
         ],
         "magazineData": {
@@ -6007,7 +6740,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "OverallReloadPlayRate",
-                "value": 5
+                "value": 10
             }
         ],
         "magazineData": {
@@ -6025,7 +6758,7 @@ const ATTACHMENT_DATA = Object.freeze({
         "attributeModifierMap": [
             {
                 "attribute": "OverallReloadPlayRate",
-                "value": 15
+                "value": 25
             }
         ],
         "magazineData": {

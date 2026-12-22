@@ -1,3 +1,4 @@
+import { getSourcePerkIds, resolveAttachmentKey } from "../../data/weaponAttachments.js";
 export function isIconicWeapon(weaponDef) {
   return weaponDef?.preset === 1;
 }
@@ -7,12 +8,14 @@ export function getPerkByKey(perksData, perkKey) {
   return perksData?.[perkKey] ?? null;
 }
 
-export function getWeaponPerks(perksData, weaponType) {
+export function getWeaponPerks(perksData, weaponType, weaponDef = null) {
+  const sourceIds = getSourcePerkIds(weaponDef);
   if (!weaponType) return [];
 
   return Object.values(perksData ?? {})
     .filter((perk) => {
       if (perk?.scope !== "weapon") return false;
+      if (sourceIds) return sourceIds.includes(resolveAttachmentKey(perk.sourceKey));
       if (perk.iconicOnly) return false;
 
       return (

@@ -16,7 +16,7 @@ import { searchSkillDescriptions } from "./components/utils/searchSkillDescripti
 
 import skillsData from "../../data/payday3_skills.json";
 import skillGroupsData from "../../data/payday3_skill_groups.json"
-import loadoutData from "../../data/payday3_loadout_items.json";
+import loadoutData from "../../data/loadoutData.js";
 import platesData from "../../data/payday3_armor_plates.json";
 import perksData from "../../data/perksData.js";
 
@@ -235,7 +235,7 @@ useEffect(() => {
             <div className={styles.backToExplorerWrapper}>
               <button
                   onClick={() =>
-                    navigate("/library-explorer", {
+                    navigate(`/library-explorer${location.state?.explorerSearch ?? ""}`, {
                       state: { restoreQuery: explorerQuery, restoreScroll: true }
                     })
                   }

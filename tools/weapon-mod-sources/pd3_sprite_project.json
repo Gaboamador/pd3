@@ -1,12 +1,12 @@
 {
   "version": 1,
   "projectConfig": {
-    "w": 4096,
-    "h": 2560,
+    "w": 2048,
+    "h": 1280,
     "cols": 16,
     "rows": 20,
     "prefix": "SPRITE",
-    "path": ""
+    "path": "/sprites/weapon-mods.png"
   },
   "occupiedIndices": [
     0,
@@ -243,9 +243,14 @@
     231,
     232,
     233,
-    234
+    234,
+    235,
+    236,
+    237,
+    238,
+    239
   ],
-  "lastUsed": 235,
+  "lastUsed": 240,
   "positions": {},
   "items": [
     {
@@ -1657,6 +1662,36 @@
       "key": null,
       "r": 15,
       "c": 11
+    },
+    {
+      "filename": "Alpha_Scope.webp",
+      "key": null,
+      "r": 15,
+      "c": 12
+    },
+    {
+      "filename": "Slim_Wayward_Optic.webp",
+      "key": null,
+      "r": 15,
+      "c": 13
+    },
+    {
+      "filename": "Wayward_Optic.webp",
+      "key": null,
+      "r": 15,
+      "c": 14
+    },
+    {
+      "filename": "Wayward_Silencer.webp",
+      "key": null,
+      "r": 15,
+      "c": 15
+    },
+    {
+      "filename": "Wayward_Wrap_Silencer.webp",
+      "key": null,
+      "r": 15,
+      "c": 16
     }
   ]
 }

@@ -12,9 +12,9 @@ const weapons = [...Object.values(loadout.primary), ...Object.values(loadout.sec
 const bases = weapons.filter(w => w.preset === 0);
 const iconics = weapons.filter(w => w.preset === 1);
 
-test('37 armas normales y 24 Iconic, todas con sus referencias', () => {
-  assert.equal(bases.length, 37);
-  assert.equal(iconics.length, 24);
+test('43 armas normales y 27 Iconic, todas con sus referencias', () => {
+  assert.equal(bases.length, 43);
+  assert.equal(iconics.length, 27);
   for (const w of bases) {
     assert.ok(getWeaponModSlots(w).length > 0, w.key);
     assert.equal('mods' in w, false, w.key);
@@ -26,7 +26,7 @@ test('37 armas normales y 24 Iconic, todas con sus referencias', () => {
   }
 });
 
-test('Iconic: 24 configuraciones fijas válidas, sin attachments exclusivos', () => {
+test('Iconic: 27 configuraciones fijas válidas, sin attachments exclusivos', () => {
   for (const w of iconics) {
     const actual = buildInitialModsStateForWeapon(w);
     const actualSlots = new Map(getWeaponModSlots(w).map(s => [s.slot,s]));

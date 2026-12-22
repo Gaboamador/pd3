@@ -33,7 +33,9 @@
  * @typedef {Object} Build
  * @property {number} version
  * @property {LoadoutState} loadout
- * @property {Record<string, SkillState>} skills
+ * @property {"legacy"|"3.0"} [skillSystem] // missing means legacy
+ * @property {number|null} [roleId] // Skills 3.0 only; grants derived from source
+ * @property {Record<string, SkillState|boolean>} skills // 3.0 stores paid selections only
  */
 
 // Archivo de documentación viva; no exporta runtime por defecto.

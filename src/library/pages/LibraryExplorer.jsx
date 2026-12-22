@@ -1,3 +1,5 @@
+import { SKILLS_3, LEGACY_SKILLS, filterSkillSystem } from "../../build/skillSystem.js";
+import { skills as modernSkills, roles as modernRoles } from "../../features/catalog/skills3/catalogModel.js";
 import { useMemo, useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import styles from "./LibraryExplorer.module.scss";
@@ -21,12 +23,13 @@ import { saveCompareBuilds } from "../../features/compareBuilds/utils/compareBui
 import ScrollArrow from "../../components/ScrollArrow";
 
 import skillsData from "../../data/payday3_skills.json";
-import loadoutData from "../../data/payday3_loadout_items.json";
+import loadoutData from "../../data/loadoutData.js";
 import platesData from "../../data/payday3_armor_plates.json";
 import perksData from "../../data/perksData.js";
 import Spinner from "../../components/Spinner";
 
-  const NAME_BY_KEY = buildNameByKey(skillsData, loadoutData, platesData, perksData);
+  const modernSkillData = Object.fromEntries(modernSkills.map(s => [s.id, {key: s.id, name: s.name, base_description: s.desc, aced_description: ""}]));
+  const NAME_BY_KEY = { ...buildNameByKey({...skillsData, ...modernSkillData}, loadoutData, platesData, perksData), ...Object.fromEntries(modernRoles.map(r => [String(r.id),r.name])) };
 
   function buildNameByKey(skillsData, loadoutData, platesData, perksData) {
     const map = {};
@@ -69,10 +72,16 @@ export default function LibraryExplorer() {
   const [includeLegacy, setIncludeLegacy] = useState(
     () => new URLSearchParams(location.search).get("includeLegacy") === "1"
   );
-  const legacyCount = filterLegacyBuilds(library).length;
+  const [system, setSystem] = useState(() => {
+    const params = new URLSearchParams(location.search);
+    // Existing bookmarked skill filters are interpreted in the legacy system.
+    return params.get("skills") === LEGACY_SKILLS || (!params.has("skills") && (params.has("filters") || params.has("includeLegacy"))) ? LEGACY_SKILLS : SKILLS_3;
+  });
+  const systemLibrary = useMemo(() => filterSkillSystem(library, system), [library,system]);
+  const legacyCount = filterLegacyBuilds(systemLibrary).length;
   const searchableLibrary = useMemo(
-    () => includeLegacy ? library : filterActiveBuilds(library),
-    [library, includeLegacy]
+    () => includeLegacy ? systemLibrary : filterActiveBuilds(systemLibrary),
+    [systemLibrary, includeLegacy]
   );
 
   const [comparisonEnabled, setComparisonEnabled] = useState(false);
@@ -118,14 +127,16 @@ export default function LibraryExplorer() {
   }, []);
 
   const catalog = useMemo(() => {
-    return buildCatalog({
-      skillsData,
+    const catalog = buildCatalog({
+      skillsData: system === SKILLS_3 ? modernSkillData : skillsData,
       loadoutData,
       armorPlatesData: platesData,
       perksData,
       weaponTypesBySlot: weaponTypeIndex.typesBySlot,
     });
-  }, [weaponTypeIndex]);
+    if (system === SKILLS_3) catalog.push(...modernRoles.map(r => ({kind: "role",key: String(r.id),label: r.name,searchText: normalize(r.name+" "+r.perk.name+" role")})));
+    return catalog;
+  }, [weaponTypeIndex, system]);
 
 
   const suggestions = useMemo(() => {
@@ -155,7 +166,7 @@ export default function LibraryExplorer() {
         return {
           type: "skill",
           key: chip.key,
-          state: chip.state ?? "any",
+          state: system === SKILLS_3 ? "any" : chip.state ?? "any",
         };
       }
 
@@ -177,7 +188,7 @@ export default function LibraryExplorer() {
 
       return { type: chip.kind, key: chip.key };
     });
-  }, [activeChips]);
+  }, [activeChips, system]);
 
   const filteredBuilds = useMemo(() => {
   const result = filterBuilds(indexedBuilds, filters, {
@@ -245,6 +256,7 @@ export default function LibraryExplorer() {
 
     const params = new URLSearchParams(location.search);
 
+    params.set("skills",system);
     if (serialized) {
       params.set("filters", serialized);
     } else {
@@ -263,7 +275,7 @@ export default function LibraryExplorer() {
       },
       { replace: true }
     );
-  }, [activeChips, includeLegacy]);
+  }, [activeChips, includeLegacy, system]);
 
     useEffect(() => {
       const allowed = new Set((filteredBuilds ?? []).map(b => b.id));
@@ -326,6 +338,11 @@ useEffect(() => {
         </Section>
 
         <Section title={t('section.title.input')}>
+          <label style={{display:"flex", alignItems:"center", gap:8, marginBottom:8}}>Skill system
+            <select aria-label="Skill system" value={system} onChange={e => {setSystem(e.target.value);clearAllFilters();clearSelected();}}>
+              <option value={SKILLS_3}>Skills 3.0</option><option value={LEGACY_SKILLS}>Legacy</option>
+            </select>
+          </label>
           {/* Input */}
           <input
             className={styles.input}
@@ -419,12 +436,12 @@ useEffect(() => {
                           if (s.kind === "weaponType") {
                             navigate(
                               `/catalog/type/${s.slot}/${encodeURIComponent(s.weaponType)}`,
-                              { state: { fromExplorer: true, explorerQuery: query } }
+                              { state: { fromExplorer: true, explorerQuery: query, explorerSearch: location.search } }
                             );
                           } else {
                             navigate(
-                              `/catalog/${s.key}`,
-                              {state: { fromExplorer: true, explorerQuery: query }});
+                              system === SKILLS_3 && s.kind === "skill" ? `/catalog/skills-3?view=skills&skill=${encodeURIComponent(s.key)}` : s.kind === "role" ? `/catalog/skills-3?view=roles&role=${s.key}` : `/catalog/${s.key}`,
+                              {state: { fromExplorer: true, explorerQuery: query, explorerSearch: location.search }});
                           }
                         }}
                       >
@@ -463,7 +480,7 @@ useEffect(() => {
                       </span>
                     </div>
 
-                    {chip.kind === "skill" && (
+                    {chip.kind === "skill" && system === LEGACY_SKILLS && (
                       <select
                         value={chip.state ?? "any"}
                         onChange={(e) => {

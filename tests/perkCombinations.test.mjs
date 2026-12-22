@@ -13,7 +13,7 @@ const pairs = (a, b) => findWeaponPerkCombinations(perks[a], perks[b], loadout);
 
 test('Vampire incluye sus SMG normales y la Iconic NW B-9 Wraith de Primary', () => {
   const options = sources('perk_vampire');
-  assert(options.some(s => s.kind === 'type' && s.slot === 'primary' && s.weaponType === 'smg' && s.count === 5));
+  assert(options.some(s => s.kind === 'type' && s.slot === 'primary' && s.weaponType === 'smg' && s.count === 7));
   assert(options.some(s => s.kind === 'type' && s.slot === 'secondary' && s.weaponType === 'smg'));
   assert(options.some(s => s.kind === 'iconic' && s.slot === 'primary' && s.key === 'NWB9_P4'));
   assert(!options.some(s => s.kind === 'type' && s.weaponType === 'assaultrifle'));

@@ -593,3 +593,12 @@
     overflow: hidden;
   }
 }
+.skillSystemBar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 6px; margin-bottom: 6px; font-size: .85rem; color: $color-text-muted;
+  button { clip-path: none; font: inherit; padding: 5px 8px; min-height: 32px; }
+}
+
+.modernSkills.backgroundImage { overflow: visible; }
+.modernSkills.backgroundImage::before { clip-path: inset(0); }
+.modernSkills .skillSystemBar { width: 100%; justify-content: flex-end; margin: 0; }

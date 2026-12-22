@@ -1,3 +1,5 @@
+import { isSkills3, getSkillSystem } from "../../build/skillSystem.js";
+import Skills3Comparison from "./components/Skills3Comparison.jsx";
 import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useLocation, useNavigate, Link } from "react-router-dom";
@@ -13,7 +15,7 @@ import ScrollArrow from "../../components/ScrollArrow";
 
 // Data
 import skillsData from "../../data/payday3_skills.json";
-import loadoutData from "../../data/payday3_loadout_items.json";
+import loadoutData from "../../data/loadoutData.js";
 import perksData from "../../data/perksData.js";
 
 export default function CompareBuilds() {
@@ -64,17 +66,19 @@ export default function CompareBuilds() {
     }
   }, [location?.state]);
 
+  const mixedSystems = new Set(selectedBuilds.map(getSkillSystem)).size > 1;
+  const modern = selectedBuilds.length > 0 && selectedBuilds.every(isSkills3);
   // 2) Compute diff result
   const result = useMemo(() => {
-    if (!selectedBuilds || selectedBuilds.length < 2) return null;
+    if (!selectedBuilds || selectedBuilds.length < 2 || mixedSystems) return null;
 
-    return compareBuildGroup(selectedBuilds.map(normalizeBuildWeaponMods), {
+    return compareBuildGroup(selectedBuilds.map(normalizeBuildWeaponMods).map(b => modern ? {...b, skills:{}} : b), {
       skillsData,
       loadoutData,
       perksData,
       t
     });
-  }, [selectedBuilds, t]);
+  }, [selectedBuilds, t, mixedSystems, modern]);
 
   if (!isAuthenticated) return null;
 
@@ -139,6 +143,15 @@ export default function CompareBuilds() {
     </div>
     );
   }
+
+  if (mixedSystems) return <div className={styles.page}><Section title="Compare builds"><p>Compare builds using the same skill system.</p><button onClick={onBack}>Back</button></Section></div>;
+  if (!result) return null;
+  if (modern) return <div className={styles.page}><div className={styles.wrapper}>
+    <Section title="Compare builds · Skills 3.0"><button className="secondary" onClick={onBack}>{t('nav.back')}</button></Section>
+    <Section title="Skills & Roles"><Skills3Comparison builds={selectedBuilds}/></Section>
+    <Section title={t('section.title.compare.loadout')}><LoadoutComparisonGrid buildIds={result.builds} buildLabels={result.buildLabels} rows={result.loadoutSnapshotRows}/></Section>
+    <ScrollArrow onlyNearBottom={false}/>
+  </div></div>;
 
     // 6) Calcula la cantidad máxima de strenghts para crear las filas del grid comparativo
     const maxStrengths = Math.max(

@@ -1,3 +1,4 @@
+import { getSourcePerkIds, resolveAttachmentKey } from "../../../../data/weaponAttachments.js";
 /**
  * Catálogo de opciones reales de una Weapon Perk, separadas por slot.
  * Las armas normales se agrupan por weaponType; cada Iconic tiene una perk fija
@@ -37,10 +38,12 @@ export function getWeaponPerkSources(perk, loadoutData) {
       }
 
       // No inferir disponibilidad en armas desconocidas o sin type.
-      if (weapon.preset !== 0 || !allowedTypes.has(weapon.type)) continue;
+      const sourceIds = weapon.sourceWeaponKey ? getSourcePerkIds(weapon) : null;
+      if (weapon.preset !== 0 || (sourceIds ? !sourceIds.includes(resolveAttachmentKey(perk.sourceKey)) : !allowedTypes.has(weapon.type))) continue;
       const typeGroup = regularTypes.get(weapon.type);
       if (typeGroup) {
         typeGroup.count += 1;
+        typeGroup.names.push(weapon.name ?? weapon.key);
       } else {
         regularTypes.set(weapon.type, {
           kind: 'type',
@@ -49,12 +52,13 @@ export function getWeaponPerkSources(perk, loadoutData) {
           weaponType: weapon.type,
           name: weapon.name ?? weapon.key, // útil si es la única del tipo
           count: 1,
+          names: [weapon.name ?? weapon.key],
           perkKey: perk.key,
         });
       }
     }
 
-    results.push(...regularTypes.values());
+    results.push(...[...regularTypes.values()].map(group => ({ ...group, allOfType: group.count === weapons.filter(w => w.preset === 0 && w.type === group.weaponType).length })));
     results.push(...iconics);
   }
 

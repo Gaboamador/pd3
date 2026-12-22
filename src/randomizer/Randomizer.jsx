@@ -22,7 +22,7 @@ import {
   normalizeBuildWeaponMods,
 } from "../build/utils/loadout.utils";
 import { buildWeaponTypeLabels, getWeaponTypeLabel, orderWeaponTypes } from "../build/utils/weaponTypeLabels";
-import loadoutData from "../data/payday3_loadout_items.json";
+import loadoutData from "../data/loadoutData.js";
 import platesData from "../data/payday3_armor_plates.json";
 import skillGroupsData from "../data/payday3_skill_groups.json";
 import perksData from "../data/perksData.js";
@@ -429,7 +429,7 @@ function randomWeaponPerkKey(weaponDef) {
   if (!weaponDef) return null;
   if (isIconicWeapon(weaponDef)) return weaponDef.perk ?? null;
 
-  return randomFromArray(getWeaponPerks(perksData, weaponDef.type))?.key ?? null;
+  return randomFromArray(getWeaponPerks(perksData, weaponDef.type, weaponDef))?.key ?? null;
 }
 
 function randomOverkillConfig(weaponKey) {
@@ -965,7 +965,8 @@ function applyResult(slot, result) {
         </Section>
 
         {/* SKILL TREES */}
-        <Section title={t('section.title.randomize-tree')}>
+        <Section title="Randomize skill trees · Legacy">
+          <p style={{width:'100%',textAlign:'center',color:'#aaa',margin:0}}>Legacy skill trees only. Skills 3.0 generation is not available yet.</p>
 
           <div className={styles.buttonsWrapper}>
             <button

@@ -7,7 +7,6 @@
     "RG5": "Precision",
     "CHS3": "Tactical",
     "Skogskrigare_AG9": "Versatile",
-    "skills3:pilum-mpar": "Tactical",
     "Commando": "Wild",
     "Compact7": "Tactical",
     "PC9": "Close Quarters",
@@ -16,7 +15,6 @@
     "Russell_JB9": "Close Quarters",
     "A114": "Tactical",
     "R900S": "Precision",
-    "skills3:gila-lrr": "Lethal",
     "FIK22": "Wild",
     "Spearfish": "Precision",
     "Mosconi12C": "Brutal",
@@ -40,22 +38,11 @@
     "Bison": "Precision",
     "Castigo44": "Lethal",
     "Bullkick500": "Lethal",
-    "DualOutlaw": "Wild"
+    "DualOutlaw": "Wild",
+    "Pilum": "Tactical",
+    "Osiris": "Lethal",
+    "Atlantis": "Wild",
+    "Dual_Atlantis": "Wild"
   },
-  "catalogOnlyWeapons": [
-    {
-      "key": "skills3:pilum-mpar",
-      "name": "Pilum MPAR",
-      "type": "assaultrifle",
-      "slot": "primary",
-      "classificationStatus": "inferred"
-    },
-    {
-      "key": "skills3:gila-lrr",
-      "name": "Gila LRR",
-      "type": "marksman",
-      "slot": "primary",
-      "classificationStatus": "supplied"
-    }
-  ]
+  "catalogOnlyWeapons": []
 }

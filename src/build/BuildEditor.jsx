@@ -1,3 +1,6 @@
+import { isSkills3, getSkillSystem, filterSkillSystem, LEGACY_SKILLS, SKILLS_3 } from "./skillSystem.js";
+import { validateSkills3 } from "./skills3Model.js";
+import Skills3Editor from "./components/skills3/Skills3Editor.jsx";
 import { useMemo, useState, useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate, useParams, useLocation, Link } from "react-router-dom";
@@ -13,7 +16,7 @@ import { useHeaderEditorSlot } from "../context/HeaderEditorSlotContext";
 import styles from "./BuildEditor.module.scss";
 import skillsData from "../data/payday3_skills.json";
 import skillGroupsData from "../data/payday3_skill_groups.json";
-import loadoutData from "../data/payday3_loadout_items.json";
+import loadoutData from "../data/loadoutData.js";
 import platesData from "../data/payday3_armor_plates.json";
 import perksData from "../data/perksData.js";
 
@@ -151,7 +154,7 @@ export default function BuildEditor({mode, initialSharedBuild = null}) {
 
 const [build, setBuild] = useState(() => {
   if (mode === "share" && initialSharedBuild) {
-    return { ...initialSharedBuild, id: null, slot: null, __shared: true };
+    return { ...normalizeBuildWeaponMods(initialSharedBuild), id: null, slot: null, __shared: true };
   }
   if (encoded) {
     const fromUrl = decodeBuildFromUrl(encoded);
@@ -170,6 +173,7 @@ const [build, setBuild] = useState(() => {
     }
   }
 
+  if (encoded) return null;
   const fromSession = loadBuildFromSession();
     return fromSession ? normalizeOwnedBuild(fromSession) : createEmptyBuild();
   });
@@ -182,8 +186,9 @@ const [build, setBuild] = useState(() => {
   const isFirstRender = useRef(true);
 
   useEffect(() => {
+    if (!build) return;
     const clean = normalizeOwnedBuild(build);
-    saveBuildToSession(clean);
+    if (mode !== "share" || userHasEditedRef.current) saveBuildToSession(clean);
 
     const nextEncoded = encodeBuildToUrl(clean);
     if (!nextEncoded) return;
@@ -204,7 +209,7 @@ const [build, setBuild] = useState(() => {
 
 
   const usedPoints = useMemo(
-    () => selectUsedSkillPoints(build, skillsData),
+    () => build ? selectUsedSkillPoints(build, skillsData) : 0,
     [build]
   );
 
@@ -219,6 +224,7 @@ const [build, setBuild] = useState(() => {
   );
 
   const validation = useMemo(() => {
+    if (!build) return null;
     return validateBuild(build, {
       skillsData,
       loadoutData,
@@ -286,6 +292,7 @@ const [build, setBuild] = useState(() => {
 
 
   async function handleSaveAs(explicitName = null) {
+    if (isSkills3(build) && validateSkills3(build).length) return;
 
     const ok = requireAuthForAction({
       uid,
@@ -341,7 +348,7 @@ const [build, setBuild] = useState(() => {
       setLibrary(nextLibrary);
 
       if (pendingDeleteId === build.id) {
-        const fallback = nextLibrary[0] ?? loadBuildFromSession();
+        const fallback = filterSkillSystem(nextLibrary, getSkillSystem(build))[0] ?? createEmptyBuild(getSkillSystem(build));
         setBuild(normalizeBuildWeaponMods(fallback));
       }
 
@@ -368,10 +375,11 @@ const [build, setBuild] = useState(() => {
     setConfirmDeleteOpen(true);
   }
 
-function handleNewBuild() {
+function handleNewBuild(system = SKILLS_3) {
+  if (typeof system !== "string") system = SKILLS_3;
   setMobileTab("loadout");
   setShowLibrary(false);
-  const draft = normalizeOwnedBuild(createEmptyBuild());
+  const draft = normalizeOwnedBuild(createEmptyBuild(system));
   setBuild(draft);
   saveBuildToSession(draft);
   navigate("/build-editor", { replace: true });
@@ -417,7 +425,7 @@ function closeShare() {
   setShareState(null);
 }
 
-const activeBuildCount = filterActiveBuilds(library).length;
+const activeBuildCount = filterActiveBuilds(filterSkillSystem(library, getSkillSystem(build))).length;
 
 const orderedLibrary = useMemo(() => {
   if (!Array.isArray(library)) return [];
@@ -476,13 +484,16 @@ const orderedLibrary = useMemo(() => {
   }
 
 
+if (!build) return <Section title="Invalid build link"><p>This build link is invalid or uses an unsupported version.</p><Link to="/">Home</Link></Section>;
+
 if (loading) {
   return <Spinner label={t('spinner.loading')} />;
 }
 
 const canSave =
   Boolean(build.id) &&
-  !build.__shared;
+  !build.__shared && (!isSkills3(build) || validateSkills3(build).length === 0);
+const invalidSkills3 = isSkills3(build) && validateSkills3(build).length > 0;
 
 
 return (
@@ -638,7 +649,7 @@ return (
           </div>
           
           <div className={styles.handleSaveActionsWrapper}>
-            <button className={!canSave ? styles.handleSaveActionBtn : ''} onClick={handleSaveAs} disabled={saving}>
+            <button className={!canSave ? styles.handleSaveActionBtn : ''} onClick={handleSaveAs} disabled={saving || invalidSkills3}>
               {t('build.actions.save-as')}
             </button>
             <span className={styles.handleSaveActionsMessage}>{t('build.msg.save-as-new')}</span>
@@ -693,6 +704,7 @@ return (
       >
         <Section title={t('section.title.library')} stretch>
           <BuildLibrary
+            skillSystem={getSkillSystem(build)}
             builds={orderedLibrary}
             currentBuildId={build.id}
             onLoadBuild={(b) => {
@@ -747,9 +759,14 @@ return (
       </Section>
       </div>
 
-<div className={`${styles.editorSection} ${styles.backgroundImage} ${mobileEditor && (showLibrary || mobileTab !== "skills") ? styles.mobileTabPanelHidden : ""}`}>
-      <Section title={t('section.title.skills')} overrideBg>
-        <SkillsEditor
+<div className={`${styles.editorSection} ${styles.backgroundImage} ${isSkills3(build) ? styles.modernSkills : ""} ${mobileEditor && (showLibrary || mobileTab !== "skills") ? styles.mobileTabPanelHidden : ""}`}>
+      <Section title={isSkills3(build) ? "Skills 3.0" : "Skills · Legacy"} overrideBg>
+        <div className={styles.skillSystemBar}>
+          <button type="button" className="secondary" onClick={() => {
+            if (window.confirm("Start a new build? Unsaved changes to this draft will be lost.")) handleNewBuild(isSkills3(build) ? LEGACY_SKILLS : SKILLS_3);
+          }}>{isSkills3(build) ? "New Legacy build" : "New Skills 3.0 build"}</button>
+        </div>
+        {isSkills3(build) ? <Skills3Editor key={build.id ?? "draft"} build={build} setBuild={updateBuild}/> : <SkillsEditor
           build={build}
           setBuild={updateBuild}
           skillTree={skillTree}
@@ -757,7 +774,7 @@ return (
           skillsData={skillsData}
           usedPoints={usedPoints}
           skillGroupsData={skillGroupsData}
-        />
+        />}
       </Section>
 </div>
 
@@ -836,7 +853,7 @@ return (
           title={!canSave ? t('build.msg.save-disabled') : undefined}>
           {t('build.actions.save')}
         </button>
-        <button type="button" className={`${styles.mobileEditorButton} ${styles.mobileToolbarButton}`} onClick={() => openNameDialog("saveAs")} disabled={saving}>
+        <button type="button" className={`${styles.mobileEditorButton} ${styles.mobileToolbarButton}`} onClick={() => openNameDialog("saveAs")} disabled={saving || invalidSkills3}>
           {t('build.actions.save-as')}
         </button>
         <div className={styles.mobileMoreWrapper}>
@@ -921,7 +938,7 @@ return (
         </motion.div>
       </div>
 
-      {!mobileEditor && <ScrollArrow editorToolbar/>}
+      {(!mobileEditor || (isSkills3(build) && mobileTab === "skills" && !showLibrary)) && <ScrollArrow editorToolbar onlyNearBottom={!isSkills3(build)}/>}
     </div>
   );
 }

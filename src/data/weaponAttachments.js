@@ -31,20 +31,59 @@ const AVAILABILITY_OVERRIDES = {
   PC9: { Sight: ['Sight_ViewPoint'] },
 };
 
+// Stable application IDs (saved builds, personal presets and sprite positions)
+// mapped onto the renamed external references. Source bytes stay untouched.
+const ATTACHMENT_ALIASES = {
+  BarrelExt_BruteComp: "BarrelExt_BruteCompensator",
+  BarrelExt_12GGrimComp: "BarrelExt_12GGrimCompensator",
+  DualOutlaw_Barrel_Ranged: "Outlaw_Barrel_Long",
+  DualOutlaw_Barrel_CQC: "Outlaw_Barrel_Small",
+  DualOutlaw_Mag_Brute: "Outlaw_Mag_Brute",
+  DualOutlaw_Mag_Engraved: "Outlaw_Mag_Engraved",
+  DualOutlaw_Mag_Smooth: "Outlaw_Mag_Unfluted",
+  DualOutlaw_Grip_Ivory: "Outlaw_Grip_Ivory",
+  DualOutlaw_Grip_Tactical: "Outlaw_Grip_Tactical",
+  DualOutlaw_Grip_Timber: "Outlaw_Grip_Timber",
+  DualGrimshot_Barrel_Medium: "Grimshot_Barrel_Medium",
+  DualGrimshot_Barrel_Octagon: "Grimshot_Barrel_Octagon",
+  DualGrimshot_Barrel_CQC: "Grimshot_Barrel_Small",
+  DualGrimshot_ChargingHandle_Swift: "Grimshot_ChargingHandle_Swift",
+  DualGrimshot_ChargingHandle_Stable: "Grimshot_ChargingHandle_Stable",
+  DualGrimshot_Grip_Birdhead: "Grimshot_Grip_Birdhead",
+  DualGrimshot_Grip_Ranger: "Grimshot_Grip_Ranger",
+  Perk_BounceBack: "Perk_Numbskull",
+  Perk_DoubleCross: "Perk_Pelletpopper",
+  Perk_Lethal_Cadence: "Perk_Lawman",
+  Perk_ViperStrike: "Perk_Rapido",
+};
+const canonicalBySource = new Map(Object.entries(ATTACHMENT_ALIASES).map(([local, source]) => [source.toLowerCase(), local]));
+const sourceKeyByName = new Map(Object.entries(weaponSource).map(([key, weapon]) => [weapon.displayName, key]));
+const sourceKeysLower = new Map(Object.keys(weaponSource).map(key => [key.toLowerCase(), key]));
+export function getWeaponSourceKey(weaponDef) {
+  const preferred = weaponDef?.sourceKey ?? weaponDef?.key;
+  return sourceKeysLower.get(String(preferred).toLowerCase()) ?? sourceKeyByName.get(weaponDef?.name) ?? null;
+}
+export function getSourceWeapon(weaponDef) {
+  return weaponSource[getWeaponSourceKey(weaponDef)] ?? null;
+}
+export function getSourcePerkIds(weaponDef) {
+  return getSourceWeapon(weaponDef)?.modularConfiguration?.perk1?.uniqueParts?.map(resolveAttachmentKey).filter(Boolean) ?? null;
+}
 const allAttachmentNames = new Map(
   Object.entries(attachmentSource).map(([key, value]) => [key.toLowerCase(), key])
 );
 
 export function resolveAttachmentKey(key) {
   if (typeof key !== 'string' || !key) return null;
-  return Object.hasOwn(attachmentSource, key)
-    ? key
-    : (allAttachmentNames.get(key.toLowerCase()) ?? null);
+  const alias = Object.keys(ATTACHMENT_ALIASES).find(id => id.toLowerCase() === key.toLowerCase());
+  const source = allAttachmentNames.get((ATTACHMENT_ALIASES[alias] ?? key).toLowerCase()) ??
+    allAttachmentNames.get(key.toLowerCase());
+  return source ? canonicalBySource.get(source.toLowerCase()) ?? source : null;
 }
 
 export function getAttachment(key) {
   const resolved = resolveAttachmentKey(key);
-  return resolved ? attachmentSource[resolved] : null;
+  return resolved ? attachmentSource[ATTACHMENT_ALIASES[resolved]] ?? attachmentSource[resolved] : null;
 }
 
 function getDefaultOption(defaultKey) {
@@ -53,7 +92,7 @@ function getDefaultOption(defaultKey) {
   }
   return {
     id: defaultKey,
-    name: attachmentSource[defaultKey]?.displayName ?? 'Default',
+    name: getAttachment(defaultKey)?.displayName ?? 'Default',
     isDefault: true,
   };
 }
@@ -61,21 +100,20 @@ function getDefaultOption(defaultKey) {
 function optionFor(id) {
   return {
     id,
-    name: attachmentSource[id]?.displayName ?? id,
+    name: getAttachment(id)?.displayName ?? id,
     isDefault: false,
   };
 }
 
 function getSourceConfiguration(weaponDef) {
-  const sourceKey = weaponDef?.sourceKey ?? weaponDef?.key;
-  return weaponSource[sourceKey]?.modularConfiguration ?? null;
+  return getSourceWeapon(weaponDef)?.modularConfiguration ?? null;
 }
 
 /** Lista única de slots que el selector de attachments puede presentar. */
 export function getSourceModSlots(weaponDef, { includeDefaultOnly = false } = {}) {
   const config = getSourceConfiguration(weaponDef);
   if (!config) return [];
-  const sourceKey = weaponDef.sourceKey ?? weaponDef.key;
+  const sourceKey = getWeaponSourceKey(weaponDef);
   const overrides = AVAILABILITY_OVERRIDES[sourceKey] ?? {};
   const result = [];
 
@@ -108,7 +146,12 @@ export function getSourceModSlots(weaponDef, { includeDefaultOnly = false } = {}
  * exista, o que no corresponda a su arma base, cae silenciosamente a Default/None.
  */
 export function getIconicModSlots(weaponDef, baseWeaponDef) {
-  const baseSlots = getSourceModSlots(baseWeaponDef, {
+  
+  const sourceWeaponDef = getSourceWeapon(weaponDef)
+    ? weaponDef
+    : baseWeaponDef;
+
+  const baseSlots = getSourceModSlots(sourceWeaponDef, {
     includeDefaultOnly: true
   });
 

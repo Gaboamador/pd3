@@ -1,4 +1,4 @@
-import { normalize } from "./normalize";
+import { normalize } from "./normalize.js";
 
 function matchesFilter(build, filter, ctx) {
   const idx = build.__searchIndex;
@@ -20,6 +20,9 @@ function matchesFilter(build, filter, ctx) {
       // base = baseOnly
       return idx.skills.base.has(filter.key) && !idx.skills.aced.has(filter.key);
     }
+
+    case "role":
+      return idx.role === String(filter.key);
 
     case "primary":
       return idx.loadout.primary === filter.key;

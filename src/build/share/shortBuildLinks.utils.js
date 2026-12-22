@@ -1,3 +1,5 @@
+import { isSkills3, SKILLS_3 } from "../skillSystem.js";
+import { paidSkillIds, getRole, validateSkills3 } from "../skills3Model.js";
 import { BUILD_VERSION } from '../build.constants.js';
 import { normalizeBuildWeaponMods } from '../utils/loadout.utils.js';
 
@@ -38,7 +40,9 @@ export function createPublicBuildSnapshot(build) {
     perk: state.perk ?? null,
   } : null;
 
-  const skills = Object.fromEntries(
+  const modern = isSkills3(original);
+  if (modern && validateSkills3(original).length) throw new Error("Invalid Skills 3.0 build");
+  const skills = modern ? Object.fromEntries(paidSkillIds(original).sort().map(id => [id, true])) : Object.fromEntries(
     Object.entries(original?.skills ?? {})
       .filter(([, state]) => state?.base || state?.aced)
       .sort(([a], [b]) => a.localeCompare(b))
@@ -49,6 +53,7 @@ export function createPublicBuildSnapshot(build) {
   return JSON.parse(JSON.stringify({
     version: original?.version ?? BUILD_VERSION,
     name: original?.name ?? '',
+    ...(modern ? { skillSystem: SKILLS_3, roleId: getRole(original)?.id ?? null } : {}),
     skills,
     loadout: {
       primary: weapon(loadout.primary),
@@ -69,11 +74,12 @@ export function createPublicBuildSnapshot(build) {
 /** Para descartar datos incompletos/ajenos antes de enviarlos al editor. */
 export function isValidPublicBuildSnapshot(snapshot) {
   return Boolean(snapshot && typeof snapshot === 'object' && !Array.isArray(snapshot) &&
-    snapshot.version === BUILD_VERSION && typeof snapshot.name === 'string' &&
+    snapshot.version === BUILD_VERSION && (snapshot.skillSystem == null || ["legacy", SKILLS_3].includes(snapshot.skillSystem)) && typeof snapshot.name === 'string' &&
     snapshot.skills && typeof snapshot.skills === 'object' && !Array.isArray(snapshot.skills) &&
     snapshot.loadout && typeof snapshot.loadout === 'object' && !Array.isArray(snapshot.loadout) &&
     snapshot.loadout.armor && typeof snapshot.loadout.armor === 'object' &&
-    Array.isArray(snapshot.loadout.armor.plates));
+    Array.isArray(snapshot.loadout.armor.plates) &&
+    (!isSkills3(snapshot) || validateSkills3(snapshot).length === 0));
 }
 
 /** Orden determinista para comparar snapshots, sin depender del orden de selección. */

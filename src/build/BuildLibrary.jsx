@@ -1,3 +1,4 @@
+import { filterSkillSystem, SKILLS_3, LEGACY_SKILLS } from "./skillSystem.js";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
@@ -10,7 +11,7 @@ import styles from "./BuildLibrary.module.scss";
 
 function SlotBadge({ slot, isActive = false, legacy = false }) {
   if (legacy) {
-    return <span className={styles.legacySlot} title="Legacy Build"><LuArchive size={19} aria-hidden="true" /></span>;
+    return <span className={styles.legacySlot} title="Archived Build"><LuArchive size={19} aria-hidden="true" /></span>;
   }
   if (slot == null) return <span className={`${styles.slotEmpty} ${isActive ? styles.activeSlot : ""}`}>—</span>;
   return <span className={`${styles.slotBadge} ${isActive ? styles.activeSlot : ""}`}>{slot <= 9 ? String(slot).padStart(2, "0") : `Alt ${slot}`}</span>;
@@ -56,7 +57,7 @@ const DETAIL_LABELS = {
 };
 
 export default function BuildLibrary({
-  builds, currentBuildId, onLoadBuild, onDeleteBuild, onAssignSlot, onSetLegacy,
+  builds: allBuilds, skillSystem = SKILLS_3, currentBuildId, onLoadBuild, onDeleteBuild, onAssignSlot, onSetLegacy,
   disabled = false,
 }) {
   const { t } = useTranslation();
@@ -65,6 +66,8 @@ export default function BuildLibrary({
   const [expandedId, setExpandedId] = useState(null);
   const [legacyOpen, setLegacyOpen] = useState(false);
 
+  const [system, setSystem] = useState(skillSystem);
+  const builds = filterSkillSystem(allBuilds, system);
   const activeBuilds = filterActiveBuilds(builds);
   const legacyBuilds = filterLegacyBuilds(builds);
   const visibleActive = activeBuilds.filter(build => matchesBuildLibrarySearch(build, query));
@@ -160,6 +163,10 @@ export default function BuildLibrary({
     <section className={styles.library} aria-label={t("build.library.title.saved")}>
       <div className={styles.stickyHeader}>
         <div className={styles.headerTop}>
+          <label>Skill system <select aria-label="Skill system" value={system} onChange={e => {setSystem(e.target.value);setExpandedId(null);setLegacyOpen(false);}}>
+            <option value={SKILLS_3}>Skills 3.0 ({filterSkillSystem(allBuilds, SKILLS_3).length})</option>
+            <option value={LEGACY_SKILLS}>Legacy ({filterSkillSystem(allBuilds, LEGACY_SKILLS).length})</option>
+          </select></label>
           <span className={styles.resultCount}>
             {query.trim()
               ? t("build.library.results.filtered", {

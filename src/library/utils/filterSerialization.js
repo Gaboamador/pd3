@@ -48,7 +48,7 @@ export function encodeFilters(chips) {
 export function decodeFilters(str) {
   try {
     const parsed = JSON.parse(atob(str));
-    return parsed ?? [];
+    return Array.isArray(parsed) ? parsed.filter(f => f && typeof f.k === "string") : [];
   } catch {
     return [];
   }

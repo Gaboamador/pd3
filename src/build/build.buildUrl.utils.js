@@ -1,12 +1,12 @@
-import {
-  compressToEncodedURIComponent,
-  decompressFromEncodedURIComponent,
-} from "lz-string";
+import { isSkills3, SKILLS_3 } from "./skillSystem.js";
+import { validateSkills3, paidSkillIds, getRole } from "./skills3Model.js";
+import LZString from "lz-string";
+const { compressToEncodedURIComponent, decompressFromEncodedURIComponent } = LZString;
 
 import skillsData from "../data/payday3_skills.json";
-import { DEFAULT_BUILD } from "./build.constants";
-import { createSkillIndexMap } from "./build.shareSkillMap";
-import { normalizeBuildWeaponMods } from "./utils/loadout.utils";
+import { DEFAULT_BUILD } from "./build.constants.js";
+import { createSkillIndexMap } from "./build.shareSkillMap.js";
+import { normalizeBuildWeaponMods } from "./utils/loadout.utils.js";
 
 /* ===============================
    MAPA SKILLS (sí conviene índice)
@@ -48,6 +48,8 @@ function reconstructMods(modArray) {
 export function encodeBuildToUrl(build) {
   try {
     /* ---------- Skills compactas ---------- */
+    const modern = isSkills3(build);
+    if (modern && validateSkills3(build).length) return null;
     const compactSkills = [];
 
     for (const [key, value] of Object.entries(build.skills || {})) {
@@ -66,7 +68,7 @@ export function encodeBuildToUrl(build) {
 
     const compact = {
       i: build.id ?? null,
-      v: build.version,
+      v: modern ? 2 : build.version,
       n: build.name || "",
 
       l: [
@@ -103,7 +105,8 @@ export function encodeBuildToUrl(build) {
         l.overkillConfig ?? {},
       ],
 
-      s: compactSkills,
+      s: modern ? paidSkillIds(build).sort() : compactSkills,
+      ...(modern ? { r: getRole(build)?.id ?? null } : {}),
     };
 
     return compressToEncodedURIComponent(JSON.stringify(compact));
@@ -124,7 +127,7 @@ export function decodeBuildFromUrl(encoded) {
 
     const parsed = JSON.parse(json);
 
-    if (!parsed || parsed.v !== DEFAULT_BUILD.version) {
+    if (!parsed || ![DEFAULT_BUILD.version, 2].includes(parsed.v)) {
       return null;
     }
 
@@ -132,7 +135,12 @@ export function decodeBuildFromUrl(encoded) {
 
     const skills = {};
 
-    for (const [index, level] of parsed.s || []) {
+    const modern = parsed.v === 2;
+    if (modern) {
+      if (typeof parsed.n !== "string" || !Array.isArray(parsed.l) || !Array.isArray(parsed.l[6]) || !Array.isArray(parsed.l[6][1])) return null;
+      if (!Array.isArray(parsed.s) || parsed.s.some(id => typeof id !== "string") || new Set(parsed.s).size !== parsed.s.length) return null;
+      for (const id of parsed.s) Object.defineProperty(skills, id, { value: true, enumerable: true });
+    } else for (const [index, level] of parsed.s || []) {
       const key = indexToKey[index];
       if (!key) continue;
 
@@ -158,10 +166,11 @@ export function decodeBuildFromUrl(encoded) {
     const [primaryPerk, secondaryPerk, overkillConfig] =
       Array.isArray(parsed.p) ? parsed.p : [null, null, {}];
 
-    return normalizeBuildWeaponMods({
+    const build = normalizeBuildWeaponMods({
       ...DEFAULT_BUILD,
       id: parsed.i ?? null,
-      version: parsed.v,
+      version: DEFAULT_BUILD.version,
+      ...(modern ? { skillSystem: SKILLS_3, roleId: parsed.r ?? null } : {}),
       name: parsed.n,
 
       loadout: {
@@ -200,6 +209,7 @@ export function decodeBuildFromUrl(encoded) {
 
       skills,
     });
+    return modern && validateSkills3(build).length ? null : build;
   } catch (err) {
     console.warn("Failed to decode build", err);
     return null;

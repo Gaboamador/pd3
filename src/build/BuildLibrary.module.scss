@@ -368,3 +368,9 @@
   .controls { flex-wrap: wrap; }
   .managementActions { flex: 1 1 auto; }
 }
+
+.headerTop {
+  flex-wrap: wrap; justify-content: space-between;
+  label { display: flex; align-items: center; gap: 6px; font-size: .85rem; min-width: 0; }
+  select { min-width: 0; max-width: 100%; color: $color-text-primary; background: $color-bg-elevated; border: 1px solid $color-border; border-radius: 4px; padding: 5px; font: inherit; }
+}

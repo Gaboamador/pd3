@@ -1,3 +1,4 @@
+import { slotAssignments } from "./src/build/skillSystem.js";
 import { db } from "./firebase";
 import {
   doc,
@@ -82,23 +83,8 @@ export const assignBuildSlot = async (uid, buildId, slot) => {
 
   const builds = await getAllBuilds(uid);
 
-  // liberar slot si ya estaba ocupado
-  const updates = builds.map((b) => {
-    if (b.slot === slot) {
-      return { ...b, slot: null };
-    }
-    if (b.id === buildId) {
-      return { ...b, slot };
-    }
-    return null;
-  });
-
-  const writes = updates
-    .filter(Boolean)
-    .map((b) => saveBuild(uid, b));
-
-  await Promise.all(writes);
-
+  const updates = slotAssignments(builds, buildId, slot);
+  await Promise.all(updates.map(b => updateDoc(doc(db, "users", uid, "builds", b.id), { slot: b.slot })));
   return await getAllBuilds(uid);
 };
 

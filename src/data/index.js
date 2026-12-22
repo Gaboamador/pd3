@@ -9,7 +9,7 @@ import {
 
 import { throwables, deployables, tools } from "./equipment.js";
 import { heists } from "./heists.js";
-import loadoutData from "./payday3_loadout_items.json";
+import loadoutData from "./loadoutData.js";
 
 export const weapons = [
   ...Object.values(loadoutData.primary ?? {}).filter(w => w.preset !== 1).map(w => ({ ...w, category: "primary" })),

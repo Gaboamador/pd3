@@ -1,5 +1,6 @@
-import { withLegacyStatus } from "../library/utils/legacyBuilds";
-import { BUILDS_LIBRARY_KEY } from "../build/build.constants";
+import { slotAssignments } from "../build/skillSystem.js";
+import { withLegacyStatus } from "../library/utils/legacyBuilds.js";
+import { BUILDS_LIBRARY_KEY } from "../build/build.constants.js";
 
 export function loadBuildLibrary() {
   try {
@@ -59,16 +60,8 @@ export function deleteBuildFromLibrary(id) {
 export function assignBuildSlot(id, slot) {
   const builds = loadBuildLibrary();
 
-  for (const b of builds) {
-    if (b.slot === slot) {
-      b.slot = null;
-    }
-  }
-
-  const target = builds.find((b) => b.id === id);
-  if (!target) return builds;
-
-  target.slot = slot;
+  const updates = new Map(slotAssignments(builds, id, slot).map(build => [build.id, build]));
+  for (let i = 0; i < builds.length; i++) builds[i] = updates.get(builds[i].id) ?? builds[i];
 
   saveBuildLibrary(builds);
   return builds;

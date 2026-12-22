@@ -1,4 +1,4 @@
-import { MAX_SKILL_POINTS } from "../build.constants";
+import { MAX_SKILL_POINTS } from "../build.constants.js";
 
 /**
  * Calcula puntos totales usados según JSON:

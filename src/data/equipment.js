@@ -1,8 +1,13 @@
-export const throwables = [
-  "Frag Grenade", "Flashbang Grenade", "Throwing Knife",
-  "Smoke Grenade", "Shock Grenade"
-];
+import loadoutData from "./loadoutData.js";
 
-export const deployables = ["Ammo Bag", "Medic Bag", "Armor Bag", "Sentry Turret"];
+export const throwables = Object.values(
+  loadoutData.throwable ?? {}
+).map(item => item.name);
 
-export const tools = ["Micro Cam", "Infrasonic Mine", "ECM Jammer", "Motion Sensor", "Trip Laser"];
+export const deployables = Object.values(
+  loadoutData.deployable ?? {}
+).map(item => item.name);
+
+export const tools = Object.values(
+  loadoutData.tool ?? {}
+).map(item => item.name);

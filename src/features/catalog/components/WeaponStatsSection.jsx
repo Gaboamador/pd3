@@ -122,7 +122,7 @@ export default function WeaponStatsSection({ weapon }) {
   const isIconic = isIconicWeapon(weapon);
   const perks = isIconic
     ? [getPerkByKey(perksData, weapon.perk)].filter(Boolean)
-    : getWeaponPerks(perksData, weapon.type);
+    : getWeaponPerks(perksData, weapon.type, weapon);
 
   if (rows.length === 0 && modsInfo.length === 0 && perks.length === 0) return null;
 

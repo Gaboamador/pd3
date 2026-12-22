@@ -135,6 +135,26 @@
     "Stock_Minimized": {
       "r": 7,
       "c": 8
+    },
+    "Sight_AlphaWolf": {
+      "r": 15,
+      "c": 12
+    },
+    "Sight_WaywardOptic": {
+      "r": 15,
+      "c": 14
+    },
+    "Sight_SlimWaywardOptic": {
+      "r": 15,
+      "c": 13
+    },
+    "BarrelExt_WaywardSilencer": {
+      "r": 15,
+      "c": 15
+    },
+    "BarrelExt_WaywardWrapSilencer": {
+      "r": 15,
+      "c": 16
     }
   },
   "ATK7": {
@@ -461,6 +481,22 @@
     "VerticalGrip_RiggerHandstop": {
       "r": 9,
       "c": 12
+    },
+    "Sight_WaywardOptic": {
+      "r": 15,
+      "c": 14
+    },
+    "Sight_SlimWaywardOptic": {
+      "r": 15,
+      "c": 13
+    },
+    "BarrelExt_WaywardSilencer": {
+      "r": 15,
+      "c": 15
+    },
+    "BarrelExt_WaywardWrapSilencer": {
+      "r": 15,
+      "c": 16
     }
   },
   "Castigo44": {
@@ -876,6 +912,14 @@
     "Sight_LPVO": {
       "r": 7,
       "c": 7
+    },
+    "Sight_WaywardOptic": {
+      "r": 15,
+      "c": 14
+    },
+    "Sight_SlimWaywardOptic": {
+      "r": 15,
+      "c": 13
     }
   },
   "Fsa12": {
@@ -1078,6 +1122,14 @@
     "Sight_LPVO": {
       "r": 7,
       "c": 7
+    },
+    "Sight_WaywardOptic": {
+      "r": 15,
+      "c": 14
+    },
+    "Sight_SlimWaywardOptic": {
+      "r": 15,
+      "c": 13
     }
   },
   "Julius": {
@@ -1244,6 +1296,22 @@
     "Sight_LPVO": {
       "r": 7,
       "c": 7
+    },
+    "Sight_WaywardOptic": {
+      "r": 15,
+      "c": 14
+    },
+    "Sight_SlimWaywardOptic": {
+      "r": 15,
+      "c": 13
+    },
+    "BarrelExt_WaywardSilencer": {
+      "r": 15,
+      "c": 15
+    },
+    "BarrelExt_WaywardWrapSilencer": {
+      "r": 15,
+      "c": 16
     }
   },
   "Justicar": {
@@ -1475,6 +1543,22 @@
     "VerticalGrip_RiggerHandstop": {
       "r": 9,
       "c": 12
+    },
+    "Sight_WaywardOptic": {
+      "r": 15,
+      "c": 14
+    },
+    "Sight_SlimWaywardOptic": {
+      "r": 15,
+      "c": 13
+    },
+    "BarrelExt_WaywardSilencer": {
+      "r": 15,
+      "c": 15
+    },
+    "BarrelExt_WaywardWrapSilencer": {
+      "r": 15,
+      "c": 16
     }
   },
   "MX63": {
@@ -1617,6 +1701,22 @@
     "VerticalGrip_RiggerHandstop": {
       "r": 9,
       "c": 12
+    },
+    "Sight_WaywardOptic": {
+      "r": 15,
+      "c": 14
+    },
+    "Sight_SlimWaywardOptic": {
+      "r": 15,
+      "c": 13
+    },
+    "BarrelExt_WaywardSilencer": {
+      "r": 15,
+      "c": 15
+    },
+    "BarrelExt_WaywardWrapSilencer": {
+      "r": 15,
+      "c": 16
     }
   },
   "Mosconi12C": {
@@ -1841,6 +1941,22 @@
     "VerticalGrip_RiggerHandstop": {
       "r": 9,
       "c": 12
+    },
+    "Sight_WaywardOptic": {
+      "r": 15,
+      "c": 14
+    },
+    "Sight_SlimWaywardOptic": {
+      "r": 15,
+      "c": 13
+    },
+    "BarrelExt_WaywardSilencer": {
+      "r": 15,
+      "c": 15
+    },
+    "BarrelExt_WaywardWrapSilencer": {
+      "r": 15,
+      "c": 16
     }
   },
   "PC9": {
@@ -1962,6 +2078,14 @@
     "Grip_Perforated": {
       "r": 8,
       "c": 9
+    },
+    "Sight_WaywardOptic": {
+      "r": 15,
+      "c": 14
+    },
+    "Sight_SlimWaywardOptic": {
+      "r": 15,
+      "c": 13
     }
   },
   "PD5": {
@@ -2180,6 +2304,22 @@
     "Sight_LPVO": {
       "r": 7,
       "c": 7
+    },
+    "Sight_WaywardOptic": {
+      "r": 15,
+      "c": 14
+    },
+    "Sight_SlimWaywardOptic": {
+      "r": 15,
+      "c": 13
+    },
+    "BarrelExt_WaywardSilencer": {
+      "r": 15,
+      "c": 15
+    },
+    "BarrelExt_WaywardWrapSilencer": {
+      "r": 15,
+      "c": 16
     }
   },
   "Pocket": {
@@ -2458,6 +2598,26 @@
     "BarrelExt_Ridged": {
       "r": 3,
       "c": 3
+    },
+    "Sight_AlphaWolf": {
+      "r": 15,
+      "c": 12
+    },
+    "Sight_WaywardOptic": {
+      "r": 15,
+      "c": 14
+    },
+    "Sight_SlimWaywardOptic": {
+      "r": 15,
+      "c": 13
+    },
+    "BarrelExt_WaywardSilencer": {
+      "r": 15,
+      "c": 15
+    },
+    "BarrelExt_WaywardWrapSilencer": {
+      "r": 15,
+      "c": 16
     }
   },
   "RG5": {
@@ -2589,6 +2749,22 @@
     "VerticalGrip_RiggerHandstop": {
       "r": 9,
       "c": 12
+    },
+    "Sight_WaywardOptic": {
+      "r": 15,
+      "c": 14
+    },
+    "Sight_SlimWaywardOptic": {
+      "r": 15,
+      "c": 13
+    },
+    "BarrelExt_WaywardSilencer": {
+      "r": 15,
+      "c": 15
+    },
+    "BarrelExt_WaywardWrapSilencer": {
+      "r": 15,
+      "c": 16
     }
   },
   "S40": {
@@ -3018,6 +3194,22 @@
     "Sight_LPVO": {
       "r": 7,
       "c": 7
+    },
+    "Sight_WaywardOptic": {
+      "r": 15,
+      "c": 14
+    },
+    "Sight_SlimWaywardOptic": {
+      "r": 15,
+      "c": 13
+    },
+    "BarrelExt_WaywardSilencer": {
+      "r": 15,
+      "c": 15
+    },
+    "BarrelExt_WaywardWrapSilencer": {
+      "r": 15,
+      "c": 16
     }
   },
   "Stryk7": {
@@ -3395,6 +3587,22 @@
     "VerticalGrip_RiggerHandstop": {
       "r": 9,
       "c": 12
+    },
+    "Sight_WaywardOptic": {
+      "r": 15,
+      "c": 14
+    },
+    "Sight_SlimWaywardOptic": {
+      "r": 15,
+      "c": 13
+    },
+    "BarrelExt_WaywardSilencer": {
+      "r": 15,
+      "c": 15
+    },
+    "BarrelExt_WaywardWrapSilencer": {
+      "r": 15,
+      "c": 16
     }
   },
   "War45": {
@@ -3516,6 +3724,14 @@
     "Sight_Seymour": {
       "r": 13,
       "c": 6
+    },
+    "Sight_WaywardOptic": {
+      "r": 15,
+      "c": 14
+    },
+    "Sight_SlimWaywardOptic": {
+      "r": 15,
+      "c": 13
     }
   },
   "Yates": {
@@ -3804,6 +4020,22 @@
     "VerticalGrip_FlatSide": {
       "r": 3,
       "c": 10
+    },
+    "Sight_WaywardOptic": {
+      "r": 15,
+      "c": 14
+    },
+    "Sight_SlimWaywardOptic": {
+      "r": 15,
+      "c": 13
+    },
+    "BarrelExt_WaywardSilencer": {
+      "r": 15,
+      "c": 15
+    },
+    "BarrelExt_WaywardWrapSilencer": {
+      "r": 15,
+      "c": 16
     }
   },
   "m7p": {
@@ -4049,6 +4281,46 @@
     },
     "DualGrimshot_Grip_Ranger": {
       "r": 3,
+      "c": 16
+    }
+  },
+  "Osiris": {
+    "Sight_AlphaWolf": {
+      "r": 15,
+      "c": 12
+    },
+    "Sight_WaywardOptic": {
+      "r": 15,
+      "c": 14
+    },
+    "Sight_SlimWaywardOptic": {
+      "r": 15,
+      "c": 13
+    },
+    "BarrelExt_WaywardSilencer": {
+      "r": 15,
+      "c": 15
+    },
+    "BarrelExt_WaywardWrapSilencer": {
+      "r": 15,
+      "c": 16
+    }
+  },
+  "Pilum": {
+    "Sight_WaywardOptic": {
+      "r": 15,
+      "c": 14
+    },
+    "Sight_SlimWaywardOptic": {
+      "r": 15,
+      "c": 13
+    },
+    "BarrelExt_WaywardSilencer": {
+      "r": 15,
+      "c": 15
+    },
+    "BarrelExt_WaywardWrapSilencer": {
+      "r": 15,
       "c": 16
     }
   }

@@ -1,23 +1,24 @@
-import { DEFAULT_BUILD } from "./build.constants";
-import { BUILD_SESSION_KEY } from "./build.constants";
-import { normalizeBuildWeaponMods } from "./utils/loadout.utils";
+import { SKILLS_3 } from "./skillSystem.js";
+import { DEFAULT_BUILD } from "./build.constants.js";
+import { BUILD_SESSION_KEY } from "./build.constants.js";
+import { normalizeBuildWeaponMods } from "./utils/loadout.utils.js";
 
 export function loadBuildFromSession() {
   try {
     const raw = sessionStorage.getItem(BUILD_SESSION_KEY);
-    if (!raw) return DEFAULT_BUILD;
+    if (!raw) return createEmptyBuild();
 
     const parsed = JSON.parse(raw);
 
     // Validación mínima
     if (!parsed || parsed.version !== DEFAULT_BUILD.version) {
-      return DEFAULT_BUILD;
+      return createEmptyBuild();
     }
 
     return normalizeBuildWeaponMods(parsed);
   } catch (err) {
     console.warn("Failed to load build from sessionStorage", err);
-    return DEFAULT_BUILD;
+    return createEmptyBuild();
   }
 }
 
@@ -33,11 +34,12 @@ export function saveBuildToSession(build) {
 }
 
 
-export function createEmptyBuild() {
+export function createEmptyBuild(system = SKILLS_3) {
   return {
     id: null,
     name: "",
     version: 1,
+    ...(system === SKILLS_3 ? { skillSystem: SKILLS_3, roleId: null } : { skillSystem: system }),
     loadout: {
       primary: null,
       secondary: null,

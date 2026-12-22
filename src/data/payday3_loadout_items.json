@@ -1314,6 +1314,78 @@
         "VerticalGrip": "VerticalGrip_QuickHold",
         "Sight": "Sight_LPVO"
       }
+    },
+    "44": {
+      "id": 44,
+      "slot": "primary",
+      "type": "smg",
+      "key": "Atlantis",
+      "name": "Atlantis S90",
+      "preset": 0,
+      "sprite_pos": {
+        "r": 21,
+        "c": 4
+      },
+      "dlc_id": null,
+      "stats": {},
+      "dlc": null
+    },
+    "45": {
+      "id": 45,
+      "slot": "primary",
+      "type": "smg",
+      "key": "Dual_Atlantis",
+      "name": "Dual Atlantis S90 \"Luz y sombra\"",
+      "preset": 1,
+      "perk": "perk_weapons_free",
+      "sprite_pos": null,
+      "dlc_id": null,
+      "stats": {
+        "damage": 54.85,
+        "ap": 2,
+        "rof": 950,
+        "magazine": 100,
+        "ammo": 300
+      },
+      "dlc": null,
+      "baseWeaponKey": "Atlantis",
+      "fixedMods": {
+        "Barrel": "Atlantis_Barrel_Short",
+        "BarrelExtension": "BarrelExt_SkeletonizedComp",
+        "Mag": "Dual_Atlantis_Mag_Quick",
+        "Grip": "Atlantis_Grip_Grained",
+        "Stock": "Atlantis_Stock_Padded"
+      }
+    },
+    "46": {
+      "id": 46,
+      "slot": "primary",
+      "type": "assaultrifle",
+      "key": "Pilum",
+      "name": "Pilum MPAR",
+      "preset": 0,
+      "sprite_pos": {
+        "r": 22,
+        "c": 1
+      },
+      "dlc_id": null,
+      "stats": {},
+      "dlc": null
+    },
+    "47": {
+      "id": 47,
+      "slot": "primary",
+      "type": "marksman",
+      "key": "Osiris",
+      "name": "Gila LRR",
+      "preset": 0,
+      "sprite_pos": {
+        "r": 22,
+        "c": 2
+      },
+      "dlc_id": null,
+      "stats": {},
+      "dlc": null
     }
   },
   "secondary": {
@@ -2002,6 +2074,39 @@
         "BarrelExtension": "BarrelExt_SkeletonizedComp",
         "Grip": "Castigo44_Grip_Biofit"
       }
+    },
+    "24": {
+      "id": 24,
+      "slot": "secondary",
+      "type": "pistol",
+      "key": "S403_VDM",
+      "name": "S403 \"Víbora de Mecha\"",
+      "preset": 1,
+      "perk": "perk_baba",
+      "sprite_pos": {
+        "r": 5,
+        "c": 3
+      },
+      "dlc_id": null,
+      "stats": {
+        "damage": 66,
+        "ap": 1.6,
+        "recoil": 0,
+        "stability": 0,
+        "accuracy": 0,
+        "handling": 0,
+        "rof": 375,
+        "magazine": 17,
+        "ammo": 170
+      },
+      "dlc": null,
+      "baseWeaponKey": "S403",
+      "fixedMods": {
+        "Mag": "S403_Mag_Quick",
+        "BarrelExtension": "BarrelExt_PartedComp",
+        "Sight": "Sight_Slate",
+        "Grip": "S403_Grip_Friction"
+      }
     }
   },
   "overkill": {
@@ -2256,6 +2361,34 @@
       },
       "description": "",
       "desc_values": null
+    },
+  "8": {
+      "id": 8,
+      "type": "throwable",
+      "key": "GS50Mine",
+      "name": "GS50 Mine",
+      "sprite_pos": {
+        "r": 3,
+        "c": 1
+      },
+      "stats": {
+        "damage": 900,
+        "ap": 2,
+        "capacity": 4,
+        "detonationTime": 4
+      },
+      "description": "",
+      "desc_values": null
+    },
+    "9": {
+      "id": 9,
+      "type": "throwable",
+      "key": "Snitch",
+      "name": "Snitch",
+      "sprite_pos": null,
+      "stats": null,
+      "description": "",
+      "desc_values": null
     }
   },
   "deployable": {
@@ -2305,6 +2438,18 @@
         "c": 4
       },
       "description": "An automated ally for shootouts. The singularity's coming, so enjoy friendly robots while you can!",
+      "desc_values": null
+    },
+    "5": {
+      "id": 5,
+      "type": "deployable",
+      "key": "Snowy",
+      "name": "Snowy",
+      "sprite_pos": {
+        "r": 2,
+        "c": 3
+      },
+      "description": "",
       "desc_values": null
     }
   },
@@ -2367,6 +2512,15 @@
         "c": 2
       },
       "description": "Slap this nifty lil' guy on a wall, and its sensor will mark anyone who passes by for ten seconds.\n\nYou can place 2 Trip Lasers at any time by default. This number will increase if you raise your carrying capacity with skills or armor frames.",
+      "desc_values": null
+    },
+    "6": {
+      "id": 6,
+      "type": "tool",
+      "key": "BolaWrangler",
+      "name": "Bola Wrangler",
+      "sprite_pos": null,
+      "description": "",
       "desc_values": null
     }
   },

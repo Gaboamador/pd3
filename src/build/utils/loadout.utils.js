@@ -2,9 +2,10 @@
  * Normalización del catálogo y de los mods persistidos (IDs históricos o refs).
  * No se reescribe Firestore al abrir una build; la conversión es en memoria.
  */
-import loadoutData from '../../data/payday3_loadout_items.json';
+import loadoutData from '../../data/loadoutData.js';
 import legacyModIds from '../../data/payday3_legacy_mod_id_map.json';
 import {
+  resolveAttachmentKey,
   getSourceModSlots,
   getIconicModSlots,
 } from '../../data/weaponAttachments.js';
@@ -86,7 +87,7 @@ export function normalizeModsForWeapon(weaponDef, persistedMods) {
       ? legacySlots?.[slot]?.[String(original)]
       : original;
     const match = typeof translated === 'string'
-      ? options.find(option => option.id === translated)
+      ? options.find(option => option.id === resolveAttachmentKey(translated))
       : null;
     result[slot] = !match || match.isDefault || match.id === defaultOption?.id
       ? null
