@@ -19,6 +19,7 @@ import OverkillStatsSection from "./OverkillsStatsSection";
 import ArmorStatsSection from "./ArmorStatsSection";
 import PlateStatsSection from "./PlateStatsSection";
 import ThrowableStatsSection from "./ThrowableStatsSection";
+import DeployableStatsSection from "./DeployableStatsSection";
 import OtherItemsSection from "./OtherItemsSection";
 import PerkDetailsSection from "./PerkDetailsSection";
 
@@ -117,6 +118,12 @@ function renderDetails(kind, def, item) {
     case "throwable":
       return Object.keys(def.stats ?? {}).length > 0
         ? <ThrowableStatsSection throwable={def} />
+        : <OtherItemsSection item={def} />;
+
+    case "deployable":
+    case "tool":
+      return Object.keys(def.stats ?? {}).length > 0
+        ? <DeployableStatsSection deployable={def} />
         : <OtherItemsSection item={def} />;
 
     case "perk":

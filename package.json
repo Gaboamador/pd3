@@ -10,7 +10,11 @@
     "preview": "vite preview",
     "deploy": "npm run build && npx netlify deploy --prod --dir=dist",
     "test": "node --experimental-loader ./tests/assetLoader.mjs --test",
-    "audit:loadout": "node --experimental-loader ./tests/assetLoader.mjs scripts/audit-loadout.mjs"
+    "audit:loadout": "node --experimental-loader ./tests/assetLoader.mjs scripts/audit-loadout.mjs",
+    "audit:assets": "node --experimental-loader ./tests/assetLoader.mjs scripts/audit-assets.mjs",
+    "audit:assets:json": "node --experimental-loader ./tests/assetLoader.mjs scripts/audit-assets.mjs --json",
+    "audit:assets:export": "node --experimental-loader ./tests/assetLoader.mjs scripts/audit-assets.mjs --json > assets-pendientes.json",
+    "audit:assets:strict": "node --experimental-loader ./tests/assetLoader.mjs scripts/audit-assets.mjs --strict"
   },
   "dependencies": {
     "firebase": "^12.9.0",

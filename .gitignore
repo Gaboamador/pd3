@@ -33,3 +33,5 @@ dist/
 
 src.zip
 *_pd3.zip
+
+/assets-pendientes.json

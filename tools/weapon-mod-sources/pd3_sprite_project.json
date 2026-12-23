@@ -248,9 +248,68 @@
     236,
     237,
     238,
-    239
+    239,
+    240,
+    241,
+    242,
+    243,
+    244,
+    245,
+    246,
+    247,
+    248,
+    249,
+    250,
+    251,
+    252,
+    253,
+    254,
+    255,
+    256,
+    257,
+    258,
+    259,
+    260,
+    261,
+    262,
+    263,
+    264,
+    265,
+    266,
+    267,
+    268,
+    269,
+    270,
+    271,
+    272,
+    273,
+    274,
+    275,
+    276,
+    277,
+    278,
+    279,
+    280,
+    281,
+    282,
+    283,
+    284,
+    285,
+    286,
+    287,
+    288,
+    289,
+    290,
+    291,
+    292,
+    293,
+    294,
+    295,
+    296,
+    297,
+    298
   ],
-  "lastUsed": 240,
+  "lastUsed": 299,
   "positions": {},
   "items": [
     {
@@ -1692,6 +1751,360 @@
       "key": null,
       "r": 15,
       "c": 16
+    },
+    {
+      "filename": "ARG5_Compact_Mag.webp",
+      "key": null,
+      "r": 16,
+      "c": 1
+    },
+    {
+      "filename": "ARG5_CQC_Barrel.webp",
+      "key": null,
+      "r": 16,
+      "c": 2
+    },
+    {
+      "filename": "ARG5_Extended_Mag.webp",
+      "key": null,
+      "r": 16,
+      "c": 3
+    },
+    {
+      "filename": "ARG5_Quick-Pull_Mag.webp",
+      "key": null,
+      "r": 16,
+      "c": 4
+    },
+    {
+      "filename": "ARG5_Ranged_Barrel.webp",
+      "key": null,
+      "r": 16,
+      "c": 5
+    },
+    {
+      "filename": "AS90_Compact_Mag.webp",
+      "key": null,
+      "r": 16,
+      "c": 6
+    },
+    {
+      "filename": "AS90_Extended_Stock.webp",
+      "key": null,
+      "r": 16,
+      "c": 7
+    },
+    {
+      "filename": "AS90_Friction_Grip.webp",
+      "key": null,
+      "r": 16,
+      "c": 8
+    },
+    {
+      "filename": "AS90_Grained_Grip.webp",
+      "key": null,
+      "r": 16,
+      "c": 9
+    },
+    {
+      "filename": "AS90_Padded_Stock.webp",
+      "key": null,
+      "r": 16,
+      "c": 10
+    },
+    {
+      "filename": "AS90_Quick-Pull_Mag.webp",
+      "key": null,
+      "r": 16,
+      "c": 11
+    },
+    {
+      "filename": "AS90_Ranged_Barrel.webp",
+      "key": null,
+      "r": 16,
+      "c": 12
+    },
+    {
+      "filename": "AS90_Ribbed_Grip.webp",
+      "key": null,
+      "r": 16,
+      "c": 13
+    },
+    {
+      "filename": "AS90_Sling.webp",
+      "key": null,
+      "r": 16,
+      "c": 14
+    },
+    {
+      "filename": "AS90_Ultralight_Barrel.webp",
+      "key": null,
+      "r": 16,
+      "c": 15
+    },
+    {
+      "filename": "CS3_Compact_Mag.webp",
+      "key": null,
+      "r": 16,
+      "c": 16
+    },
+    {
+      "filename": "CS3_CQC_Barrel.webp",
+      "key": null,
+      "r": 17,
+      "c": 1
+    },
+    {
+      "filename": "CS3_Extended_Mag.webp",
+      "key": null,
+      "r": 17,
+      "c": 2
+    },
+    {
+      "filename": "CS3_Fortified_Stock.webp",
+      "key": null,
+      "r": 17,
+      "c": 3
+    },
+    {
+      "filename": "CS3_Quick-Pull_Mag.webp",
+      "key": null,
+      "r": 17,
+      "c": 4
+    },
+    {
+      "filename": "CS3_Ranged_Barrel.webp",
+      "key": null,
+      "r": 17,
+      "c": 5
+    },
+    {
+      "filename": "FIKPC9_Compact_Mag.webp",
+      "key": null,
+      "r": 17,
+      "c": 6
+    },
+    {
+      "filename": "FIKPC9_Extended_Mag.webp",
+      "key": null,
+      "r": 17,
+      "c": 7
+    },
+    {
+      "filename": "FIKPC9_Quick-Pull_Mag.webp",
+      "key": null,
+      "r": 17,
+      "c": 8
+    },
+    {
+      "filename": "FSA12G_Compact_Mag.webp",
+      "key": null,
+      "r": 17,
+      "c": 9
+    },
+    {
+      "filename": "FSA12G_CQC_Barrel.webp",
+      "key": null,
+      "r": 17,
+      "c": 10
+    },
+    {
+      "filename": "FSA12G_Extended_Mag.webp",
+      "key": null,
+      "r": 17,
+      "c": 11
+    },
+    {
+      "filename": "FSA12G_Quick-Pull_Mag.webp",
+      "key": null,
+      "r": 17,
+      "c": 12
+    },
+    {
+      "filename": "FSA12G_Ranged_Barrel.webp",
+      "key": null,
+      "r": 17,
+      "c": 13
+    },
+    {
+      "filename": "GLRR_Compact_Mag.webp",
+      "key": null,
+      "r": 17,
+      "c": 14
+    },
+    {
+      "filename": "GLRR_CQC_Barrel.webp",
+      "key": null,
+      "r": 17,
+      "c": 15
+    },
+    {
+      "filename": "GLRR_Extended_Mag.webp",
+      "key": null,
+      "r": 17,
+      "c": 16
+    },
+    {
+      "filename": "GLRR_Ranged_Barrel.webp",
+      "key": null,
+      "r": 18,
+      "c": 1
+    },
+    {
+      "filename": "GLRR_Slim_Stock.webp",
+      "key": null,
+      "r": 18,
+      "c": 2
+    },
+    {
+      "filename": "GLRR_Slitted_Handguard.webp",
+      "key": null,
+      "r": 18,
+      "c": 3
+    },
+    {
+      "filename": "GLRR_Vented_Handguard.webp",
+      "key": null,
+      "r": 18,
+      "c": 4
+    },
+    {
+      "filename": "GV50AE_Extended_Mag.webp",
+      "key": null,
+      "r": 18,
+      "c": 5
+    },
+    {
+      "filename": "JSE5_Extended_Mag.webp",
+      "key": null,
+      "r": 18,
+      "c": 6
+    },
+    {
+      "filename": "JSE5_Quick-Pull_Mag.webp",
+      "key": null,
+      "r": 18,
+      "c": 7
+    },
+    {
+      "filename": "KU59_Compact_Mag.webp",
+      "key": null,
+      "r": 18,
+      "c": 8
+    },
+    {
+      "filename": "KU59_Extended_Mag.webp",
+      "key": null,
+      "r": 18,
+      "c": 9
+    },
+    {
+      "filename": "KU59_Quick-Pull_Mag.webp",
+      "key": null,
+      "r": 18,
+      "c": 10
+    },
+    {
+      "filename": "PMPAR_Compact_Mag.webp",
+      "key": null,
+      "r": 18,
+      "c": 11
+    },
+    {
+      "filename": "PMPAR_CQC_Barrel.webp",
+      "key": null,
+      "r": 18,
+      "c": 12
+    },
+    {
+      "filename": "PMPAR_Extended_Mag.webp",
+      "key": null,
+      "r": 18,
+      "c": 13
+    },
+    {
+      "filename": "PMPAR_Quick-Pull_Mag.webp",
+      "key": null,
+      "r": 18,
+      "c": 14
+    },
+    {
+      "filename": "PMPAR_Ranged_Barrel.webp",
+      "key": null,
+      "r": 18,
+      "c": 15
+    },
+    {
+      "filename": "S403_Grained_Grip.webp",
+      "key": null,
+      "r": 18,
+      "c": 16
+    },
+    {
+      "filename": "VF7S_Compact_Mag.webp",
+      "key": null,
+      "r": 19,
+      "c": 1
+    },
+    {
+      "filename": "VF7S_CQC_Barrel.webp",
+      "key": null,
+      "r": 19,
+      "c": 2
+    },
+    {
+      "filename": "VF7S_Extended_Mag.webp",
+      "key": null,
+      "r": 19,
+      "c": 3
+    },
+    {
+      "filename": "VF7S_Quick-Pull_Mag.webp",
+      "key": null,
+      "r": 19,
+      "c": 4
+    },
+    {
+      "filename": "VF7S_Ranged_Barrel.webp",
+      "key": null,
+      "r": 19,
+      "c": 5
+    },
+    {
+      "filename": "WAR45_Compact_Mag.webp",
+      "key": null,
+      "r": 19,
+      "c": 6
+    },
+    {
+      "filename": "WAR45_Extended_Mag.webp",
+      "key": null,
+      "r": 19,
+      "c": 7
+    },
+    {
+      "filename": "WAR45_Quick-Pull_Mag.webp",
+      "key": null,
+      "r": 19,
+      "c": 8
+    },
+    {
+      "filename": "ZC_Compact_Mag.webp",
+      "key": null,
+      "r": 19,
+      "c": 9
+    },
+    {
+      "filename": "ZC_Extended_Mag.webp",
+      "key": null,
+      "r": 19,
+      "c": 10
+    },
+    {
+      "filename": "ZC_Quick-Pull_Mag.webp",
+      "key": null,
+      "r": 19,
+      "c": 11
     }
   ]
 }

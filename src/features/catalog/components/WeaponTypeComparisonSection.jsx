@@ -5,17 +5,7 @@ import perksData from "../../../data/perksData.js";
 import styles from "./WeaponTypeComparisonSection.module.scss";
 import PerkDescriptionText from "../../../components/PerkDescriptionText.jsx";
 
-const STAT_COLUMNS = [
-  { key: "damage", label: "Dmg" },
-  { key: "ap", label: "AP" },
-  { key: "recoil", label: "Reco" },
-  { key: "stability", label: "Stab" },
-  { key: "accuracy", label: "Acc" },
-  { key: "handling", label: "Hand" },
-  { key: "rof", label: "ROF" },
-  { key: "magazine", label: "Mag" },
-  { key: "ammo", label: "Ammo" },
-];
+import { comparisonStatColumns, formatWeaponStat, sortableWeaponStat } from "./utils/weaponStats.js";
 
 const VARIANT_FILTERS = [
   { key: "all", labelKey: "catalog.weapon-filter.all", fallback: "All" },
@@ -25,67 +15,6 @@ const VARIANT_FILTERS = [
 
 function isIconicWeapon(weapon) {
   return weapon?.preset === 1;
-}
-
-function formatStatValue(value) {
-  if (value == null) return "—";
-
-  if (typeof value === "number") {
-    return Number.isFinite(value) ? String(value) : "—";
-  }
-
-  if (typeof value === "string") {
-    return value;
-  }
-
-  return String(value);
-}
-
-function formatDamage(stats) {
-  if (!stats || stats.damage == null) return "—";
-
-  const damage = formatStatValue(stats.damage);
-
-  if (stats.pellets != null) {
-    return `${formatStatValue(stats.pellets)} x ${damage}`;
-  }
-
-  return damage;
-}
-
-function getSortableNumeric(value) {
-  if (typeof value === "number") {
-    return Number.isFinite(value) ? value : 0;
-  }
-
-  const parsed = Number(value);
-  return Number.isFinite(parsed) ? parsed : 0;
-}
-
-function getSortableStat(weapon, key) {
-  const stats = weapon?.stats;
-
-  if (!stats || typeof stats !== "object") return 0;
-
-  if (key === "damage") {
-    const damage = getSortableNumeric(stats.damage);
-
-    if (stats.pellets != null) {
-      return damage * getSortableNumeric(stats.pellets);
-    }
-
-    return damage;
-  }
-
-  return getSortableNumeric(stats[key]);
-}
-
-function formatStat(weapon, key) {
-  if (key === "damage") {
-    return formatDamage(weapon?.stats);
-  }
-
-  return formatStatValue(weapon?.stats?.[key]);
 }
 
 function getWeaponPerk(weapon) {
@@ -107,6 +36,7 @@ function getWeaponPerk(weapon) {
 
 export default function WeaponTypeComparisonSection({ weapons }) {
   const { t } = useTranslation();
+  const statColumns = useMemo(() => comparisonStatColumns(weapons), [weapons]);
   const [variantFilter, setVariantFilter] = useState("all");
   const [sortConfig, setSortConfig] = useState({
     key: "name",
@@ -115,7 +45,10 @@ export default function WeaponTypeComparisonSection({ weapons }) {
 
   useEffect(() => {
     setVariantFilter("all");
-  }, [weapons]);
+    setSortConfig(previous => previous.key === "name" || statColumns.some(column => column.key === previous.key)
+      ? previous
+      : { key: "name", direction: "asc" });
+  }, [weapons, statColumns]);
 
   const filteredWeapons = useMemo(() => {
     if (variantFilter === "standard") {
@@ -147,10 +80,12 @@ export default function WeaponTypeComparisonSection({ weapons }) {
         aVal = a.name ?? a.key ?? "";
         bVal = b.name ?? b.key ?? "";
       } else {
-        aVal = getSortableStat(a, sortConfig.key);
-        bVal = getSortableStat(b, sortConfig.key);
+        aVal = sortableWeaponStat(a, sortConfig.key);
+        bVal = sortableWeaponStat(b, sortConfig.key);
       }
 
+      // Unknown values are not zero, and stay below confirmed values in both directions.
+      if (aVal == null || bVal == null) return Number(aVal == null) - Number(bVal == null);
       if (typeof aVal === "string") {
         return sortConfig.direction === "asc"
           ? aVal.localeCompare(bVal)
@@ -207,7 +142,7 @@ export default function WeaponTypeComparisonSection({ weapons }) {
         <table className={styles.table}>
           <colgroup>
           <col className={styles.weaponCol} />
-          {STAT_COLUMNS.map(({ key }) => (
+          {statColumns.map(({ key }) => (
             <col key={key} className={styles.statCol} />
           ))}
           </colgroup>
@@ -228,16 +163,17 @@ export default function WeaponTypeComparisonSection({ weapons }) {
               </div>
             </th>
 
-            {STAT_COLUMNS.map(({ key, label }) => (
+            {statColumns.map(({ key, short, tooltip, fallback }) => (
               <th
                 key={key}
+                title={tooltip ?? fallback}
                 onClick={() => toggleSort(key)}
                 className={`${styles.statColumn} ${
                   sortConfig.key === key ? styles.active : ""
                 }`}
               >
                 <div className={styles.headerContent}>
-                  <span>{label}</span>
+                  <span>{short}</span>
                   <span className={styles.sortIcon}>
                     {sortIndicator(key)}
                   </span>
@@ -264,9 +200,9 @@ export default function WeaponTypeComparisonSection({ weapons }) {
                   }`}
                 >
                   <td className={styles.weaponColumn}>{weapon.name ?? weapon.key}</td>
-                  {STAT_COLUMNS.map(({ key }) => (
+                  {statColumns.map(({ key }) => (
                     <td key={key} className={styles.statColumn}>
-                      {formatStat(weapon, key)}
+                      {formatWeaponStat(weapon, key) ?? "—"}
                     </td>
                   ))}
                 </tr>
@@ -276,7 +212,7 @@ export default function WeaponTypeComparisonSection({ weapons }) {
                     <td className={styles.perkNameCell}>{perk.name}</td>
                     <td
                       className={styles.perkDescriptionCell}
-                      colSpan={STAT_COLUMNS.length}
+                      colSpan={statColumns.length}
                     >
                       <PerkDescriptionText description={perk.description} />
                     </td>

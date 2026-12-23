@@ -610,9 +610,18 @@
       "r": 2,
       "c": 14
     },
-    "Commando_Mag_Extended": null,
-    "Commando_Mag_Compact": null,
-    "Commando_Mag_Quick": null,
+    "Commando_Mag_Extended": {
+      "r": 19,
+      "c": 10
+    },
+    "Commando_Mag_Compact": {
+      "r": 19,
+      "c": 9
+    },
+    "Commando_Mag_Quick": {
+      "r": 19,
+      "c": 11
+    },
     "Stock_PaddedTube": {
       "r": 8,
       "c": 5
@@ -923,11 +932,26 @@
     }
   },
   "Fsa12": {
-    "FSA12_Barrel_CQC": null,
-    "FSA12_Barrel_Ranged": null,
-    "FSA12_Mag_Extended": null,
-    "FSA12_Mag_Compact": null,
-    "FSA12_Mag_Quick": null,
+    "FSA12_Barrel_CQC": {
+      "r": 17,
+      "c": 10
+    },
+    "FSA12_Barrel_Ranged": {
+      "r": 17,
+      "c": 13
+    },
+    "FSA12_Mag_Extended": {
+      "r": 17,
+      "c": 11
+    },
+    "FSA12_Mag_Compact": {
+      "r": 17,
+      "c": 9
+    },
+    "FSA12_Mag_Quick": {
+      "r": 17,
+      "c": 12
+    },
     "Stock_PaddedTube": {
       "r": 8,
       "c": 5
@@ -1078,7 +1102,10 @@
       "r": 4,
       "c": 6
     },
-    "GarstiniViper_Mag_GarstiniViper_Mag_extended": null,
+    "GarstiniViper_Mag_GarstiniViper_Mag_extended": {
+      "r": 18,
+      "c": 5
+    },
     "Sight_Slate": {
       "r": 13,
       "c": 5
@@ -1445,9 +1472,18 @@
       "r": 15,
       "c": 11
     },
-    "KU59_Mag_Quick": null,
-    "KU59_Mag_Extended": null,
-    "KU59_Mag_Compact": null,
+    "KU59_Mag_Quick": {
+      "r": 18,
+      "c": 10
+    },
+    "KU59_Mag_Extended": {
+      "r": 18,
+      "c": 9
+    },
+    "KU59_Mag_Compact": {
+      "r": 18,
+      "c": 8
+    },
     "Stock_PaddedTube": {
       "r": 8,
       "c": 5
@@ -2020,9 +2056,18 @@
       "r": 2,
       "c": 14
     },
-    "PC9_Mag_Extended": null,
-    "PC9_Mag_Compact": null,
-    "PC9_Mag_Quick": null,
+    "PC9_Mag_Extended": {
+      "r": 17,
+      "c": 7
+    },
+    "PC9_Mag_Compact": {
+      "r": 17,
+      "c": 6
+    },
+    "PC9_Mag_Quick": {
+      "r": 17,
+      "c": 8
+    },
     "Stock_PaddedTube": {
       "r": 8,
       "c": 5
@@ -2697,8 +2742,14 @@
       "r": 8,
       "c": 10
     },
-    "RG5_Barrel_CQC": null,
-    "RG5_Barrel_Ranged": null,
+    "RG5_Barrel_CQC": {
+      "r": 16,
+      "c": 2
+    },
+    "RG5_Barrel_Ranged": {
+      "r": 16,
+      "c": 5
+    },
     "RG5_Grip_Contoured": {
       "r": 2,
       "c": 12
@@ -2711,9 +2762,18 @@
       "r": 2,
       "c": 16
     },
-    "RG5_Mag_Quick": null,
-    "RG5_Mag_Extended": null,
-    "RG5_Mag_Compact": null,
+    "RG5_Mag_Quick": {
+      "r": 16,
+      "c": 4
+    },
+    "RG5_Mag_Extended": {
+      "r": 16,
+      "c": 3
+    },
+    "RG5_Mag_Compact": {
+      "r": 16,
+      "c": 1
+    },
     "RG5_Stock_Light": {
       "r": 6,
       "c": 8
@@ -2910,7 +2970,10 @@
       "r": 11,
       "c": 6
     },
-    "S403_Grip_Grained": null
+    "S403_Grip_Grained": {
+      "r": 18,
+      "c": 16
+    }
   },
   "SE5": {
     "SE5_Grip_Ergonomic": {
@@ -2925,8 +2988,14 @@
       "r": 5,
       "c": 8
     },
-    "SE5_Mag_Extended": null,
-    "SE5_Mag_quickpull": null,
+    "SE5_Mag_Extended": {
+      "r": 18,
+      "c": 6
+    },
+    "SE5_Mag_quickpull": {
+      "r": 18,
+      "c": 7
+    },
     "BarrelExt_SnubSilencer": {
       "r": 13,
       "c": 9
@@ -3527,8 +3596,14 @@
       "r": 8,
       "c": 10
     },
-    "VF7S_Barrel_CQC": null,
-    "VF7S_Barrel_Ranged": null,
+    "VF7S_Barrel_CQC": {
+      "r": 19,
+      "c": 2
+    },
+    "VF7S_Barrel_Ranged": {
+      "r": 19,
+      "c": 5
+    },
     "Grip_Biofit": {
       "r": 1,
       "c": 14
@@ -3541,9 +3616,18 @@
       "r": 8,
       "c": 9
     },
-    "VF7S_Mag_Quick": null,
-    "VF7S_Mag_Extended": null,
-    "VF7S_Mag_Compact": null,
+    "VF7S_Mag_Quick": {
+      "r": 19,
+      "c": 4
+    },
+    "VF7S_Mag_Extended": {
+      "r": 19,
+      "c": 3
+    },
+    "VF7S_Mag_Compact": {
+      "r": 19,
+      "c": 1
+    },
     "Stock_PaddedTube": {
       "r": 8,
       "c": 5
@@ -3638,9 +3722,18 @@
       "r": 2,
       "c": 14
     },
-    "WAR45_Mag_Extended": null,
-    "WAR45_Mag_Quick": null,
-    "WAR45_Mag_Compact": null,
+    "WAR45_Mag_Extended": {
+      "r": 19,
+      "c": 7
+    },
+    "WAR45_Mag_Quick": {
+      "r": 19,
+      "c": 8
+    },
+    "WAR45_Mag_Compact": {
+      "r": 19,
+      "c": 6
+    },
     "Stock_PaddedTube": {
       "r": 8,
       "c": 5
@@ -3975,8 +4068,14 @@
       "r": 8,
       "c": 10
     },
-    "CHS3_Barrel_CQC": null,
-    "CHS3_Barrel_Ranged": null,
+    "CHS3_Barrel_CQC": {
+      "r": 17,
+      "c": 1
+    },
+    "CHS3_Barrel_Ranged": {
+      "r": 17,
+      "c": 5
+    },
     "Grip_Biofit": {
       "r": 1,
       "c": 14
@@ -3989,14 +4088,26 @@
       "r": 8,
       "c": 9
     },
-    "CHS3_Mag_Quick": null,
-    "CHS3_Mag_Compact": null,
-    "CHS3_Mag_Extended": null,
+    "CHS3_Mag_Quick": {
+      "r": 17,
+      "c": 4
+    },
+    "CHS3_Mag_Compact": {
+      "r": 16,
+      "c": 16
+    },
+    "CHS3_Mag_Extended": {
+      "r": 17,
+      "c": 2
+    },
     "CHS3_Stock_Refined": {
       "r": 2,
       "c": 15
     },
-    "CHS3_Stock_Fortified": null,
+    "CHS3_Stock_Fortified": {
+      "r": 17,
+      "c": 3
+    },
     "VerticalGrip_QuickHold": {
       "r": 8,
       "c": 13
@@ -4337,11 +4448,26 @@
       "r": 8,
       "c": 11
     },
-    "Osiris_Barrel_Short": null,
-    "Osiris_Barrel_Long": null,
-    "Osiris_Mag_Short": null,
-    "Osiris_Mag_Extended": null,
-    "Osiris_Stock_Slim": null,
+    "Osiris_Barrel_Short": {
+      "r": 17,
+      "c": 15
+    },
+    "Osiris_Barrel_Long": {
+      "r": 18,
+      "c": 1
+    },
+    "Osiris_Mag_Short": {
+      "r": 17,
+      "c": 14
+    },
+    "Osiris_Mag_Extended": {
+      "r": 17,
+      "c": 16
+    },
+    "Osiris_Stock_Slim": {
+      "r": 18,
+      "c": 2
+    },
     "Stock_PaddedTube": {
       "r": 8,
       "c": 5
@@ -4394,8 +4520,14 @@
       "r": 8,
       "c": 10
     },
-    "Osiris_ForeGrip_Vented": null,
-    "Osiris_ForeGrip_Slitted": null,
+    "Osiris_ForeGrip_Vented": {
+      "r": 18,
+      "c": 4
+    },
+    "Osiris_ForeGrip_Slitted": {
+      "r": 18,
+      "c": 3
+    },
     "VerticalGrip_QuickHold": {
       "r": 8,
       "c": 13
@@ -4450,8 +4582,14 @@
       "r": 15,
       "c": 16
     },
-    "Pilum_Barrel_Short": null,
-    "Pilum_Barrel_Long": null,
+    "Pilum_Barrel_Short": {
+      "r": 18,
+      "c": 12
+    },
+    "Pilum_Barrel_Long": {
+      "r": 18,
+      "c": 15
+    },
     "BarrelExt_BeveledSilencer": {
       "r": 1,
       "c": 13
@@ -4488,9 +4626,18 @@
       "r": 8,
       "c": 9
     },
-    "Pilum_Mag_Short": null,
-    "Pilum_Mag_Extended": null,
-    "Pilum_Mag_Quick": null,
+    "Pilum_Mag_Short": {
+      "r": 18,
+      "c": 11
+    },
+    "Pilum_Mag_Extended": {
+      "r": 18,
+      "c": 13
+    },
+    "Pilum_Mag_Quick": {
+      "r": 18,
+      "c": 14
+    },
     "Stock_PaddedTube": {
       "r": 8,
       "c": 5
@@ -4589,8 +4736,14 @@
     }
   },
   "Atlantis": {
-    "Atlantis_Barrel_Short": null,
-    "Atlantis_Barrel_Long": null,
+    "Atlantis_Barrel_Short": {
+      "r": 16,
+      "c": 15
+    },
+    "Atlantis_Barrel_Long": {
+      "r": 16,
+      "c": 12
+    },
     "BarrelExt_SnubSilencer": {
       "r": 13,
       "c": 9
@@ -4623,8 +4776,14 @@
       "r": 2,
       "c": 14
     },
-    "Atlantis_Mag_Quick": null,
-    "Atlantis_Mag_Compact": null,
+    "Atlantis_Mag_Quick": {
+      "r": 16,
+      "c": 11
+    },
+    "Atlantis_Mag_Compact": {
+      "r": 16,
+      "c": 6
+    },
     "Sight_Slate": {
       "r": 13,
       "c": 5
@@ -4673,16 +4832,40 @@
       "r": 13,
       "c": 6
     },
-    "Atlantis_Grip_Friction": null,
-    "Atlantis_Grip_Grained": null,
-    "Atlantis_Grip_Ribbed": null,
-    "Atlantis_Stock_Sling": null,
-    "Atlantis_Stock_Padded": null,
-    "Atlantis_Stock_Extended": null
+    "Atlantis_Grip_Friction": {
+      "r": 16,
+      "c": 8
+    },
+    "Atlantis_Grip_Grained": {
+      "r": 16,
+      "c": 9
+    },
+    "Atlantis_Grip_Ribbed": {
+      "r": 16,
+      "c": 13
+    },
+    "Atlantis_Stock_Sling": {
+      "r": 16,
+      "c": 14
+    },
+    "Atlantis_Stock_Padded": {
+      "r": 16,
+      "c": 10
+    },
+    "Atlantis_Stock_Extended": {
+      "r": 16,
+      "c": 7
+    }
   },
   "Dual_Atlantis": {
-    "Atlantis_Barrel_Short": null,
-    "Atlantis_Barrel_Long": null,
+    "Atlantis_Barrel_Short": {
+      "r": 16,
+      "c": 15
+    },
+    "Atlantis_Barrel_Long": {
+      "r": 16,
+      "c": 12
+    },
     "BarrelExt_SnubSilencer": {
       "r": 13,
       "c": 9
@@ -4717,11 +4900,29 @@
     },
     "Dual_Atlantis_Mag_Quick": null,
     "Dual_Atlantis_Mag_Compact": null,
-    "Atlantis_Grip_Friction": null,
-    "Atlantis_Grip_Grained": null,
-    "Atlantis_Grip_Ribbed": null,
-    "Atlantis_Stock_Sling": null,
-    "Atlantis_Stock_Padded": null,
-    "Atlantis_Stock_Extended": null
+    "Atlantis_Grip_Friction": {
+      "r": 16,
+      "c": 8
+    },
+    "Atlantis_Grip_Grained": {
+      "r": 16,
+      "c": 9
+    },
+    "Atlantis_Grip_Ribbed": {
+      "r": 16,
+      "c": 13
+    },
+    "Atlantis_Stock_Sling": {
+      "r": 16,
+      "c": 14
+    },
+    "Atlantis_Stock_Padded": {
+      "r": 16,
+      "c": 10
+    },
+    "Atlantis_Stock_Extended": {
+      "r": 16,
+      "c": 7
+    }
   }
 }

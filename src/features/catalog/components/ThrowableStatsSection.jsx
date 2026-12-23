@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
 import StatsGrid from "./common/StatsGrid";
-import { prettifyKey } from "./utils/prettifyKey";
+import { equipmentStatLabel, formatEquipmentStat } from "./utils/equipmentStats.js";
+import { resolveDescription } from "../../../utils/resolveDescription.js";
 
 const STAT_ORDER = [
   "damage",
@@ -12,6 +13,12 @@ const STAT_ORDER = [
   "activationTime",
   "detonationTime",
   "secondaryDetonationTime",
+  "duration",
+  "scanInterval",
+  "scanRadius",
+  "markDuration",
+  "damageVsMarked",
+  "carryLimit",
 ];
 
 const STAT_LABELS = {
@@ -25,19 +32,6 @@ const STAT_LABELS = {
   detonationTime: "Detonation Time",
   secondaryDetonationTime: "Secondary Explosion Time",
 };
-
-function formatThrowableStat(key, value) {
-  // Un null explícito significa «no aplica». Una propiedad ausente no se muestra.
-  if (value === null) return "N/A";
-
-  if (key === "explosionRadius") return `${value}m`;
-  if (key === "activationTime" || key === "detonationTime" || key === "secondaryDetonationTime") {
-    return `${value}s`;
-  }
-
-  // «ap» es un valor absoluto de Armor Penetration, NO un porcentaje.
-  return value;
-}
 
 export default function ThrowableStatsSection({ throwable }) {
   const { t } = useTranslation();
@@ -56,13 +50,13 @@ export default function ThrowableStatsSection({ throwable }) {
       return aOrder - bOrder;
     })
     .map(([key, value]) => [
-      { value: STAT_LABELS[key] ?? prettifyKey(key) },
-      { value: formatThrowableStat(key, value) },
+      { value: STAT_LABELS[key] ?? equipmentStatLabel(key) },
+      { value: formatEquipmentStat(key, value) },
     ]);
 
   return (
     <StatsGrid
-      description={throwable.description}
+      description={resolveDescription(throwable.description, throwable.desc_values)}
       columns={[t("catalog.header-stat"), t("catalog.header-value")]}
       rows={rows}
     />

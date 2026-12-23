@@ -605,7 +605,7 @@
     "values": {
       "AdditionalHeadshotMultiplier": {
         "value": 0.75,
-        "type": "rate"
+        "type": "flat"
       }
     },
     "scope": "weapon",
@@ -1396,7 +1396,12 @@
     "name": "Tap Fire",
     "sourceKey": "Perk_Nomad",
     "sprite_pos": null,
-    "values": {},
+    "values": {
+      "AdditionalHeadshotMultiplier": {
+        "value": 0.5,
+        "type": "rate"
+      }
+    },
     "scope": "weapon",
     "optionType": "perk",
     "weaponTypes": [
@@ -1408,7 +1413,20 @@
     "name": "Alpha Wolf",
     "sourceKey": "Perk_Wolves",
     "sprite_pos": null,
-    "values": {},
+    "values": {
+      "ConversionChance": {
+        "value": 0.15,
+        "type": "rate"
+      },
+      "WithinRange": {
+        "value": 6.5,
+        "type": "flat"
+      },
+      "MaxConvertedEnemies": {
+        "value": 2,
+        "type": "flat"
+      }
+    },
     "scope": "weapon",
     "optionType": "perk",
     "weaponTypes": [

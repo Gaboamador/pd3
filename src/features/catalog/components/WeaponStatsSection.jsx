@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
 import StatsGrid from "./common/StatsGrid";
+import { WEAPON_STATS, formatWeaponStat } from "./utils/weaponStats.js";
 import { prettifyKey } from "./utils/prettifyKey";
 import styles from "./WeaponStatsSection.module.scss";
 import PerkDescriptionText from "../../../components/PerkDescriptionText.jsx";
@@ -22,64 +23,13 @@ const MOD_SLOT_ORDER = [
   "Sight",
 ];
 
-const STAT_DEFINITIONS = [
-  { key: "damage", labelKey: "catalog.weapon.damage", fallback: "Damage" },
-  { key: "ap", labelKey: "catalog.weapon.ap", fallback: "Armor Penetration" },
-  { key: "recoil", labelKey: "catalog.weapon.recoil", fallback: "Recoil" },
-  { key: "stability", labelKey: "catalog.weapon.stability", fallback: "Stability" },
-  { key: "accuracy", labelKey: "catalog.weapon.accuracy", fallback: "Accuracy" },
-  { key: "handling", labelKey: "catalog.weapon.handling", fallback: "Handling" },
-  { key: "rof", labelKey: "catalog.weapon.rof", fallback: "Rate of Fire" },
-  { key: "magazine", labelKey: "catalog.weapon.magazine", fallback: "Magazine" },
-  { key: "ammo", labelKey: "catalog.weapon.ammo", fallback: "Ammo" },
-];
-
-function formatStatValue(value) {
-  if (value == null) return null;
-
-  if (typeof value === "number") {
-    return Number.isFinite(value) ? String(value) : null;
-  }
-
-  if (typeof value === "string") {
-    return value;
-  }
-
-  return String(value);
-}
-
-function formatDamage(stats) {
-  if (!stats || stats.damage == null) return null;
-
-  const damage = formatStatValue(stats.damage);
-  if (damage == null) return null;
-
-  if (stats.pellets != null) {
-    const pellets = formatStatValue(stats.pellets);
-    if (pellets != null) {
-      return `${pellets} x ${damage}`;
-    }
-  }
-
-  return damage;
-}
-
-function buildStatsRows(stats, t) {
-  if (!stats || typeof stats !== "object") return [];
-
-  return STAT_DEFINITIONS
-    .map(({ key, labelKey, fallback }) => {
-      const value =
-        key === "damage"
-          ? formatDamage(stats)
-          : formatStatValue(stats[key]);
-
-      return [
-        t(labelKey, { defaultValue: fallback }),
-        value,
-      ];
-    })
-    .filter(([_, value]) => value != null)
+function buildStatsRows(weapon, t) {
+  return WEAPON_STATS
+    .map(({ key, labelKey, fallback }) => [
+      labelKey ? t(labelKey, { defaultValue: fallback }) : fallback,
+      formatWeaponStat(weapon, key),
+    ])
+    .filter(([, value]) => value != null)
     .map(([label, value]) => [{ value: label }, { value }]);
 }
 
@@ -112,7 +62,7 @@ export default function WeaponStatsSection({ weapon }) {
   const { t } = useTranslation();
   if (!weapon) return null;
 
-  const rows = buildStatsRows(weapon.stats, t);
+  const rows = buildStatsRows(weapon, t);
   const modsInfo = buildModsInfo(weapon);
   const sourceWeaponKey = getWeaponAttachmentMapKey(weapon);
 

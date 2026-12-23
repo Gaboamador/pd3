@@ -1327,7 +1327,10 @@
         "c": 4
       },
       "dlc_id": null,
-      "stats": {},
+      "stats": {
+        "ammoInGame": 300,
+        "adsTime": 0.3
+      },
       "dlc": null
     },
     "45": {
@@ -1348,7 +1351,16 @@
         "ap": 2,
         "rof": 950,
         "magazine": 100,
-        "ammo": 300
+        "ammo": 300,
+        "ammoInGame": 400,
+        "ammoPickup": {
+          "min": 8,
+          "max": 15
+        },
+        "adsTime": 0.3,
+        "reloadTime": 3.69,
+        "reloadEmptyTime": 3.99,
+        "fireMode": "Auto"
       },
       "dlc": null,
       "baseWeaponKey": "Atlantis",
@@ -1358,7 +1370,8 @@
         "Mag": "Dual_Atlantis_Mag_Quick",
         "Grip": "Atlantis_Grip_Grained",
         "Stock": "Atlantis_Stock_Padded"
-      }
+      },
+      "trait": "Wild"
     },
     "46": {
       "id": 46,
@@ -1403,7 +1416,23 @@
         "c": 4
       },
       "dlc_id": null,
-      "stats": {},
+      "stats": {
+        "damage": 90,
+        "ap": 2.8,
+        "rof": 720,
+        "magazine": 30,
+        "ammo": 300,
+        "ammoInGame": 300,
+        "ammoPickup": {
+          "min": 6,
+          "max": 8
+        },
+        "adsTime": 0.41,
+        "reloadTime": 1.99,
+        "reloadEmptyTime": 2.27,
+        "fireMode": "Auto",
+        "adsZoom": 1.2
+      },
       "dlc": null,
       "baseWeaponKey": "CAR4",
       "fixedMods": {
@@ -1413,7 +1442,8 @@
         "Sight": "Sight_SquareClaim",
         "Stock": "Stock_HQ",
         "VerticalGrip": "VerticalGrip_AngledGhost"
-      }
+      },
+      "trait": "Versatile"
     }
   },
   "secondary": {
@@ -2117,15 +2147,21 @@
       },
       "dlc_id": null,
       "stats": {
-        "damage": 66,
+        "damage": 80,
         "ap": 1.6,
-        "recoil": 0,
-        "stability": 0,
-        "accuracy": 0,
-        "handling": 0,
         "rof": 375,
         "magazine": 17,
-        "ammo": 170
+        "ammo": 170,
+        "ammoInGame": 170,
+        "ammoPickup": {
+          "min": 4,
+          "max": 6
+        },
+        "adsTime": 0.4,
+        "reloadTime": 1.13,
+        "reloadEmptyTime": 1.56,
+        "fireMode": "SemiAuto",
+        "adsZoom": 1.1
       },
       "dlc": null,
       "baseWeaponKey": "S403",
@@ -2134,7 +2170,8 @@
         "BarrelExtension": "BarrelExt_PartedComp",
         "Sight": "Sight_Slate",
         "Grip": "S403_Grip_Friction"
-      }
+      },
+      "trait": "Versatile"
     },
     "25": {
       "id": 25,
@@ -2149,14 +2186,30 @@
         "c": 1
       },
       "dlc_id": null,
-      "stats": {},
+      "stats": {
+        "damage": 319,
+        "ap": 6,
+        "rof": 100,
+        "magazine": 5,
+        "ammo": 50,
+        "ammoInGame": 50,
+        "ammoPickup": {
+          "min": 1,
+          "max": 2
+        },
+        "adsTime": 0.5,
+        "reloadTime": 3.09,
+        "reloadEmptyTime": 3.09,
+        "fireMode": "SemiAuto"
+      },
       "dlc": null,
       "baseWeaponKey": "Bullkick500",
       "fixedMods": {
         "Barrel": "Bullkick500_Barrel_Ranged",
         "Mag": "Bullkick500_Mag_Unfluted",
         "Grip": "Bullkick500_Grip_Tac"
-      }
+      },
+      "trait": "Lethal"
     }
   },
   "overkill": {
@@ -2439,8 +2492,15 @@
         "r": 3,
         "c": 2
       },
-      "stats": null,
-      "description": "",
+      "stats": {
+        "duration": 15,
+        "scanInterval": 3,
+        "scanRadius": 6,
+        "markDuration": 6,
+        "damageVsMarked": 0.2,
+        "carryLimit": 5
+      },
+      "description": "Keeping track of enemies can be instrumental. This drone helps you do just that. Send it on its way, and have it mark up potential threats for you and your team. Positioning can be more important than you think.\n\nSnitch will follow you after entering its range.",
       "desc_values": null
     }
   },
@@ -2502,8 +2562,17 @@
         "r": 2,
         "c": 3
       },
-      "description": "",
-      "desc_values": null
+      "description": "Battle fatigue can get to the best of us. The Snowy drone is here to prevent just that. Deploy it when you need that extra pick-me-up; take a deep breath, and you'll be right as rain. The payload? Eh... vitamins... mixed with some pre-workout... probably from Bolivia...",
+      "desc_values": null,
+      "stats": {
+        "duration": 40,
+        "effectRadius": 5,
+        "interactionSpeed": 0.5,
+        "weaponHandlingSpeed": 0.2,
+        "damageResistance": 0.1,
+        "charges": 6,
+        "carryLimit": 2
+      }
     }
   },
   "tool": {
@@ -2576,8 +2645,11 @@
         "r": 2,
         "c": 3
       },
-      "description": "",
-      "desc_values": null
+      "description": "Don't knock the non-lethal. It doesn't kill, but it can bundle civvies into a neat little package quite quickly, and do the same for some enemies. Fire it off, and watch your target get caught up like a fly in a tactical spider's web.",
+      "desc_values": null,
+      "stats": {
+        "carryLimit": 5
+      }
     }
   },
   "armor": {

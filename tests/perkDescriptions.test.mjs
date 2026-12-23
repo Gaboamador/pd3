@@ -34,7 +34,7 @@ test('source parameters use confirmed values or explicitly mark missing values',
     }
     if (description.includes('[value unavailable]')) unresolved.push(perk.key);
   }
-  assert.deepEqual(unresolved.sort(), ['perk_source_nomad','perk_source_wolves','perk_spray_and_pray','perk_vampire','perk_viper_strike']);
+  assert.deepEqual(unresolved.sort(), ['perk_spray_and_pray','perk_vampire','perk_viper_strike']);
   assert.match(perksData.perk_double_cross.description, /2 seconds/);
   assert.match(perksData.perk_trickshot.description, /200%/);
   assert.match(perksData.perk_lethal_cadence.description, /150%/);

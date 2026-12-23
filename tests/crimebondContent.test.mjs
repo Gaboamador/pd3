@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import loadout from '../src/data/loadoutData.js';
-import localLoadout from '../src/data/payday3_loadout_items.json';
 import plates from '../src/data/payday3_armor_plates.json';
 import perks from '../src/data/perksData.js';
+import attachmentPositions from '../src/data/weapon_attachment_sprite_positions.json';
 import { auditLoadout } from '../scripts/audit-loadout.mjs';
 import { getWeaponByKey, getWeaponModSlots, normalizeModsForWeapon, getWeaponAttachmentMapKey, normalizeLoadoutData } from '../src/build/utils/loadout.utils.js';
 import { getEffectiveWeaponPerkKey, validateLoadoutPerks } from '../src/build/utils/perks.utils.js';
@@ -56,17 +56,16 @@ test('all four Iconics lock exactly their confirmed perks and mods, not Tactical
   assert.equal(getWeaponAttachmentMapKey(w('Bullkick500_SharpThunder')),'bullkick500');
 });
 
-test('confirmed and pending perk parameters render truthfully', () => {
+test('confirmed Crimebond perk parameters render truthfully', () => {
   assert.match(perks.perk_weapons_free.description,/50% base damage/);
   assert.match(perks.perk_weapons_free.description,/0\.5%/);
   assert.match(perks.perk_weapons_free.description,/3 seconds/);
-  assert.match(perks.perk_baba.description,/75%/);
-  for (const key of ['perk_source_nomad','perk_source_wolves']) {
-    assert.ok(perks[key].description.includes('[value unavailable]'));
-    assert.doesNotMatch(perks[key].description,/\{\w+\}/);
+  assert.match(perks.perk_baba.description,/critical hit modifier by 0\.75/);
+  assert.match(perks.perk_source_nomad.description,/first 3 shots.*increased by 50%/);
+  assert.match(perks.perk_source_wolves.description,/15% chance.*6\.5 meters.*up to 2 converts/);
+  for (const key of ['perk_source_nomad','perk_source_wolves','perk_baba','perk_weapons_free']) {
+    assert.doesNotMatch(perks[key].description,/\{\w+\}|\[value unavailable\]/);
   }
-  assert.deepEqual(localLoadout.primary[48].stats,{});
-  assert.deepEqual(localLoadout.secondary[25].stats,{});
 });
 
 test('shared mod images resolve for new weapons and unique unavailable images are not substituted', () => {
@@ -77,8 +76,8 @@ test('shared mod images resolve for new weapons and unique unavailable images ar
   }
   assert.deepEqual(getWeaponAttachmentSpritePos('Osiris','Sight_AlphaWolf'),{r:15,c:12});
   assert.deepEqual(getWeaponAttachmentSpritePos('Dual_Atlantis','BarrelExt_SkeletonizedComp'),getWeaponAttachmentSpritePos('S403','BarrelExt_SkeletonizedComp'));
-  assert.equal(getWeaponAttachmentSpritePos('Dual_Atlantis','Dual_Atlantis_Mag_Quick'),null);
-  assert.equal(getWeaponAttachmentSpritePos('bullkick500','Bullkick500_Barrel_Ranged'),null);
+  assert.deepEqual(getWeaponAttachmentSpritePos('Dual_Atlantis','Dual_Atlantis_Mag_Quick'),attachmentPositions.Dual_Atlantis.Dual_Atlantis_Mag_Quick);
+  assert.deepEqual(getWeaponAttachmentSpritePos('bullkick500','Bullkick500_Barrel_Ranged'),attachmentPositions.bullkick500.Bullkick500_Barrel_Ranged);
 });
 
 test('cosmetic HET Operator is not a separate loadout item; generator uses current armor data', () => {
@@ -100,7 +99,7 @@ test('GS-50 Mine uses confirmed activation time, not a timed detonation', () => 
   assert.equal(mine.stats.activationTime,4);
   assert.equal(mine.stats.detonationTime,undefined);
   assert.match(mine.description,/Uses Frag Grenade skills/);
-  assert.equal(loadout.throwable[9].stats,null);
+  assert.equal(loadout.throwable[9].stats.carryLimit,5);
 });
 
 test('build URL and public snapshot preserve new weapon keys, fixed mods, perks and gear', () => {
@@ -123,5 +122,5 @@ test('loadout audit: shared sheet bounds, references, unique IDs and generated m
   assert.deepEqual(result.errors,[]);
   assert.equal(result.counts.normalWeapons,42);
   assert.equal(result.counts.iconics,31);
-  assert.equal(result.counts.attachmentImages,1141);
+  assert.ok(result.counts.attachmentImages >= 1208, "Previously assigned attachment images must not be lost");
 });

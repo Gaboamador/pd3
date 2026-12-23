@@ -24,7 +24,17 @@ export function reconcileWeapon(weapon) {
     magazine: fire.ammoLoaded,
     ammo: fire.ammoInventoryMax,
     pellets: fire.projectilesPerFiredRound,
+    reloadTime: source.reloadTime,
+    reloadEmptyTime: source.reloadEmptyTime,
   })) if (Number.isFinite(value)) stats[key] = value;
+  // Partial pickup ranges are valid source data; never fabricate the missing bound.
+  const ammoPickup = Object.fromEntries(["min", "max"]
+    .filter(key => Number.isFinite(fire.ammoPickup?.[key]))
+    .map(key => [key, fire.ammoPickup[key]]));
+  if (Object.keys(ammoPickup).length) stats.ammoPickup = ammoPickup;
+  if (typeof fire.fireType === "string" && fire.fireType.trim()) stats.fireMode = fire.fireType;
+  // ammoInGame and adsTime are local, explicitly verified values. The external
+  // ammoInventoryMax is not necessarily the amount displayed by the game.
   return { ...weapon, stats, trait: getSourceTrait(source), sourceWeaponKey: getWeaponSourceKey(weapon) };
 }
 const loadoutData = {
