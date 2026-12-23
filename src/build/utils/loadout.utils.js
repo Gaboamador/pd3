@@ -8,6 +8,7 @@ import {
   resolveAttachmentKey,
   getSourceModSlots,
   getIconicModSlots,
+  getSourceWeapon,
 } from '../../data/weaponAttachments.js';
 
 export function normalizeLoadoutData(data) {
@@ -42,6 +43,16 @@ export function getWeaponModSlots(weaponDef) {
     return getIconicModSlots(weaponDef, baseWeapon);
   }
   return getSourceModSlots(weaponDef);
+}
+
+/** Sprite keys follow the same own-source/base-source choice as fixed mods.
+ * Keep local historical keys and explicit sourceKey aliases for the map. */
+export function getWeaponAttachmentMapKey(weaponDef) {
+  if (!weaponDef) return null;
+  const base = weaponDef.preset === 1 && !getSourceWeapon(weaponDef)
+    ? getWeaponByKey(loadoutData, weaponDef.baseWeaponKey)
+    : weaponDef;
+  return base?.sourceKey ?? base?.key ?? weaponDef.baseWeaponKey ?? weaponDef.key;
 }
 
 /**

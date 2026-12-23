@@ -4304,6 +4304,133 @@
     "BarrelExt_WaywardWrapSilencer": {
       "r": 15,
       "c": 16
+    },
+    "Sight_Lined": {
+      "r": 6,
+      "c": 10
+    },
+    "Sight_ViewPoint": {
+      "r": 15,
+      "c": 5
+    },
+    "Sight_Tactical": {
+      "r": 14,
+      "c": 7
+    },
+    "Sight_Voyeur": {
+      "r": 15,
+      "c": 6
+    },
+    "Sight_TargeterOptic": {
+      "r": 14,
+      "c": 9
+    },
+    "Sight_LPVO": {
+      "r": 7,
+      "c": 7
+    },
+    "Sight_Fluted": {
+      "r": 3,
+      "c": 11
+    },
+    "Sight_Primed": {
+      "r": 8,
+      "c": 11
+    },
+    "Osiris_Barrel_Short": null,
+    "Osiris_Barrel_Long": null,
+    "Osiris_Mag_Short": null,
+    "Osiris_Mag_Extended": null,
+    "Osiris_Stock_Slim": null,
+    "Stock_PaddedTube": {
+      "r": 8,
+      "c": 5
+    },
+    "Stock_TQ": {
+      "r": 15,
+      "c": 3
+    },
+    "Stock_LightFrame": {
+      "r": 6,
+      "c": 8
+    },
+    "Stock_HQ": {
+      "r": 4,
+      "c": 9
+    },
+    "Stock_Minimized": {
+      "r": 7,
+      "c": 8
+    },
+    "BarrelExt_Torque": {
+      "r": 15,
+      "c": 1
+    },
+    "BarrelExt_Ridged": {
+      "r": 3,
+      "c": 3
+    },
+    "BarrelExt_BeveledSilencer": {
+      "r": 1,
+      "c": 13
+    },
+    "BarrelExt_Express": {
+      "r": 3,
+      "c": 4
+    },
+    "BarrelExt_HybridMB": {
+      "r": 4,
+      "c": 10
+    },
+    "BarrelExt_IndentComp": {
+      "r": 4,
+      "c": 11
+    },
+    "BarrelExt_CylindricSilencer": {
+      "r": 3,
+      "c": 2
+    },
+    "BarrelExt_PipedSilencer": {
+      "r": 8,
+      "c": 10
+    },
+    "Osiris_ForeGrip_Vented": null,
+    "Osiris_ForeGrip_Slitted": null,
+    "VerticalGrip_QuickHold": {
+      "r": 8,
+      "c": 13
+    },
+    "VerticalGrip_RiggerHandstop": {
+      "r": 9,
+      "c": 12
+    },
+    "VerticalGrip_Cylinder": {
+      "r": 3,
+      "c": 1
+    },
+    "VerticalGrip_AngledGhost": {
+      "r": 1,
+      "c": 6
+    },
+    "VerticalGrip_Stub": {
+      "r": 13,
+      "c": 16
+    },
+    "VerticalGrip_FlatSide": {
+      "r": 3,
+      "c": 10
+    },
+    "Grip_Biofit": {
+      "r": 1,
+      "c": 14
+    },
+    "Grip_Tac": {
+      "r": 14,
+      "c": 6
+    },
+    "Grip_Perforated": {
+      "r": 8,
+      "c": 9
     }
   },
   "Pilum": {
@@ -4322,6 +4449,279 @@
     "BarrelExt_WaywardWrapSilencer": {
       "r": 15,
       "c": 16
+    },
+    "Pilum_Barrel_Short": null,
+    "Pilum_Barrel_Long": null,
+    "BarrelExt_BeveledSilencer": {
+      "r": 1,
+      "c": 13
+    },
+    "BarrelExt_Express": {
+      "r": 3,
+      "c": 4
+    },
+    "BarrelExt_HybridMB": {
+      "r": 4,
+      "c": 10
+    },
+    "BarrelExt_IndentComp": {
+      "r": 4,
+      "c": 11
+    },
+    "BarrelExt_CylindricSilencer": {
+      "r": 3,
+      "c": 2
+    },
+    "BarrelExt_PipedSilencer": {
+      "r": 8,
+      "c": 10
+    },
+    "Grip_Biofit": {
+      "r": 1,
+      "c": 14
+    },
+    "Grip_Tac": {
+      "r": 14,
+      "c": 6
+    },
+    "Grip_Perforated": {
+      "r": 8,
+      "c": 9
+    },
+    "Pilum_Mag_Short": null,
+    "Pilum_Mag_Extended": null,
+    "Pilum_Mag_Quick": null,
+    "Stock_PaddedTube": {
+      "r": 8,
+      "c": 5
+    },
+    "Stock_TQ": {
+      "r": 15,
+      "c": 3
+    },
+    "Stock_LightFrame": {
+      "r": 6,
+      "c": 8
+    },
+    "Stock_HQ": {
+      "r": 4,
+      "c": 9
+    },
+    "Stock_Minimized": {
+      "r": 7,
+      "c": 8
+    },
+    "Sight_Lined": {
+      "r": 6,
+      "c": 10
+    },
+    "Sight_ViewPoint": {
+      "r": 15,
+      "c": 5
+    },
+    "Sight_Tactical": {
+      "r": 14,
+      "c": 7
+    },
+    "Sight_Voyeur": {
+      "r": 15,
+      "c": 6
+    },
+    "Sight_TargeterOptic": {
+      "r": 14,
+      "c": 9
+    },
+    "Sight_LPVO": {
+      "r": 7,
+      "c": 7
+    },
+    "Sight_ClassicRDS": {
+      "r": 2,
+      "c": 9
+    },
+    "Sight_Compact": {
+      "r": 2,
+      "c": 11
+    },
+    "Sight_Sheath": {
+      "r": 13,
+      "c": 3
+    },
+    "Sight_Projection": {
+      "r": 8,
+      "c": 12
+    },
+    "Sight_LightHolographic": {
+      "r": 6,
+      "c": 9
+    },
+    "Sight_SquareClaim": {
+      "r": 13,
+      "c": 15
+    },
+    "Sight_Seymour": {
+      "r": 13,
+      "c": 6
+    },
+    "VerticalGrip_Cylinder": {
+      "r": 3,
+      "c": 1
+    },
+    "VerticalGrip_AngledGhost": {
+      "r": 1,
+      "c": 6
+    },
+    "VerticalGrip_Stub": {
+      "r": 13,
+      "c": 16
+    },
+    "VerticalGrip_FlatSide": {
+      "r": 3,
+      "c": 10
+    },
+    "VerticalGrip_QuickHold": {
+      "r": 8,
+      "c": 13
+    },
+    "VerticalGrip_RiggerHandstop": {
+      "r": 9,
+      "c": 12
     }
+  },
+  "Atlantis": {
+    "Atlantis_Barrel_Short": null,
+    "Atlantis_Barrel_Long": null,
+    "BarrelExt_SnubSilencer": {
+      "r": 13,
+      "c": 9
+    },
+    "BarrelExt_ObeliskSilencer": {
+      "r": 8,
+      "c": 4
+    },
+    "BarrelExt_CompactComp": {
+      "r": 2,
+      "c": 10
+    },
+    "BarrelExt_SkeletonizedComp": {
+      "r": 13,
+      "c": 4
+    },
+    "BarrelExt_PartedComp": {
+      "r": 8,
+      "c": 6
+    },
+    "BarrelExt_WhisperWrap": {
+      "r": 15,
+      "c": 7
+    },
+    "BarrelExt_IDM2": {
+      "r": 15,
+      "c": 4
+    },
+    "BarrelExt_CratedMuzzle": {
+      "r": 2,
+      "c": 14
+    },
+    "Atlantis_Mag_Quick": null,
+    "Atlantis_Mag_Compact": null,
+    "Sight_Slate": {
+      "r": 13,
+      "c": 5
+    },
+    "Sight_Box": {
+      "r": 2,
+      "c": 1
+    },
+    "Sight_LED": {
+      "r": 6,
+      "c": 7
+    },
+    "Sight_Snapshot": {
+      "r": 13,
+      "c": 8
+    },
+    "Sight_LucidRDS": {
+      "r": 6,
+      "c": 11
+    },
+    "Sight_ClassicRDS": {
+      "r": 2,
+      "c": 9
+    },
+    "Sight_Compact": {
+      "r": 2,
+      "c": 11
+    },
+    "Sight_Sheath": {
+      "r": 13,
+      "c": 3
+    },
+    "Sight_Projection": {
+      "r": 8,
+      "c": 12
+    },
+    "Sight_LightHolographic": {
+      "r": 6,
+      "c": 9
+    },
+    "Sight_SquareClaim": {
+      "r": 13,
+      "c": 15
+    },
+    "Sight_Seymour": {
+      "r": 13,
+      "c": 6
+    },
+    "Atlantis_Grip_Friction": null,
+    "Atlantis_Grip_Grained": null,
+    "Atlantis_Grip_Ribbed": null,
+    "Atlantis_Stock_Sling": null,
+    "Atlantis_Stock_Padded": null,
+    "Atlantis_Stock_Extended": null
+  },
+  "Dual_Atlantis": {
+    "Atlantis_Barrel_Short": null,
+    "Atlantis_Barrel_Long": null,
+    "BarrelExt_SnubSilencer": {
+      "r": 13,
+      "c": 9
+    },
+    "BarrelExt_ObeliskSilencer": {
+      "r": 8,
+      "c": 4
+    },
+    "BarrelExt_CompactComp": {
+      "r": 2,
+      "c": 10
+    },
+    "BarrelExt_SkeletonizedComp": {
+      "r": 13,
+      "c": 4
+    },
+    "BarrelExt_PartedComp": {
+      "r": 8,
+      "c": 6
+    },
+    "BarrelExt_WhisperWrap": {
+      "r": 15,
+      "c": 7
+    },
+    "BarrelExt_IDM2": {
+      "r": 15,
+      "c": 4
+    },
+    "BarrelExt_CratedMuzzle": {
+      "r": 2,
+      "c": 14
+    },
+    "Dual_Atlantis_Mag_Quick": null,
+    "Dual_Atlantis_Mag_Compact": null,
+    "Atlantis_Grip_Friction": null,
+    "Atlantis_Grip_Grained": null,
+    "Atlantis_Grip_Ribbed": null,
+    "Atlantis_Stock_Sling": null,
+    "Atlantis_Stock_Padded": null,
+    "Atlantis_Stock_Extended": null
   }
 }

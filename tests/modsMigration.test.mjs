@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import loadout from '../src/data/payday3_loadout_items.json';
 import legacy from '../src/data/payday3_legacy_mod_id_map.json';
-import { getAttachment, getSourceModSlots } from '../src/data/weaponAttachments.js';
+import { getAttachment, getSourceModSlots, getSourceWeapon } from '../src/data/weaponAttachments.js';
 import {
   getWeaponModSlots, buildInitialModsStateForWeapon,
   normalizeModsForWeapon, normalizeBuildWeaponMods, validateWeaponMods,
@@ -12,9 +12,9 @@ const weapons = [...Object.values(loadout.primary), ...Object.values(loadout.sec
 const bases = weapons.filter(w => w.preset === 0);
 const iconics = weapons.filter(w => w.preset === 1);
 
-test('43 armas normales y 27 Iconic, todas con sus referencias', () => {
-  assert.equal(bases.length, 43);
-  assert.equal(iconics.length, 27);
+test('42 armas normales y 31 Iconic, todas con sus referencias', () => {
+  assert.equal(bases.length, 42);
+  assert.equal(iconics.length, 31);
   for (const w of bases) {
     assert.ok(getWeaponModSlots(w).length > 0, w.key);
     assert.equal('mods' in w, false, w.key);
@@ -26,16 +26,16 @@ test('43 armas normales y 27 Iconic, todas con sus referencias', () => {
   }
 });
 
-test('Iconic: 27 configuraciones fijas válidas, sin attachments exclusivos', () => {
+test('Iconic: 31 configuraciones fijas válidas, según fuente propia o arma base', () => {
   for (const w of iconics) {
     const actual = buildInitialModsStateForWeapon(w);
     const actualSlots = new Map(getWeaponModSlots(w).map(s => [s.slot,s]));
     const base = getWeaponByKey(loadout,w.baseWeaponKey);
-    const baseSlots = new Map(getSourceModSlots(base, { includeDefaultOnly: true }).map(s => [s.slot,s]));
+    const baseSlots = new Map(getSourceModSlots(getSourceWeapon(w) ? w : base, { includeDefaultOnly: true }).map(s => [s.slot,s]));
     for (const [slot, ref] of Object.entries(w.fixedMods)) {
       assert.ok(actualSlots.has(slot), `${w.key}/${slot}`);
       const options = baseSlots.get(slot)?.options ?? [];
-      // Una parte fija debe existir como opción o default de su arma base.
+      // Una parte fija debe existir en la fuente propia o la fuente del arma base.
       if (ref) assert.ok(options.some(o => o.id===ref), `${w.key}/${slot}/${ref}`);
       const required = options.find(o => o.id===ref);
       assert.equal(actual[slot], required?.isDefault ? null : (ref ?? null), `${w.key}/${slot}`);

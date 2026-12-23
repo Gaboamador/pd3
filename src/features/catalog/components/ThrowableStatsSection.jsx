@@ -9,6 +9,7 @@ const STAT_ORDER = [
   "capacity",
   "explosionRadius",
   "affectedEnemies",
+  "activationTime",
   "detonationTime",
   "secondaryDetonationTime",
 ];
@@ -20,6 +21,7 @@ const STAT_LABELS = {
   capacity: "Capacity",
   explosionRadius: "Explosion Radius",
   affectedEnemies: "Affected Enemies",
+  activationTime: "Activation Time",
   detonationTime: "Detonation Time",
   secondaryDetonationTime: "Secondary Explosion Time",
 };
@@ -29,7 +31,7 @@ function formatThrowableStat(key, value) {
   if (value === null) return "N/A";
 
   if (key === "explosionRadius") return `${value}m`;
-  if (key === "detonationTime" || key === "secondaryDetonationTime") {
+  if (key === "activationTime" || key === "detonationTime" || key === "secondaryDetonationTime") {
     return `${value}s`;
   }
 

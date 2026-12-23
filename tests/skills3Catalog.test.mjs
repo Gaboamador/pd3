@@ -54,29 +54,29 @@ test("role references resolve and are bidirectional, without treating roles as s
   assert.ok(filterRoles("Drone Domination").some(role => role.name === "Operator"));
 });
 
-test("all 41 supplied traits and 2 source additions map exactly to base weapons with stable keys", () => {
-  assert.equal(weapons.length, 43);
-  assert.equal(weaponByKey.size, 43);
+test("all 41 supplied traits and 1 source addition map exactly to base weapons with stable keys", () => {
+  assert.equal(weapons.length, 42);
+  assert.equal(weaponByKey.size, 42);
   assert.equal(traits.length, 7);
   assert.deepEqual(Object.fromEntries(traits.map(trait => [trait, filterWeapons({ trait }).length])), {
-    Brutal: 6, "Close Quarters": 4, Lethal: 4, Precision: 7, Tactical: 6, Versatile: 6, Wild: 10,
+    Brutal: 6, "Close Quarters": 4, Lethal: 4, Precision: 7, Tactical: 6, Versatile: 6, Wild: 9,
   });
-  assert.deepEqual(weapons.map(weapon => weapon.key).sort(), Object.keys(mapping.traitsByWeaponKey).sort());
+  assert.deepEqual(weapons.map(weapon => weapon.key).sort(), Object.keys(mapping.traitsByWeaponKey).filter(key => key !== "Dual_Atlantis").sort());
   const names = "CAR-4|KU-59|Northwest B-9|VF-7S|Adelig RG5|Chanit S3|Skogskrigare AG-9|Pilum MPAR|Ziv Commando|SG Compact-7|FIK PC9|WAR-45|ATK-7|Russell JB-9|SA A144|Reinfeld 900S|Gila LRR|FIK 22 TLR|Spearfish 1895|Mosconi 12 Classic|Reinfeld 880|FSA-12G|M7 Pursuivant|TAS-12|Locomotive 12G|Justicar|Dual Grimshot|Blyspruta MX63|Zokas-17|Signature 40|Signature 403|SP Model 11|Stryk 7|Picchio Duro 5|Tribune 32|Garstini Viper .50AE|Jackknife SE5|Sforza Bison|J&M Castigo 44|Bullkick 500|Dual Outlaw";
   const suppliedTraits = "Versatile|Brutal|Wild|Precision|Precision|Tactical|Versatile|Tactical|Wild|Tactical|Close Quarters|Brutal|Versatile|Close Quarters|Tactical|Precision|Lethal|Wild|Precision|Brutal|Precision|Wild|Tactical|Brutal|Close Quarters|Wild|Versatile|Wild|Brutal|Tactical|Versatile|Brutal|Precision|Versatile|Wild|Lethal|Close Quarters|Precision|Lethal|Lethal|Wild";
   names.split("|").forEach((name, i) => assert.equal(weapons.find(w => w.name === name)?.trait, suppliedTraits.split("|")[i]));
 });
 
-test("all 43 weapon identities resolve; new entries use no invented sprites", () => {
+test("all 42 base weapon identities resolve; populated sprites match local definitions", () => {
   const existing = ["primary", "secondary"].flatMap(slot => Object.values(legacy[slot]).filter(w => w.preset === 0));
-  assert.equal(existing.length, 43);
+  assert.equal(existing.length, 42);
   for (const old of existing) {
     const current = weaponByKey.get(old.key);
     assert.equal(current.legacyKey, old.key);
     for (const field of ["name", "slot", "type", "sprite_pos"]) assert.deepEqual(current[field], old[field]);
   }
-  for (const key of ["Pilum", "Osiris", "Atlantis", "Dual_Atlantis"]) {
-    assert.equal(weaponByKey.get(key).sprite_pos, null);
+  for (const key of ["Pilum", "Osiris", "Atlantis"]) {
+    assert.ok(weaponByKey.get(key).sprite_pos);
     assert.equal(weaponByKey.get(key).legacyKey, key);
   }
   assert.deepEqual(filterWeapons({weapon:"skills3:pilum-mpar"}).map(w=>w.key),["Pilum"]);

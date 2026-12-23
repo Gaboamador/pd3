@@ -12,7 +12,7 @@ const weaponPerks = Object.values(definitions).filter(perk => perk.scope === 'we
 const overkillPerks = Object.values(definitions).filter(perk => perk.scope === 'overkill');
 
 test('el JSON no duplica equipped/persistent; cada Weapon Perk tiene sourceKey', () => {
-  assert.equal(weaponPerks.length, 33);
+  assert.equal(weaponPerks.length, 37);
   for (const perk of weaponPerks) {
     assert.equal(Object.hasOwn(perk, 'equipped'), false, perk.key);
     assert.equal(Object.hasOwn(perk, 'persistent'), false, perk.key);
@@ -21,7 +21,7 @@ test('el JSON no duplica equipped/persistent; cada Weapon Perk tiene sourceKey',
   }
 });
 
-test('las 33 Weapon Perks originales obtienen perkType del JS actual: 23 equipped y 10 persistent', () => {
+test('las 37 Weapon Perks obtienen perkType del JS actual: 27 equipped y 10 persistent', () => {
   const types = { equipped: 0, persistent: 0 };
   for (const perk of weaponPerks) {
     const source = getAttachment(perk.sourceKey);
@@ -35,7 +35,7 @@ test('las 33 Weapon Perks originales obtienen perkType del JS actual: 23 equippe
     assert.ok(perksData[perk.key].description);
     assert.doesNotMatch(perksData[perk.key].description, /\{[A-Za-z0-9_]+\}/);
   }
-  assert.deepEqual(types, { equipped: 23, persistent: 10 });
+  assert.deepEqual(types, { equipped: 27, persistent: 10 });
 });
 
 test('el tipo procede de la fuente externa, incluso si su valor cambia', () => {

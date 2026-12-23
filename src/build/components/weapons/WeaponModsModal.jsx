@@ -6,7 +6,7 @@ import { useToast } from "../../../context/ToastContext";
 import Modal from "../common/Modal";
 import Spinner from "../../../components/Spinner";
 import { WeaponPresetService } from "../../../services/weaponPresetService";
-import { getWeaponModSlots, normalizeModsForWeapon } from "../../utils/loadout.utils";
+import { getWeaponModSlots, normalizeModsForWeapon, getWeaponAttachmentMapKey } from "../../utils/loadout.utils";
 import {
   getEffectiveWeaponPerkKey,
   getPerkByKey,
@@ -63,10 +63,7 @@ export default function WeaponModsModal({
 
   const isIconic = isIconicWeapon(weaponDef);
   const modSlots = getWeaponModSlots(weaponDef);
-  // Las Iconic heredan la configuración de attachments del arma base.
-  const sourceWeaponKey = weaponDef?.preset === 1
-    ? weaponDef.baseWeaponKey
-    : (weaponDef?.sourceKey ?? weaponDef?.key);
+  const sourceWeaponKey = getWeaponAttachmentMapKey(weaponDef);
   const compatiblePerks = getWeaponPerks(perksData, weaponDef?.type, weaponDef);
   const activePerkKey = getEffectiveWeaponPerkKey(
     { perk: perkState },

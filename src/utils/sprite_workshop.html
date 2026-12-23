@@ -23,7 +23,7 @@ h1{font-size:clamp(1.5rem,3vw,2.1rem);letter-spacing:-.035em;margin:0}.muted{col
           <label class="button secondary file">Cargar sprite existente<input type="file" id="spriteFile" accept=".png,.webp,image/png,image/webp"></label>
           <label class="button secondary file">Cargar configuración .js<input type="file" id="jsFile" accept=".js,text/javascript"></label>
         </div>
-        <div class="field"><label for="preset">Configuración inicial</label><select id="preset"><option value="perks">Perks (4 × 21)</option><option value="weapons">Weapons (4 × 21)</option><option value="throwables">Throwables (4 × 4)</option><option value="deployables">Deployables (4 × 3)</option><option value="skills">Skills (6 × 18)</option><option value="armors">Armors (4 × 4)</option><option value="tools">Tools (4 × 4)</option><option value="overkills">Overkill / Weapons compartido (4 × 21)</option><option value="plates">Plates / Armors compartido (4 × 4)</option><option value="skillGroup">Skill Groups (6 × 1)</option><option value="weaponMods">Weapon mods (10 × 10)</option><option value="custom" selected>Personalizada</option></select></div>
+        <div class="field"><label for="preset">Configuración inicial</label><select id="preset"><option value="perks">Perks (4 × 21)</option><option value="weapons">Weapons (4 × 23)</option><option value="throwables">Throwables (4 × 4)</option><option value="deployables">Deployables (4 × 3)</option><option value="skills">Skills (6 × 18)</option><option value="armors">Armors (4 × 4)</option><option value="tools">Tools (4 × 4)</option><option value="overkills">Overkill / Weapons compartido (4 × 23)</option><option value="plates">Plates / Armors compartido (4 × 4)</option><option value="skillGroup">Skill Groups (6 × 1)</option><option value="weaponMods">Weapon mods (10 × 10)</option><option value="custom" selected>Personalizada</option></select></div>
         <div class="field"><label for="spritePath">Ruta del sprite en la app</label><input id="spritePath" value="" spellcheck="false" autocomplete="off"></div>
         <div class="grid4"><div class="field"><label for="imgW">Ancho PNG</label><input id="imgW" type="number" min="1" value="1024"></div><div class="field"><label for="imgH">Alto PNG</label><input id="imgH" type="number" min="1" value="2688"></div><div class="field"><label for="cols">Columnas</label><input id="cols" type="number" min="1" value="4"></div><div class="field"><label for="rows">Filas</label><input id="rows" type="number" min="1" value="21"></div></div>
         <div class="row"><button id="applyGrid" class="button secondary">Aplicar cuadrícula</button><button id="addRow" class="button secondary">+ Agregar una fila</button></div>
@@ -67,19 +67,19 @@ h1{font-size:clamp(1.5rem,3vw,2.1rem);letter-spacing:-.035em;margin:0}.muted{col
 'use strict';
 const $=id=>document.getElementById(id);
 const presets={
- perks:{path:'/sprites/perks.png',prefix:'PERK',w:1024,h:2688,cols:4,rows:21},
- weapons:{path:'/sprites/weapons.png',prefix:'WEAPON',w:1024,h:2688,cols:4,rows:21},
+ perks:{path:'/sprites/perks.png',prefix:'PERK',w:1024,h:2944,cols:4,rows:23},
+ weapons:{path:'/sprites/weapons.png',prefix:'WEAPON',w:1024,h:2944,cols:4,rows:23},
  throwables:{path:'/sprites/throwables.png',prefix:'THROWABLE',w:1024,h:512,cols:4,rows:4},
  deployables:{path:'/sprites/deployables.png',prefix:'DEPLOYABLE',w:1024,h:384,cols:4,rows:3},
  skills:{path:'/sprites/skills.png',prefix:'SKILL',w:1536,h:4608,cols:6,rows:18},
  armors:{path:'/sprites/armors.png',prefix:'ARMOR',w:1024,h:512,cols:4,rows:4},
  tools:{path:'/sprites/tools.png',prefix:'TOOL',w:1024,h:512,cols:4,rows:4},
- overkills:{path:'/sprites/weapons.png',prefix:'OVERKILL',w:1024,h:2688,cols:4,rows:21},
+ overkills:{path:'/sprites/weapons.png',prefix:'OVERKILL',w:1024,h:2944,cols:4,rows:23},
  plates:{path:'/sprites/armors.png',prefix:'PLATE',w:1024,h:512,cols:4,rows:4},
  skillGroup:{path:'/sprites/skill-groups.png',prefix:'SKILL_GROUP',w:1536,h:256,cols:6,rows:1},
  weaponMods:{path:'/sprites/weapon-mod-slots.png',prefix:'WEAPON_MOD',w:500,h:500,cols:10,rows:10}
 };
-let grid={w:1024,h:2688,cols:4,rows:21};
+let grid={w:1024,h:2944,cols:4,rows:23};
 let prefix='SPRITE',sourceJS='',sourceJSName='spriteSprites.js';
 let sourceSprite=null,sourceSpriteName='sprite.png',sourcePixels=new Set();
 let occupied=new Set(),entries=[],selectedIndex=-1,selectedEntryId=null,importedPositions={},importedItems=[];

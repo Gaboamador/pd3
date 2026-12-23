@@ -141,9 +141,9 @@ test("search finds paid and role-granted IDs and role, not fake aced skills", ()
   }
   assert.equal(filterBuilds([indexed],[{type:"role",key:String(madDog.id)}],{}).length,1);
 });
-test("all 43 weapons resolve against external data; source stats and perk lists match", () => {
+test("all 42 base weapons resolve against external data; source stats and perk lists match", () => {
  const weapons=["primary","secondary"].flatMap(slot=>Object.values(loadout[slot])).filter(w=>w.preset===0);
- assert.equal(weapons.length,43);
+ assert.equal(weapons.length,42);
  for(const weapon of weapons){
    const source=getSourceWeapon(weapon);
    assert.ok(source,weapon.key);
@@ -151,9 +151,9 @@ test("all 43 weapons resolve against external data; source stats and perk lists 
    assert.ok(getSourceModSlots(weapon).length,weapon.key);
    assert.deepEqual(new Set(getWeaponPerks(perks,weapon.type,weapon).map(p=>resolveAttachmentKey(p.sourceKey))),new Set(getSourcePerkIds(weapon)),weapon.key);
  }
- for(const key of ["Pilum","Osiris","Atlantis","Dual_Atlantis"]){
+ for(const key of ["Pilum","Osiris","Atlantis"]){
    const w=weapons.find(x=>x.key===key);
-   assert.ok(w);assert.equal(w.sprite_pos,null);
+   assert.ok(w);assert.ok(w.sprite_pos);
  }
 });
 test("new external mod names and old IDs resolve to the same stable saved mod",()=>{

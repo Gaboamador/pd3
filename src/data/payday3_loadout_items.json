@@ -1338,7 +1338,10 @@
       "name": "Dual Atlantis S90 \"Luz y sombra\"",
       "preset": 1,
       "perk": "perk_weapons_free",
-      "sprite_pos": null,
+      "sprite_pos": {
+        "r": 22,
+        "c": 3
+      },
       "dlc_id": null,
       "stats": {
         "damage": 54.85,
@@ -1386,6 +1389,31 @@
       "dlc_id": null,
       "stats": {},
       "dlc": null
+    },
+    "48": {
+      "id": 48,
+      "slot": "primary",
+      "type": "assaultrifle",
+      "key": "CAR4_516",
+      "name": "CAR-4 \"516\"",
+      "preset": 1,
+      "perk": "perk_source_nomad",
+      "sprite_pos": {
+        "r": 22,
+        "c": 4
+      },
+      "dlc_id": null,
+      "stats": {},
+      "dlc": null,
+      "baseWeaponKey": "CAR4",
+      "fixedMods": {
+        "BarrelExtension": "BarrelExt_PipedSilencer",
+        "Grip": "Grip_Tac",
+        "Mag": "CAR4_Mag_Quick",
+        "Sight": "Sight_SquareClaim",
+        "Stock": "Stock_HQ",
+        "VerticalGrip": "VerticalGrip_AngledGhost"
+      }
     }
   },
   "secondary": {
@@ -2084,8 +2112,8 @@
       "preset": 1,
       "perk": "perk_baba",
       "sprite_pos": {
-        "r": 5,
-        "c": 3
+        "r": 23,
+        "c": 2
       },
       "dlc_id": null,
       "stats": {
@@ -2106,6 +2134,28 @@
         "BarrelExtension": "BarrelExt_PartedComp",
         "Sight": "Sight_Slate",
         "Grip": "S403_Grip_Friction"
+      }
+    },
+    "25": {
+      "id": 25,
+      "slot": "secondary",
+      "type": "revolver",
+      "key": "Bullkick500_SharpThunder",
+      "name": "Bullkick 500 \"Sharp Thunder\"",
+      "preset": 1,
+      "perk": "perk_source_wolves",
+      "sprite_pos": {
+        "r": 23,
+        "c": 1
+      },
+      "dlc_id": null,
+      "stats": {},
+      "dlc": null,
+      "baseWeaponKey": "Bullkick500",
+      "fixedMods": {
+        "Barrel": "Bullkick500_Barrel_Ranged",
+        "Mag": "Bullkick500_Mag_Unfluted",
+        "Grip": "Bullkick500_Grip_Tac"
       }
     }
   },
@@ -2362,7 +2412,7 @@
       "description": "",
       "desc_values": null
     },
-  "8": {
+    "8": {
       "id": 8,
       "type": "throwable",
       "key": "GS50Mine",
@@ -2375,9 +2425,9 @@
         "damage": 900,
         "ap": 2,
         "capacity": 4,
-        "detonationTime": 4
+        "activationTime": 4
       },
-      "description": "",
+      "description": "The slightest hint of this nasty piece of hardware being on the field is enough to give most advancing troops pause. It’s as much about psychological warfare as it is about the sheer explosive and destructive defense it provides. Area denial in a small package.\nThe mine activates 4 seconds after deploying. It will detonate immediately on contact with a special, or a group of SWATs. The explosion causes friendly-fire. Uses Frag Grenade skills.",
       "desc_values": null
     },
     "9": {
@@ -2385,7 +2435,10 @@
       "type": "throwable",
       "key": "Snitch",
       "name": "Snitch",
-      "sprite_pos": null,
+      "sprite_pos": {
+        "r": 3,
+        "c": 2
+      },
       "stats": null,
       "description": "",
       "desc_values": null
@@ -2519,7 +2572,10 @@
       "type": "tool",
       "key": "BolaWrangler",
       "name": "Bola Wrangler",
-      "sprite_pos": null,
+      "sprite_pos": {
+        "r": 2,
+        "c": 3
+      },
       "description": "",
       "desc_values": null
     }

@@ -618,7 +618,20 @@
     "name": "Weapons Free",
     "sourceKey": "Perk_Chulak",
     "sprite_pos": null,
-    "values": {},
+    "values": {
+      "DecreasedDamage": {
+        "value": 0.5,
+        "type": "rate"
+      },
+      "AdditionalDamage": {
+        "value": 0.005,
+        "type": "rate"
+      },
+      "BuffDuration": {
+        "value": 3,
+        "type": "flat"
+      }
+    },
     "scope": "weapon",
     "optionType": "perk",
     "weaponTypes": ["smg"],
@@ -1377,5 +1390,29 @@
     "slotKey": "perk2",
     "slotLabel": "Perk Slot 2",
     "slotIndex": 2
+  },
+  "perk_source_nomad": {
+    "key": "perk_source_nomad",
+    "name": "Tap Fire",
+    "sourceKey": "Perk_Nomad",
+    "sprite_pos": null,
+    "values": {},
+    "scope": "weapon",
+    "optionType": "perk",
+    "weaponTypes": [
+      "assaultrifle"
+    ]
+  },
+  "perk_source_wolves": {
+    "key": "perk_source_wolves",
+    "name": "Alpha Wolf",
+    "sourceKey": "Perk_Wolves",
+    "sprite_pos": null,
+    "values": {},
+    "scope": "weapon",
+    "optionType": "perk",
+    "weaponTypes": [
+      "revolver"
+    ]
   }
 }

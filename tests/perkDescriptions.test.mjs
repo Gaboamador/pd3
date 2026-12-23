@@ -11,9 +11,9 @@ const overkillOptions = Object.values(original).filter(perk => perk.scope === 'o
 
 const placeholders = text => [...text.matchAll(/\{([A-Za-z0-9_]+)\}/g)].map(match => match[1]);
 
-test('33 Weapon Perks usan una fuente externa válida y ninguna duplica la descripción en JSON', () => {
-  assert.equal(weaponPerks.length, 33);
-  assert.equal(new Set(weaponPerks.map(perk => perk.sourceKey)).size, 33);
+test('37 Weapon Perks usan una fuente externa válida y ninguna duplica la descripción en JSON', () => {
+  assert.equal(weaponPerks.length, 37);
+  assert.equal(new Set(weaponPerks.map(perk => perk.sourceKey)).size, 37);
   for (const perk of weaponPerks) {
     assert.ok(!Object.hasOwn(perk, 'description'), perk.key);
     assert.ok(perk.sourceKey.startsWith('Perk_'), perk.key);
@@ -34,7 +34,7 @@ test('source parameters use confirmed values or explicitly mark missing values',
     }
     if (description.includes('[value unavailable]')) unresolved.push(perk.key);
   }
-  assert.deepEqual(unresolved.sort(), ['perk_spray_and_pray','perk_vampire','perk_viper_strike']);
+  assert.deepEqual(unresolved.sort(), ['perk_source_nomad','perk_source_wolves','perk_spray_and_pray','perk_vampire','perk_viper_strike']);
   assert.match(perksData.perk_double_cross.description, /2 seconds/);
   assert.match(perksData.perk_trickshot.description, /200%/);
   assert.match(perksData.perk_lethal_cadence.description, /150%/);

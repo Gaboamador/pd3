@@ -1,12 +1,13 @@
-export const armorTypes = ["Specialist", "Saboteur", "Mercenary", "Medtech"];
-export const plateTypes = ["Resistant", "Adaptive", "Impact"];
+import loadoutData from "./payday3_loadout_items.json";
 
-export const armorPlateCount = {
-  Medtech: 1,
-  Specialist: 2,
-  Saboteur: 3,
-  Mercenary: 4
-};
+const frames = Object.values(loadoutData.armor ?? {});
+const armorName = frame => frame.name.replace(/ Frame$/, "");
+// Unknown plate counts stay out of random generation until confirmed.
+export const armorPlateCount = Object.fromEntries(frames
+  .filter(frame => Number.isInteger(frame.stats?.plates) && frame.stats.plates > 0)
+  .map(frame => [armorName(frame), frame.stats.plates]));
+export const armorTypes = Object.keys(armorPlateCount);
+export const plateTypes = ["Resistant", "Adaptive", "Impact"];
 
 export function randomArmor(rng = Math.random) {
   const type = armorTypes[Math.floor(rng() * armorTypes.length)];

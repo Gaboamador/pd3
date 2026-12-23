@@ -32,3 +32,4 @@ dist/
 .env.*
 
 src.zip
+*_pd3.zip

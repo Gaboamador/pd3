@@ -5,7 +5,7 @@ import styles from "./WeaponStatsSection.module.scss";
 import PerkDescriptionText from "../../../components/PerkDescriptionText.jsx";
 import perksData from "../../../data/perksData.js";
 import { getPerkByKey, getWeaponPerks, isIconicWeapon } from "../../../build/utils/perks.utils";
-import { getWeaponModSlots } from "../../../build/utils/loadout.utils";
+import { getWeaponModSlots, getWeaponAttachmentMapKey } from "../../../build/utils/loadout.utils";
 import PerkSprite from "../../../build/components/perks/PerkSprite";
 import WeaponAttachmentSprite from "../../../build/components/weapons/WeaponAttachmentSprite";
 import { getWeaponAttachmentSpritePos } from "../../../build/utils/sprites/weaponAttachmentSprites";
@@ -114,10 +114,7 @@ export default function WeaponStatsSection({ weapon }) {
 
   const rows = buildStatsRows(weapon.stats, t);
   const modsInfo = buildModsInfo(weapon);
-  // Las Iconic usan los attachments y el mapeo visual del arma base.
-  const sourceWeaponKey = weapon.preset === 1
-    ? (weapon.baseWeaponKey ?? weapon.sourceKey ?? weapon.key)
-    : (weapon.sourceKey ?? weapon.key);
+  const sourceWeaponKey = getWeaponAttachmentMapKey(weapon);
 
   const isIconic = isIconicWeapon(weapon);
   const perks = isIconic
