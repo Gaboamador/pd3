@@ -2908,5 +2908,15 @@
       "description": "More downs and armor chunks at the cost of some added weight. It helps you recover and stay standing under pressure.",
       "displayOrder": 60
     }
+  },
+  "weaponTypeOrder": {
+    "primary": [
+      "assaultrifle",
+      "lmg",
+      "marksman",
+      "shotgun",
+      "smg",
+      "revolver"
+    ]
   }
 }

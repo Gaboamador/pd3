@@ -245,6 +245,7 @@ return (
           open={openPicker === "primary"}
           onClose={() => setOpenPicker(null)}
           title={t('build.loadout.select-primary')}
+          slot="primary"
           itemsByType={weaponsPrimaryByType}
           renderCard={def => (
             <WeaponCard
@@ -300,6 +301,7 @@ return (
           open={openPicker === "secondary"}
           onClose={() => setOpenPicker(null)}
           title={t('build.loadout.select-secondary')}
+          slot="secondary"
           itemsByType={weaponsSecondaryByType}
           renderCard={def => (
             <WeaponCard

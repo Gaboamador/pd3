@@ -1,4 +1,5 @@
 // utils/weaponTypeLabels.js
+import { weaponTypeOrder } from "../../data/loadoutData.js";
 const OVERRIDES = {
   assaultrifle: "Assault Rifle",
   smg: "SMG",
@@ -27,22 +28,14 @@ export function getWeaponTypeLabel(type, labelsMap) {
   return labelsMap[type] ?? type;
 }
 
-export function orderWeaponTypes(types) {
-  const preferred = [
-    "assaultrifle",
-    "smg",
-    "shotgun",
-    "marksman",
-    "sniperrifle",
-    "lmg",
-    "pistol",
-    "revolver",
-    "machinepistol",
-    "shotgun_secondary",
-  ];
+const DEFAULT_TYPES = {
+  primary: ["assaultrifle", "smg", "shotgun", "marksman", "sniperrifle", "lmg",
+    "pistol", "revolver", "machinepistol", "shotgun_secondary"],
+  secondary: ["pistol", "revolver", "shotgun", "machinepistol", "shotgun_secondary", "smg"],
+};
 
-  return [
-    ...preferred.filter(t => types.includes(t)),
-    ...types.filter(t => !preferred.includes(t)),
-  ];
+export function orderWeaponTypes(types, slot = "primary", config = weaponTypeOrder) {
+  const configured = config?.[slot];
+  const preferred = Array.isArray(configured) ? configured : DEFAULT_TYPES[slot] ?? [];
+  return [...new Set([...preferred.filter(type => types.includes(type)), ...types])];
 }

@@ -1,6 +1,9 @@
 // Local metadata owns stable build IDs, sprite positions, Iconic variants and
 // DLC labels. Current numeric weapon data is reconciled from the external source.
-import local from "./payday3_loadout_items.json";
+import catalog from "./payday3_loadout_items.json";
+// Keep ordering metadata out of the item-only runtime catalog.
+const { weaponTypeOrder = {}, ...local } = catalog;
+export { weaponTypeOrder };
 import { getSourceWeapon, getWeaponSourceKey } from "./weaponAttachments.js";
 
 const TRAIT_NAMES = { Mayhem: "Wild", Cannon: "Lethal", Bruiser: "Brutal", CQC: "Close Quarters" };

@@ -7,12 +7,12 @@ import { buildWeaponTypeLabels, getWeaponTypeLabel, orderWeaponTypes } from "../
 const normalize = (value) => String(value ?? "").normalize("NFD")
   .replace(/[\u0300-\u036f]/g, "").toLowerCase();
 
-export default function LoadoutItemPickerModal({ open, onClose, title, itemsByType, renderCard }) {
+export default function LoadoutItemPickerModal({ open, onClose, title, itemsByType, renderCard, slot }) {
   const { t } = useTranslation();
   const [filterType, setFilterType] = useState("");
   const [query, setQuery] = useState("");
   const itemTypes = useMemo(() => Object.keys(itemsByType), [itemsByType]);
-  const orderedTypes = useMemo(() => orderWeaponTypes(itemTypes), [itemTypes]);
+  const orderedTypes = useMemo(() => orderWeaponTypes(itemTypes, slot), [itemTypes, slot]);
   const labelsMap = useMemo(() => buildWeaponTypeLabels(itemTypes), [itemTypes]);
   const itemsToShow = useMemo(() => {
     const items = filterType ? (itemsByType[filterType] ?? [])

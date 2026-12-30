@@ -162,11 +162,11 @@ export default function Randomizer() {
   const [openPerksSlot, setOpenPerksSlot] = useState(null);
 
   const orderedPrimaryTypes = useMemo(
-    () => orderWeaponTypes(ALL_PRIMARY_TYPES),
+    () => orderWeaponTypes(ALL_PRIMARY_TYPES, "primary"),
     []
   );
   const orderedSecondaryTypes = useMemo(
-    () => orderWeaponTypes(ALL_SECONDARY_TYPES),
+    () => orderWeaponTypes(ALL_SECONDARY_TYPES, "secondary"),
     []
   );
   const primaryLabelsMap = useMemo(
