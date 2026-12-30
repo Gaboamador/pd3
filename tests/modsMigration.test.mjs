@@ -12,8 +12,8 @@ const weapons = [...Object.values(loadout.primary), ...Object.values(loadout.sec
 const bases = weapons.filter(w => w.preset === 0);
 const iconics = weapons.filter(w => w.preset === 1);
 
-test('42 armas normales y 31 Iconic, todas con sus referencias', () => {
-  assert.equal(bases.length, 42);
+test('43 armas normales y 31 Iconic, todas con sus referencias', () => {
+  assert.equal(bases.length, 43);
   assert.equal(iconics.length, 31);
   for (const w of bases) {
     assert.ok(getWeaponModSlots(w).length > 0, w.key);

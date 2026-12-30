@@ -120,7 +120,7 @@ test('build URL and public snapshot preserve new weapon keys, fixed mods, perks 
 test('loadout audit: shared sheet bounds, references, unique IDs and generated map agree', () => {
   const result=auditLoadout();
   assert.deepEqual(result.errors,[]);
-  assert.equal(result.counts.normalWeapons,42);
+  assert.equal(result.counts.normalWeapons,43);
   assert.equal(result.counts.iconics,31);
   assert.ok(result.counts.attachmentImages >= 1208, "Previously assigned attachment images must not be lost");
 });

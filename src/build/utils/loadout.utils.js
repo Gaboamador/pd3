@@ -16,16 +16,26 @@ export function normalizeLoadoutData(data) {
     primary: {}, secondary: {}, overkill: [], throwable: [],
     deployable: [], tool: [], armors: [],
   };
+
+  const getSortedItems = (items) =>
+    Object.values(items ?? {}).sort((a, b) =>
+      (a.displayOrder ?? a.id) -
+      (b.displayOrder ?? b.id)
+    );
+
   for (const slot of ['primary', 'secondary']) {
-    Object.values(data?.[slot] ?? {}).forEach(item => {
+    getSortedItems(data?.[slot]).forEach(item => {
       result[slot][item.type] ??= [];
       result[slot][item.type].push(item);
     });
   }
+
   for (const category of ['overkill', 'throwable', 'deployable', 'tool']) {
-    result[category] = Object.values(data?.[category] ?? {});
+    result[category] = getSortedItems(data?.[category]);
   }
-  result.armors = Object.values(data?.armor ?? {});
+
+  result.armors = getSortedItems(data?.armor);
+
   return result;
 }
 

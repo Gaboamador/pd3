@@ -2138,8 +2138,14 @@
       "r": 8,
       "c": 7
     },
-    "PD5_Mag_Extended": null,
-    "PD5_Mag_Quick": null,
+    "PD5_Mag_Extended": {
+      "r": 19,
+      "c": 12
+    },
+    "PD5_Mag_Quick": {
+      "r": 19,
+      "c": 13
+    },
     "BarrelExt_SnubSilencer": {
       "r": 13,
       "c": 9
@@ -3938,9 +3944,18 @@
     }
   },
   "bullkick500": {
-    "Bullkick500_Barrel_Ranged": null,
-    "Bullkick500_Barrel_CQC": null,
-    "Bullkick500_Barrel_Tactical": null,
+    "Bullkick500_Barrel_Ranged": {
+      "r": 19,
+      "c": 15
+    },
+    "Bullkick500_Barrel_CQC": {
+      "r": 19,
+      "c": 14
+    },
+    "Bullkick500_Barrel_Tactical": {
+      "r": 19,
+      "c": 16
+    },
     "Bullkick500_Mag_Unfluted": {
       "r": 1,
       "c": 12
@@ -3977,7 +3992,10 @@
       "r": 8,
       "c": 2
     },
-    "Bullkick500_Grip_Hardwood": null,
+    "Bullkick500_Grip_Hardwood": {
+      "r": 20,
+      "c": 1
+    },
     "BarrelExt_CompactComp": {
       "r": 2,
       "c": 10
@@ -4898,8 +4916,14 @@
       "r": 2,
       "c": 14
     },
-    "Dual_Atlantis_Mag_Quick": null,
-    "Dual_Atlantis_Mag_Compact": null,
+    "Dual_Atlantis_Mag_Quick": {
+      "r": 16,
+      "c": 11
+    },
+    "Dual_Atlantis_Mag_Compact": {
+      "r": 16,
+      "c": 6
+    },
     "Atlantis_Grip_Friction": {
       "r": 16,
       "c": 8

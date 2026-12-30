@@ -141,9 +141,9 @@ test("search finds paid and role-granted IDs and role, not fake aced skills", ()
   }
   assert.equal(filterBuilds([indexed],[{type:"role",key:String(madDog.id)}],{}).length,1);
 });
-test("all 42 base weapons resolve against external data; source stats and perk lists match", () => {
+test("all 43 base weapons resolve against external data; source stats and perk lists match", () => {
  const weapons=["primary","secondary"].flatMap(slot=>Object.values(loadout[slot])).filter(w=>w.preset===0);
- assert.equal(weapons.length,42);
+ assert.equal(weapons.length,43);
  for(const weapon of weapons){
    const source=getSourceWeapon(weapon);
    assert.ok(source,weapon.key);

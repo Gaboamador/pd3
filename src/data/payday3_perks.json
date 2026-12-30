@@ -404,6 +404,10 @@
     "key": "perk_spray_and_pray",
     "name": "Spray and Pray",
     "sourceKey": "Perk_LuckyShot",
+    "sprite_pos": {
+      "r": 9,
+      "c": 3
+    },
     "values": {
       "PenetrationCount": {
         "value": 4,
@@ -419,6 +423,10 @@
     "key": "perk_quickshot",
     "name": "Quickshot",
     "sourceKey": "Perk_Quickshot",
+    "sprite_pos": {
+      "r": 9,
+      "c": 2
+    },
     "scope": "weapon",
     "optionType": "perk",
     "weaponTypes": ["marksman"],
@@ -428,6 +436,10 @@
     "key": "perk_lethal_cadence",
     "name": "Lethal Cadence",
     "sourceKey": "Perk_Lethal_Cadence",
+    "sprite_pos": {
+      "r": 10,
+      "c": 3
+    },
     "values": {
       "CycleSpeedIncrease": {
         "value": 1.5,
@@ -574,6 +586,10 @@
     "key": "perk_viper_strike",
     "name": "Viper Strike",
     "sourceKey": "Perk_ViperStrike",
+    "sprite_pos": {
+      "r": 10,
+      "c": 1
+    },
     "scope": "weapon",
     "optionType": "perk",
     "weaponTypes": ["shotgun"],
@@ -583,6 +599,10 @@
     "key": "perk_bounce_back",
     "name": "Bounce Back",
     "sourceKey": "Perk_BounceBack",
+    "sprite_pos": {
+      "r": 8,
+      "c": 3
+    },
     "values": {
       "HitChance": {
         "value": 0.25,
@@ -602,6 +622,10 @@
     "key": "perk_baba",
     "name": "Failure to Stop",
     "sourceKey": "Perk_Baba",
+    "sprite_pos": {
+      "r": 9,
+      "c": 1
+    },
     "values": {
       "AdditionalHeadshotMultiplier": {
         "value": 0.75,
@@ -617,7 +641,10 @@
     "key": "perk_weapons_free",
     "name": "Weapons Free",
     "sourceKey": "Perk_Chulak",
-    "sprite_pos": null,
+    "sprite_pos": {
+      "r": 10,
+      "c": 2
+    },
     "values": {
       "DecreasedDamage": {
         "value": 0.5,
@@ -1395,7 +1422,10 @@
     "key": "perk_source_nomad",
     "name": "Tap Fire",
     "sourceKey": "Perk_Nomad",
-    "sprite_pos": null,
+    "sprite_pos": {
+      "r": 9,
+      "c": 4
+    },
     "values": {
       "AdditionalHeadshotMultiplier": {
         "value": 0.5,
@@ -1412,7 +1442,10 @@
     "key": "perk_source_wolves",
     "name": "Alpha Wolf",
     "sourceKey": "Perk_Wolves",
-    "sprite_pos": null,
+    "sprite_pos": {
+      "r": 8,
+      "c": 2
+    },
     "values": {
       "ConversionChance": {
         "value": 0.15,
@@ -1432,5 +1465,21 @@
     "weaponTypes": [
       "revolver"
     ]
+  },
+  "perk_source_bounty": {
+    "key": "perk_source_bounty",
+    "name": "Bounty Hunter",
+    "sourceKey": "Perk_Bounty",
+    "sprite_pos": {
+      "r": 8,
+      "c": 4
+    },
+    "values": {},
+    "scope": "weapon",
+    "optionType": "perk",
+    "weaponTypes": [
+      "pistol"
+    ],
+    "iconicOnly": false
   }
 }

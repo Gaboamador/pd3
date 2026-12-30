@@ -560,8 +560,8 @@
   },
   "PD5": {
     "PD5_Stock_Combat": "PD5_Combat_Stock.png",
-    "PD5_Mag_Extended": null,
-    "PD5_Mag_Quick": null,
+    "PD5_Mag_Extended": "PD5_Mag_Extended.png",
+    "PD5_Mag_Quick": "PD5_Mag_Quick.png",
     "BarrelExt_SnubSilencer": "Snub_Silencer.png",
     "BarrelExt_ObeliskSilencer": "Obelisk_Silencer.png",
     "BarrelExt_CompactComp": "Compact_Compensator.png",
@@ -1037,9 +1037,9 @@
     "Sight_LucidRDS": "Lucid_RDS.png"
   },
   "bullkick500": {
-    "Bullkick500_Barrel_Ranged": null,
-    "Bullkick500_Barrel_CQC": null,
-    "Bullkick500_Barrel_Tactical": null,
+    "Bullkick500_Barrel_Ranged": "Bullkick500_Barrel_Ranged.png",
+    "Bullkick500_Barrel_CQC": "Bullkick500_Barrel_CQC.png",
+    "Bullkick500_Barrel_Tactical": "Bullkick500_Barrel_Tactical.png",
     "Bullkick500_Mag_Unfluted": "B500_Unfluted_Cylinder.png",
     "Sight_Tactical": "Tactical_Sight.png",
     "Sight_Slate": "Slate_RDS.png",
@@ -1049,7 +1049,7 @@
     "Sight_LucidRDS": "Lucid_RDS.png",
     "Bullkick500_Grip_Biofit": "Biofit_Grip.png",
     "Bullkick500_Grip_Tac": "O_Tactical_Grip.png",
-    "Bullkick500_Grip_Hardwood": null,
+    "Bullkick500_Grip_Hardwood": "Bullkick500_Grip_Hardwood.png",
     "BarrelExt_CompactComp": "Compact_Compensator.png",
     "BarrelExt_SkeletonizedComp": "Skeletonized_Compensator.png",
     "BarrelExt_PartedComp": "Parted_Compensator.png"
@@ -1292,8 +1292,8 @@
     "BarrelExt_WhisperWrap": "Whisper_Wrap_Silencer.png",
     "BarrelExt_IDM2": "Vent_Catch_IDM2.png",
     "BarrelExt_CratedMuzzle": "Crated_Muzzle.png",
-    "Dual_Atlantis_Mag_Quick": null,
-    "Dual_Atlantis_Mag_Compact": null,
+    "Dual_Atlantis_Mag_Quick": "AS90_Quick-Pull_Mag.webp",
+    "Dual_Atlantis_Mag_Compact": "AS90_Compact_Mag.webp",
     "Atlantis_Grip_Friction": "AS90_Friction_Grip.webp",
     "Atlantis_Grip_Grained": "AS90_Grained_Grip.webp",
     "Atlantis_Grip_Ribbed": "AS90_Ribbed_Grip.webp",

@@ -307,9 +307,15 @@
     295,
     296,
     297,
-    298
+    298,
+    299,
+    300,
+    301,
+    302,
+    303,
+    304
   ],
-  "lastUsed": 299,
+  "lastUsed": 305,
   "positions": {},
   "items": [
     {
@@ -2105,6 +2111,42 @@
       "key": null,
       "r": 19,
       "c": 11
+    },
+    {
+      "filename": "PD5_Mag_Extended.png",
+      "key": null,
+      "r": 19,
+      "c": 12
+    },
+    {
+      "filename": "PD5_Mag_Quick.png",
+      "key": null,
+      "r": 19,
+      "c": 13
+    },
+    {
+      "filename": "Bullkick500_Barrel_CQC.png",
+      "key": null,
+      "r": 19,
+      "c": 14
+    },
+    {
+      "filename": "Bullkick500_Barrel_Ranged.png",
+      "key": null,
+      "r": 19,
+      "c": 15
+    },
+    {
+      "filename": "Bullkick500_Barrel_Tactical.png",
+      "key": null,
+      "r": 19,
+      "c": 16
+    },
+    {
+      "filename": "Bullkick500_Grip_Hardwood.png",
+      "key": null,
+      "r": 20,
+      "c": 1
     }
   ]
 }
